@@ -109,16 +109,12 @@ export default function HomePage() {
               <img
                 src="/images/eunice-cutout.webp"
                 alt="A smiling health worker"
-                className="h-[128px] w-[100px] object-contain object-bottom opacity-95 min-[360px]:h-[142px] min-[360px]:w-[112px]"
+                className="h-[132px] w-auto max-w-[112px] object-contain object-bottom opacity-95 min-[360px]:h-[146px]"
               />
               <img
-                src="/images/doctor.avif"
+                src="/images/doctor-cutout.webp"
                 alt="A smiling doctor"
-                className="-ml-8 hidden h-[150px] w-[118px] object-cover object-top opacity-95 min-[360px]:block min-[360px]:h-[160px] min-[360px]:w-[136px]"
-                style={{
-                  maskImage: 'linear-gradient(to right, transparent 0%, #000 28%)',
-                  WebkitMaskImage: 'linear-gradient(to right, transparent 0%, #000 28%)',
-                }}
+                className="-ml-8 h-[154px] w-auto max-w-[124px] object-contain object-bottom opacity-95 min-[360px]:-ml-10 min-[360px]:h-[168px]"
               />
             </div>
             <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(59,30,141,0.9)_0%,rgba(59,30,141,0.6)_45%,transparent_72%)]" />

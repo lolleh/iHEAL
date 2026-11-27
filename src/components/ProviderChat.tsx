@@ -35,10 +35,12 @@ export function ProviderChat({
   provider,
   open,
   onClose,
+  floating = false,
 }: {
   provider: ProviderRow | null;
   open: boolean;
   onClose: () => void;
+  floating?: boolean;
 }) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState('');
@@ -85,7 +87,7 @@ export function ProviderChat({
   }
 
   return (
-    <Sheet open={open} onClose={onClose} title={online ? 'Chat with provider' : 'Leave a message'} eyebrow={provider.name}>
+    <Sheet open={open} onClose={onClose} floating={floating} title={online ? 'Chat with provider' : 'Leave a message'} eyebrow={provider.name}>
       <div className="px-1">
         <div className="flex items-center gap-2 rounded-xl bg-[#faf8ff] p-3">
           <span className={`h-2.5 w-2.5 rounded-full ${online ? 'bg-[#2fa36b]' : 'bg-[#a9a2bd]'}`} />

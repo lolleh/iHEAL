@@ -30,32 +30,32 @@ export default function WebHomePage() {
 
       <main>
         <section className="relative overflow-hidden bg-gradient-to-br from-[#4b2394] via-[#3b1e8d] to-[#6b3bbd] text-white">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-16 lg:grid-cols-2 lg:py-24">
+          <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:py-24">
             <div>
-              <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-white/70">iHEAL web experience</p>
-              <h1 className="mt-4 text-4xl font-bold leading-[1.12] tracking-tight sm:text-5xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/70 sm:text-[12px] sm:tracking-[0.18em]">iHEAL web experience</p>
+              <h1 className="mt-4 text-[clamp(2rem,7vw,3.5rem)] font-bold leading-[1.12] tracking-tight">
                 Health. Safety. Rights.
                 <br /> Empowerment for every woman.
               </h1>
-              <p className="mt-5 max-w-xl text-[14px] leading-relaxed text-white/80">
+              <p className="mt-5 max-w-xl text-[clamp(13px,2.6vw,14px)] leading-relaxed text-white/80">
                 Trusted information, verified services and confidential support for women and girls in Sierra Leone — on mobile and on the web.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a href="#services" className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[12px] font-bold text-[#3b1e8d] hover:bg-white/90">
+              <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
+                <a href="#services" className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-[12px] font-bold text-[#3b1e8d] hover:bg-white/90 sm:w-auto">
                   Find support <ArrowRight size={15} />
                 </a>
-                <Link href="/home" className="rounded-full border border-white/40 px-6 py-3 text-[12px] font-semibold text-white hover:bg-white/10">Open mobile app</Link>
+                <Link href="/home" className="inline-flex w-full items-center justify-center rounded-full border border-white/40 px-6 py-3 text-[12px] font-semibold text-white hover:bg-white/10 sm:w-auto">Open mobile app</Link>
               </div>
             </div>
-            <div className="relative flex h-[280px] items-end justify-center sm:h-[340px]">
-              <img src="/images/eunice-cutout.webp" alt="A smiling health worker" className="h-[230px] w-[140px] object-contain object-bottom drop-shadow-2xl sm:h-[290px] sm:w-[230px]" />
-              <img src="/images/doctor.avif" alt="A smiling doctor" className="-ml-8 h-[250px] w-[150px] rounded-t-[90px] object-cover object-top shadow-2xl sm:-ml-12 sm:h-[330px] sm:w-[250px] sm:rounded-t-[110px]" />
+            <div className="relative flex min-h-[clamp(220px,52vw,340px)] w-full items-end justify-center">
+              <img src="/images/eunice-cutout.webp" alt="A smiling health worker" className="h-[clamp(150px,38vw,230px)] w-auto max-w-[45%] object-contain object-bottom drop-shadow-2xl" />
+              <img src="/images/doctor-cutout.webp" alt="A smiling doctor" className="-ml-[6vw] h-[clamp(165px,42vw,330px)] w-auto max-w-[50%] object-contain object-bottom drop-shadow-2xl sm:-ml-12" />
             </div>
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-6 py-12">
-          <div className="grid gap-4 sm:grid-cols-4">
+        <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
             {[
               ['12,540', 'Women reached'],
               ['284', 'Referrals handled'],
@@ -70,8 +70,8 @@ export default function WebHomePage() {
           </div>
         </section>
 
-        <section id="modules" className="mx-auto max-w-7xl px-6 pb-14">
-          <h2 className="text-2xl font-bold tracking-tight">Explore iHEAL</h2>
+        <section id="modules" className="mx-auto max-w-7xl px-4 pb-14 sm:px-6">
+          <h2 className="text-[clamp(1.4rem,4.5vw,1.75rem)] font-bold tracking-tight">Explore iHEAL</h2>
           <p className="mt-2 text-[13px] text-ink-500">Choose the support you need. No account is required to read public information.</p>
           <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {MODULES.map((module, index) => {
@@ -111,7 +111,7 @@ export default function WebHomePage() {
         <section id="services" className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 className="text-2xl font-bold tracking-tight">Verified support services</h2>
+              <h2 className="text-[clamp(1.4rem,4.5vw,1.75rem)] font-bold tracking-tight">Verified support services</h2>
               <p className="mt-2 text-[13px] text-ink-500">Chat with providers who are online, or leave a message when they are away.</p>
             </div>
             <Link href="/find-support" className="text-[12px] font-semibold text-brand-700 hover:underline">Open mobile directory</Link>

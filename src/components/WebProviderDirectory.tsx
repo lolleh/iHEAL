@@ -103,7 +103,7 @@ export function WebProviderDirectory({ providers }: { providers: ProviderRow[] }
         <p className="rounded-2xl bg-white p-8 text-center text-[12px] text-ink-500">No providers match those filters.</p>
       )}
 
-      <ProviderChat provider={chatProvider} open={chatProvider !== null} onClose={() => setChatProvider(null)} />
+      <ProviderChat provider={chatProvider} open={chatProvider !== null} onClose={() => setChatProvider(null)} floating />
     </div>
   );
 }
