@@ -12,7 +12,6 @@ export default function MorePage() {
   const [name, setName] = useState('Fatmata');
   const [email, setEmail] = useState('fatmata@iheal.sl');
   const [phone, setPhone] = useState('+232 76 111 231');
-  const [logoutOpen, setLogoutOpen] = useState(false);
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [changePasswordOpen, setChangePasswordOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
@@ -145,13 +144,12 @@ export default function MorePage() {
               >
                 Privacy & Safety
               </button>
-              <button
-                type="button"
+              <Link
+                href="/logout"
                 className="w-full flex items-center justify-between rounded-xl px-4 py-2.5 text-[11px] font-medium text-ink-700 hover:text-brand-700 transition-colors"
-                onClick={() => setLogoutOpen(true)}
               >
                 Log Out
-              </button>
+              </Link>
             </div>
           </div>
 
@@ -303,42 +301,6 @@ export default function MorePage() {
             <button type="button" className="btn btn-soft mt-4 w-full text-[10px]">
               Read Full Privacy Policy
             </button>
-          </Sheet>
-
-          {/* Logout confirmation */}
-          <Sheet
-            open={logoutOpen}
-            onClose={() => setLogoutOpen(false)}
-            title="Log Out?"
-            eyebrow="Confirm sign out"
-          >
-            <p className="text-[11px] leading-relaxed text-ink-500 mb-4">
-              Are you sure you want to log out? Your session will end and you'll need to sign in again to access saved data.
-            </p>
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                className="btn btn-ghost w-full !py-3 text-[10px]"
-                onClick={() => setLogoutOpen(false)}
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                className="btn btn-danger w-full !py-3 text-[10px]"
-                onClick={() => {
-                  localStorage.removeItem('iheal_name');
-                  localStorage.removeItem('iheal_email');
-                  setName('Fatmata');
-                  setEmail('fatmata@iheal.sl');
-                  setLogoutOpen(false);
-                  // In real app: destroySession and redirect
-                  setTimeout(() => window.location.href = '/login', 300);
-                }}
-              >
-                Log Out
-              </button>
-            </div>
           </Sheet>
         </div>
       </div>

@@ -6,7 +6,7 @@ import { Crosshair, MapPin, MessageCircle, Navigation, Plus, Search } from 'luci
 import { PhoneShell } from '@/components/PhoneShell';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { BottomNav } from '@/components/BottomNav';
-import { Segmented, Sheet, Toast } from '@/components/ui';
+import { Segmented } from '@/components/ui';
 import { ProviderChat } from '@/components/ProviderChat';
 import { getProviders } from '@/lib/data';
 import { formatDate } from '@/lib/utils';
@@ -59,20 +59,11 @@ export default function FindSupportPage() {
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [view, setView] = useState<'list' | 'map'>('list');
-  const [showReferralForm, setShowReferralForm] = useState(false);
-  const [toast, setToast] = useState<string | null>(null);
   const [location, setLocation] = useState<UserLocation | null>(null);
   const [locationStatus, setLocationStatus] = useState<LocationStatus>('idle');
   const [locationMessage, setLocationMessage] = useState('');
   const [selectedProviderId, setSelectedProviderId] = useState<number | null>(null);
   const [chatProvider, setChatProvider] = useState<ProviderRow | null>(null);
-  const [newReferral, setNewReferral] = useState({
-    service: '',
-    provider: '',
-    preferred_contact: 'Phone call',
-    contact_value: '',
-    notes: '',
-  });
 
   const requestLocation = useCallback(() => {
     if (typeof navigator === 'undefined' || !navigator.geolocation) {
@@ -147,14 +138,13 @@ export default function FindSupportPage() {
         title="Find Support"
         backHref="/home"
         right={
-          <button
-            type="button"
+          <Link
+            href="/referral/new"
             className="flex h-9 shrink-0 items-center gap-1 rounded-xl px-2.5 text-[10.5px] font-semibold text-white/90 hover:bg-white/10"
             aria-label="New referral"
-            onClick={() => setShowReferralForm(true)}
           >
             <Plus size={19} /> New
-          </button>
+          </Link>
         }
       />
       <div className="app-scroll bg-white">
@@ -365,132 +355,10 @@ export default function FindSupportPage() {
               <p className="mt-2 text-[10px]">Try adjusting your search terms or selecting a different service category.</p>
             </div>
           )}
-
-          {/* Referral form sheet */}
-          <Sheet
-            open={showReferralForm}
-            onClose={() => setShowReferralForm(false)}
-            title="Request a Referral"
-            eyebrow="Connect with a verified service"
-          >
-            <form
-              className="space-y-3 px-1 pb-2 pt-0"
-              onSubmit={(e) => {
-                e.preventDefault();
-                // Create referral
-                setShowReferralForm(false);
-                setNewReferral({
-                  service: '',
-                  provider: '',
-                  preferred_contact: 'Phone call',
-                  contact_value: '',
-                  notes: '',
-                });
-                setTimeout(() => {
-                  setShowReferralForm(true);
-                  setToast('Referral request submitted successfully');
-                }, 100);
-              }}
-            >
-              <div className="grid grid-cols-1 gap-2 min-[360px]:grid-cols-2">
-                <div>
-                  <label className="label mb-0.5 text-[10px] text-ink-700">
-                    Service needed
-                  </label>
-                  <select
-                    className="input !py-2.5 text-[12px]"
-                    value={newReferral.service}
-                    onChange={(e) => setNewReferral({ ...newReferral, service: e.target.value })}
-                  >
-                    <option value="">Select a service</option>
-                    {FIND_SUPPORT_CATEGORIES.map((category) => (
-                      <option key={category} value={category}>{category}</option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="label mb-0.5 text-[10px] text-ink-700">
-                    Provider
-                  </label>
-                  <select
-                    className="input !py-2.5 text-[12px]"
-                    value={newReferral.provider}
-                    onChange={(e) => setNewReferral({ ...newReferral, provider: e.target.value })}
-                  >
-                    <option value="">Select provider</option>
-                    {providers.map((p) => (
-                      <option key={p.id} value={p.name}>
-                        {p.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label className="label mb-0.5 text-[10px] text-ink-700">
-                  Preferred contact
-                </label>
-                <select
-                  className="input !py-2.5 text-[12px]"
-                  value={newReferral.preferred_contact}
-                  onChange={(e) => setNewReferral({ ...newReferral, preferred_contact: e.target.value })}
-                >
-                  <option value="Phone call">Phone call</option>
-                  <option value="WhatsApp">WhatsApp</option>
-                  <option value="SMS">SMS</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="label mb-0.5 text-[10px] text-ink-700">
-                  Contact value (phone/number)
-                </label>
-                <input
-                  type="text"
-                  value={newReferral.contact_value}
-                  onChange={(e) => setNewReferral({ ...newReferral, contact_value: e.target.value })}
-                  placeholder="+232 76 ..."
-                  className="input !py-2.5 text-[12px]"
-                  aria-label="Contact value"
-                />
-              </div>
-
-              <div>
-                <label className="label mb-0.5 text-[10px] text-ink-700">
-                  Notes
-                </label>
-                <textarea
-                  rows={2}
-                  value={newReferral.notes}
-                  onChange={(e) => setNewReferral({ ...newReferral, notes: e.target.value })}
-                  className="input !h-[64px] !py-2.5 resize-none text-[12px]"
-                  aria-label="Notes"
-                />
-              </div>
-
-              <div className="sticky bottom-0 -mx-1 grid grid-cols-2 gap-3 bg-white px-1 pb-1 pt-2">
-                <button
-                  type="button"
-                  className="btn btn-ghost w-full !py-3 text-[10px]"
-                  onClick={() => setShowReferralForm(false)}
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="btn btn-primary w-full !py-3 text-[10px]"
-                >
-                  Submit Referral
-                </button>
-              </div>
-            </form>
-          </Sheet>
         </div>
       </div>
 
       <ProviderChat provider={chatProvider} open={chatProvider !== null} onClose={() => setChatProvider(null)} />
-      <Toast message={toast} onDone={() => setToast(null)} />
       <BottomNav />
     </PhoneShell>
   );

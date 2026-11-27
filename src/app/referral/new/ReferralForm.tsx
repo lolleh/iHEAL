@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { ArrowRight, CheckCircle2, MapPin, ShieldCheck } from 'lucide-react';
 import { PhoneShell } from '@/components/PhoneShell';
 import { ScreenHeader } from '@/components/ScreenHeader';
-import { BottomNav } from '@/components/BottomNav';
 import { getProviders } from '@/lib/data';
 
 const SERVICES = ['Healthcare', 'Legal', 'Counselling', 'GBV Response'] as const;
@@ -66,7 +65,6 @@ export default function ReferralForm({ providerId }: { providerId?: number }) {
           </p>
           <Link href="/find-support" className="btn btn-primary mt-6 w-full text-[11px]">Back to Find Support</Link>
         </div>
-        <BottomNav />
       </PhoneShell>
     );
   }
@@ -75,8 +73,8 @@ export default function ReferralForm({ providerId }: { providerId?: number }) {
     <PhoneShell statusTone="dark">
       <ScreenHeader title="Request Referral" backHref="/find-support" />
       <div className="app-scroll bg-white">
-        <div className="px-4 pb-8 pt-4">
-          <div className="card mb-5 flex items-center gap-3 p-4">
+        <div className="px-4 pb-6 pt-3">
+          <div className="card mb-4 flex items-center gap-3 p-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600"><MapPin size={19} /></span>
             <div>
               <p className="text-[12px] font-semibold text-ink-900">Connect with a verified service</p>
@@ -84,10 +82,10 @@ export default function ReferralForm({ providerId }: { providerId?: number }) {
             </div>
           </div>
 
-          <form onSubmit={onSubmit} className="space-y-4">
+          <form onSubmit={onSubmit} className="space-y-3">
             <div>
               <label className="label text-[10px] text-ink-700">Service needed</label>
-              <select className="input mt-1" aria-label="Service needed" value={service} onChange={(event) => {
+              <select className="input mt-1 !py-2.5 text-[12px]" aria-label="Service needed" value={service} onChange={(event) => {
                 setService(event.target.value);
                 setProviderName('');
               }} required>
@@ -97,14 +95,14 @@ export default function ReferralForm({ providerId }: { providerId?: number }) {
             </div>
             <div>
               <label className="label text-[10px] text-ink-700">Provider</label>
-              <select className="input mt-1" aria-label="Provider" value={providerName} onChange={(event) => setProviderName(event.target.value)} required>
+              <select className="input mt-1 !py-2.5 text-[12px]" aria-label="Provider" value={providerName} onChange={(event) => setProviderName(event.target.value)} required>
                 <option value="">Select provider</option>
                 {availableProviders.map((provider) => <option key={provider.id} value={provider.name}>{provider.name}</option>)}
               </select>
             </div>
             <div>
               <label className="label text-[10px] text-ink-700">Preferred contact</label>
-              <select className="input mt-1" aria-label="Preferred contact" value={preferredContact} onChange={(event) => setPreferredContact(event.target.value)}>
+              <select className="input mt-1 !py-2.5 text-[12px]" aria-label="Preferred contact" value={preferredContact} onChange={(event) => setPreferredContact(event.target.value)}>
                 <option value="Phone call">Phone call</option>
                 <option value="WhatsApp">WhatsApp</option>
                 <option value="SMS">SMS</option>
@@ -112,17 +110,19 @@ export default function ReferralForm({ providerId }: { providerId?: number }) {
             </div>
             <div>
               <label className="label text-[10px] text-ink-700">Phone number or contact details</label>
-              <input className="input mt-1" aria-label="Phone number or contact details" type="text" value={contactValue} onChange={(event) => setContactValue(event.target.value)} placeholder="+232 76 ..." required />
+              <input className="input mt-1 !py-2.5 text-[12px]" aria-label="Phone number or contact details" type="text" value={contactValue} onChange={(event) => setContactValue(event.target.value)} placeholder="+232 76 ..." required />
             </div>
             <div>
               <label className="label text-[10px] text-ink-700">Anything you would like the provider to know?</label>
-              <textarea className="input mt-1 h-[82px] resize-none" aria-label="Notes" rows={3} value={notes} onChange={(event) => setNotes(event.target.value)} />
+              <textarea className="input mt-1 !h-[68px] !py-2.5 resize-none text-[12px]" aria-label="Notes" rows={2} value={notes} onChange={(event) => setNotes(event.target.value)} />
             </div>
-            <label className="flex items-start gap-2 rounded-xl bg-[#faf8ff] p-3 text-[10px] leading-relaxed text-ink-600">
+            <label className="flex items-start gap-2 rounded-xl bg-[#faf8ff] p-2.5 text-[10px] leading-relaxed text-ink-600">
               <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-0.5 accent-[#5b2bb5]" required />
               I consent to iHEAL sharing these details with the selected provider.
             </label>
-            <button type="submit" className="btn btn-primary h-[46px] w-full text-[11px]">Submit Referral <ArrowRight size={14} /></button>
+            <div className="sticky bottom-0 -mx-1 bg-white px-1 pb-1 pt-2">
+              <button type="submit" className="btn btn-primary h-[44px] w-full text-[11px]">Submit Referral <ArrowRight size={14} /></button>
+            </div>
           </form>
 
           <p className="mt-5 flex items-center justify-center gap-1.5 text-[9px] leading-relaxed text-ink-500">
@@ -130,7 +130,6 @@ export default function ReferralForm({ providerId }: { providerId?: number }) {
           </p>
         </div>
       </div>
-      <BottomNav />
     </PhoneShell>
   );
 }
