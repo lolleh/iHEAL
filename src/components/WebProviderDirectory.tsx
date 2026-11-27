@@ -52,7 +52,7 @@ export function WebProviderDirectory({ providers }: { providers: ProviderRow[] }
             </button>
           ))}
         </div>
-        <div className="relative ml-auto min-w-[220px] flex-1 sm:max-w-[320px]">
+        <div className="relative ml-auto w-full flex-1 sm:max-w-[320px] sm:min-w-[220px]">
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#8b84a3]" />
           <input
             className="w-full rounded-full border border-[#e6e2f1] bg-white py-2.5 pl-10 pr-4 text-[12px] outline-none focus:border-[#5b2bb5]"
@@ -79,7 +79,7 @@ export function WebProviderDirectory({ providers }: { providers: ProviderRow[] }
               <MapPin size={13} /> {provider.address}, {provider.district}
             </div>
             <div className="mt-2"><Presence provider={provider} /></div>
-            <div className="mt-4 grid grid-cols-2 gap-2">
+            <div className="mt-4 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2">
               <button
                 type="button"
                 className="rounded-xl border border-[#e6e2f1] px-3 py-2 text-[11px] font-semibold text-ink-700 hover:bg-[#faf8ff]"

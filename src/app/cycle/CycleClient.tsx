@@ -865,9 +865,9 @@ export function CycleClient({ today }: { today: string }) {
           This removes every period, symptom and temperature entry stored by iHEAL on this device. It does not affect any referral or message you have sent to a
           service. There is no server copy of your cycle data.
         </p>
-        <div className="mt-4 flex gap-2">
-          <button type="button" className="btn btn-ghost flex-1" onClick={() => setDeleteOpen(false)}>Keep my data</button>
-          <button type="button" className="btn btn-danger flex-1" onClick={clearAll}>Delete everything</button>
+        <div className="mt-4 flex flex-col gap-2 min-[360px]:flex-row">
+          <button type="button" className="btn btn-ghost flex-1 text-[12px]" onClick={() => setDeleteOpen(false)}>Keep my data</button>
+          <button type="button" className="btn btn-danger flex-1 text-[12px]" onClick={clearAll}>Delete everything</button>
         </div>
       </Sheet>
 

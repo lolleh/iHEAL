@@ -188,7 +188,7 @@ export default function AdminLoginPage() {
             <span className="text-[10px] text-ink-500">or use a demo</span>
             <span className="h-px flex-1 bg-[#ece9f5]" />
           </div>
-          <div className="mt-4 grid grid-cols-2 gap-3">
+          <div className="mt-4 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
             <button type="button" onClick={() => useDemoIdentifier(false)} className="btn btn-soft text-[10.5px]">
               <UserRound size={14} /> Username
             </button>

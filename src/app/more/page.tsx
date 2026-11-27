@@ -253,7 +253,7 @@ export default function MorePage() {
               Sensitive notifications are off by default. You will only receive messages you have chosen to receive, and they will
               never mention abuse, reproductive health or legal support.
             </p>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-1 min-[520px]:grid-cols-2 min-[520px]:gap-3">
               <Toggle
                 checked={notificationSettings.notifications_sensitive === 'on'}
                 onChange={(v) => toggleNotification('notifications_sensitive')}
@@ -315,7 +315,7 @@ export default function MorePage() {
             <p className="text-[11px] leading-relaxed text-ink-500 mb-4">
               Are you sure you want to log out? Your session will end and you'll need to sign in again to access saved data.
             </p>
-            <div className="flex gap-3">
+            <div className="flex flex-col gap-2 min-[360px]:flex-row min-[360px]:gap-3">
               <button
                 type="button"
                 className="flex-1 btn btn-ghost text-[10px]"

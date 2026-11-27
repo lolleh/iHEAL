@@ -50,7 +50,7 @@ export function Sheet({
         aria-label="Close"
         onClick={onClose}
       />
-      <div className="absolute inset-x-0 bottom-0 mx-auto w-full max-w-[430px] rounded-t-[26px] bg-white px-5 pb-[calc(22px+env(safe-area-inset-bottom))] pt-3 shadow-[0_-20px_60px_-20px_rgba(24,12,55,0.45)] animate-[sheet-up_0.28s_cubic-bezier(0.2,0.8,0.2,1)_both] max-h-[86dvh] overflow-y-auto no-scrollbar">
+      <div className="absolute inset-x-0 bottom-0 mx-auto w-full max-w-[430px] rounded-t-[26px] bg-white px-4 pb-[calc(22px+env(safe-area-inset-bottom))] pt-3 shadow-[0_-20px_60px_-20px_rgba(24,12,55,0.45)] animate-[sheet-up_0.28s_cubic-bezier(0.2,0.8,0.2,1)_both] max-h-[86dvh] overflow-y-auto no-scrollbar sm:px-5">
         <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-[#e7e2f2]" />
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
@@ -79,7 +79,7 @@ export function Segmented<T extends string>({
   className?: string;
 }) {
   return (
-    <div className={cn('segmented', className)} role="tablist">
+    <div className={cn('segmented no-scrollbar', className)} role="tablist">
       {options.map((option) => (
         <button
           key={option.value}
@@ -178,8 +178,8 @@ export function Toggle({
   description?: string;
 }) {
   return (
-    <label className="flex cursor-pointer items-start justify-between gap-4 py-3">
-      <span>
+    <label className="flex cursor-pointer items-start justify-between gap-3 py-3">
+      <span className="min-w-0">
         <span className="block text-[12.5px] font-semibold text-ink-900">{label}</span>
         {description && <span className="mt-0.5 block text-[10.5px] leading-relaxed text-ink-500">{description}</span>}
       </span>

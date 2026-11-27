@@ -128,14 +128,14 @@ export function ProviderChat({
 
         <form onSubmit={onSubmit} className="mt-3 flex gap-2">
           <input
-            className="input flex-1"
+            className="input min-w-0 flex-1"
             aria-label={online ? 'Message' : 'Offline message'}
             placeholder={online ? 'Type your message…' : 'Leave a message…'}
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
             required
           />
-          <button type="submit" className="btn btn-primary px-4" aria-label="Send message">
+          <button type="submit" className="btn btn-primary shrink-0 px-4" aria-label="Send message">
             <Send size={15} />
           </button>
         </form>

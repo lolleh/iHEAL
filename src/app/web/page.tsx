@@ -89,8 +89,8 @@ export default function WebHomePage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-6 pb-14">
-          <div className="grid gap-6 rounded-3xl bg-white p-8 shadow-sm lg:grid-cols-2">
+        <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6">
+          <div className="grid gap-6 rounded-3xl bg-white p-5 shadow-sm sm:p-8 lg:grid-cols-2">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#b84bd3]">Care & Wellness</p>
               <h2 className="mt-2 text-2xl font-bold">Uterine Health, explained clearly</h2>
@@ -101,15 +101,15 @@ export default function WebHomePage() {
                 Read the guide <ArrowRight size={14} />
               </Link>
             </div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-3">
               {['Common conditions', 'When to get checked', 'Supporting health'].map((item) => (
-                <div key={item} className="rounded-2xl bg-[#faf7ff] p-4 text-[12px] font-semibold text-[#5426a4]">{item}</div>
+                <div key={item} className="rounded-2xl bg-[#faf7ff] p-3 text-[11px] font-semibold text-[#5426a4] sm:p-4 sm:text-[12px]">{item}</div>
               ))}
             </div>
           </div>
         </section>
 
-        <section id="services" className="mx-auto max-w-7xl px-6 pb-20">
+        <section id="services" className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
             <div>
               <h2 className="text-2xl font-bold tracking-tight">Verified support services</h2>

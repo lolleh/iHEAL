@@ -111,7 +111,7 @@ export default function AdminAnalyticsPage() {
 
       <section className="admin-card p-4 sm:p-5">
         <div className="flex items-center gap-2"><Sparkles size={16} className="text-brand-600" /><h2 className="text-[13px] font-bold text-ink-900">Module Usage</h2></div>
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="mt-4 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
           {moduleUsage.map((mod) => (
             <div key={mod.label} className="rounded-xl border border-[#f0edf8] bg-white p-3 text-center">
               <p className="text-[13px] font-bold text-ink-900">{mod.value}%</p>

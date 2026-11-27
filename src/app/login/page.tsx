@@ -368,7 +368,7 @@ export default function LoginPage() {
             <label className="label text-[10px] text-ink-700">Full Name</label>
             <input className="input mt-1" aria-label="Full Name" value={signup.fullName} onChange={(e) => updateSignup('fullName', e.target.value)} required />
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
             <div>
               <label className="label text-[10px] text-ink-700">Username</label>
               <input className="input mt-1" aria-label="Username" value={signup.username} onChange={(e) => updateSignup('username', e.target.value)} required />
@@ -394,7 +394,7 @@ export default function LoginPage() {
               <input className="input mt-2" type="number" min="10" max="120" placeholder="Your age" aria-label="Age" value={signup.age} onChange={(e) => updateSignup('age', e.target.value)} required />
             )}
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
             <div>
               <label className="label text-[10px] text-ink-700">District</label>
               <select className="input mt-1" aria-label="District" value={signup.district} onChange={(e) => updateSignup('district', e.target.value)} required>

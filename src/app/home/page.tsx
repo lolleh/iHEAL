@@ -101,7 +101,7 @@ export default function HomePage() {
           {/* Banner */}
           <Link
             href="/learn"
-            className="relative mt-4 block h-[148px] overflow-hidden rounded-[18px] bg-[#3b1e8d] shadow-[0_12px_26px_-16px_rgba(60,31,142,0.7)]"
+            className="relative mt-4 block min-h-[150px] overflow-hidden rounded-[18px] bg-[#3b1e8d] shadow-[0_12px_26px_-16px_rgba(60,31,142,0.7)] sm:h-[148px]"
           >
             <div className="absolute inset-0 bg-[linear-gradient(105deg,#4b2394_0%,#40208d_42%,#6b3bbd_70%,#3b1e8d_100%)]" />
             <div className="pattern-soft absolute inset-0 opacity-40" />
@@ -109,12 +109,12 @@ export default function HomePage() {
               <img
                 src="/images/eunice-cutout.webp"
                 alt="A smiling health worker"
-                className="h-[142px] w-[112px] object-contain object-bottom opacity-95"
+                className="h-[128px] w-[100px] object-contain object-bottom opacity-95 min-[360px]:h-[142px] min-[360px]:w-[112px]"
               />
               <img
                 src="/images/doctor.avif"
                 alt="A smiling doctor"
-                className="-ml-8 h-[160px] w-[136px] object-cover object-top opacity-95"
+                className="-ml-8 hidden h-[150px] w-[118px] object-cover object-top opacity-95 min-[360px]:block min-[360px]:h-[160px] min-[360px]:w-[136px]"
                 style={{
                   maskImage: 'linear-gradient(to right, transparent 0%, #000 28%)',
                   WebkitMaskImage: 'linear-gradient(to right, transparent 0%, #000 28%)',
@@ -122,8 +122,8 @@ export default function HomePage() {
               />
             </div>
             <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(59,30,141,0.9)_0%,rgba(59,30,141,0.6)_45%,transparent_72%)]" />
-            <div className="relative z-10 flex h-full flex-col items-start justify-center p-4 pr-[45%]">
-              <p className="text-[14.5px] font-bold leading-[1.28] tracking-[-0.01em] text-white">
+            <div className="absolute inset-0 z-10 flex flex-col items-start justify-center p-4 pr-[36%] min-[360px]:pr-[42%]">
+              <p className="max-w-[64%] text-[13.5px] font-bold leading-[1.28] tracking-[-0.01em] text-white min-[360px]:max-w-none min-[360px]:text-[14.5px]">
                 Together for a Healthier, Safer and More Empowered Sierra Leone
               </p>
               <span className="mt-2.5 inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[9.5px] font-semibold text-brand-800">

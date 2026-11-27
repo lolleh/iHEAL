@@ -149,7 +149,7 @@ export default function FindSupportPage() {
         right={
           <button
             type="button"
-            className="icon-btn"
+            className="flex h-9 shrink-0 items-center gap-1 rounded-xl px-2.5 text-[10.5px] font-semibold text-white/90 hover:bg-white/10"
             aria-label="New referral"
             onClick={() => setShowReferralForm(true)}
           >
@@ -201,7 +201,7 @@ export default function FindSupportPage() {
           {view === 'map' ? (
             <div>
               <div className="card mb-3 p-3">
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex flex-col items-start gap-3 min-[360px]:flex-row min-[360px]:items-center min-[360px]:justify-between">
                   <div className="min-w-0">
                     <p className="text-[11px] font-semibold text-ink-900">
                       {locationStatus === 'ready' ? 'Live location captured' : 'Finding services near you'}
@@ -276,7 +276,7 @@ export default function FindSupportPage() {
                     <button type="button" className="text-ink-400" aria-label="Close service details" onClick={() => setSelectedProviderId(null)}>×</button>
                   </div>
                   <p className="mt-2 text-[10px] leading-relaxed text-ink-500">{selectedProvider.description}</p>
-                  <div className="mt-3 grid grid-cols-3 gap-2">
+                  <div className="mt-3 grid grid-cols-1 gap-2 min-[340px]:grid-cols-3">
                     <a href={`tel:${selectedProvider.phone.replace(/\s/g, '')}`} className="btn btn-soft text-[9.5px]">Call</a>
                     <button type="button" className="btn btn-soft text-[9.5px]" onClick={() => setChatProvider(selectedProvider)}>
                       <MessageCircle size={12} /> {selectedProvider.is_online === 1 ? 'Chat' : 'Message'}
@@ -338,7 +338,7 @@ export default function FindSupportPage() {
                       </span>
                     )}
                   </div>
-                  <div className="mt-3 grid grid-cols-2 gap-2">
+                  <div className="mt-3 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2">
                     <button
                       type="button"
                       className="btn btn-soft text-[10.5px]"
@@ -392,7 +392,7 @@ export default function FindSupportPage() {
                 }, 100);
               }}
             >
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
                 <div>
                   <label className="label text-[10px] text-ink-700 mb-1">
                     Service needed
