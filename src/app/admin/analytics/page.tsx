@@ -1,7 +1,8 @@
 import Link from 'next/link';
-import { ArrowUpRight, BookOpen, HeartPulse, Sparkles } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Sparkles } from 'lucide-react';
 import { getContent, getDashboardStats, getTopServices, getEngagementSeries, getModuleUsage } from '@/lib/data';
 import { SYMPTOM_GROUPS } from '@/lib/symptoms';
+import { SymptomAnalytics } from '@/components/SymptomAnalytics';
 
 const TOPICS = [
   { title: 'Menstrual Health', subtitle: 'Tips and resources', category: 'Menstrual Health', href: '/care/menstrual-health', tone: '#e93b74' },
@@ -80,30 +81,7 @@ export default function AdminAnalyticsPage() {
         </div>
       </section>
 
-      <section className="admin-card p-4 sm:p-5">
-        <div className="flex items-center gap-2">
-          <HeartPulse size={16} className="text-brand-600" />
-          <div>
-            <h2 className="text-[13px] font-bold text-ink-900">Symptoms & moods tracked</h2>
-            <p className="mt-0.5 text-[9.5px] text-ink-500">All private Cycle Tracker inputs available for product analysis.</p>
-          </div>
-        </div>
-        <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-          {SYMPTOM_GROUPS.map((group) => (
-            <div key={group.title} className="rounded-xl border border-[#f0edf8] bg-white p-3">
-              <div className="flex items-center justify-between gap-2">
-                <p className="text-[10.5px] font-bold text-ink-900">{group.title}</p>
-                <span className="rounded-full bg-[#f1ecfb] px-2 py-0.5 text-[9px] font-semibold text-[#5426a4]">{group.options.length}</span>
-              </div>
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {group.options.map((option) => (
-                  <span key={option.id} className="rounded-full bg-[#faf8ff] px-2 py-1 text-[9px] text-ink-600">{option.label}</span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      <SymptomAnalytics />
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1.55fr_1fr]">
         <section className="admin-card p-4 sm:p-5">
