@@ -20,7 +20,6 @@ export default function WebHomePage() {
             <a href="#modules" className="hover:text-brand-700">Modules</a>
             <a href="#services" className="hover:text-brand-700">Find Support</a>
             <Link href="/care/uterine-health" className="hover:text-brand-700">Uterine Health</Link>
-            <Link href="/admin" className="hover:text-brand-700">Admin</Link>
           </nav>
           <div className="ml-auto flex items-center gap-2">
             <Link href="/home" className="hidden rounded-full border border-[#e6e2f1] px-4 py-2 text-[11px] font-semibold text-ink-700 hover:bg-[#faf8ff] sm:inline-flex">Mobile app</Link>
@@ -127,7 +126,6 @@ export default function WebHomePage() {
           <div className="flex gap-5">
             <Link href="/home" className="hover:text-brand-700">Mobile app</Link>
             <Link href="/login" className="hover:text-brand-700">Login</Link>
-            <Link href="/admin" className="hover:text-brand-700">Admin portal</Link>
           </div>
         </div>
       </footer>

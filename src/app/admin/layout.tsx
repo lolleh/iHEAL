@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   },
   description: 'iHEAL Administration Panel',
   applicationName: 'iHEAL Admin',
+  robots: { index: false, follow: false },
 };
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {

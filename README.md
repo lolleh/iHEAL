@@ -97,6 +97,15 @@ The public and admin portals both require a security answer at every login. Acco
 - Admin-created content and providers are available in the admin preview/directory on the same browser.
 - Authentication in this build is a local demo implementation, not a production identity provider.
 
+## Security setup
+
+- Supabase migrations in `supabase/migrations/` create the tables, enable RLS on every public table, add owner/admin/provider policies, and deny public Storage access.
+- Apply them with `supabase db push` or the Supabase SQL editor. `20261127000200_assert_security.sql` fails if any public table has RLS disabled or if a public bucket or anon/authenticated storage policy exists.
+- Supabase Storage is disabled in `supabase/config.toml`. Disable it in the hosted project too, and do not create public buckets. Static assets under `public/` are read-only and are not user uploads.
+- `.env`, `.env.*`, `.dev.vars` and `.dev.vars.*` are ignored. Copy `.env.example` or `.dev.vars.example` locally and never commit real keys.
+- Admin routes are not linked from the public app, are excluded from search indexing, and require the admin role at `/admin/login`.
+- The current UI still uses browser storage; the Supabase policy layer is ready for the backend migration.
+
 ## Admin content and providers
 
 Administrators can add, view and edit content and providers from the admin portal:
@@ -112,4 +121,5 @@ The app has been verified with:
 
 - `npm run typecheck`
 - `npm run build`
+- `npm run build:cloudflare`
 - Playwright browser checks covering login, signup, admin portal, responsive layouts, content actions, provider actions, support directory, chat, referrals and the web experience.

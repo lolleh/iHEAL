@@ -6,20 +6,20 @@ import { ShieldCheck, Scale, Landmark, BookOpen, Search } from 'lucide-react';
 import { PhoneShell } from '@/components/PhoneShell';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { BottomNav } from '@/components/BottomNav';
-import { Accordion, Segmented, Sheet, Toast } from '@/components/ui';
-import { getContent, getContentBySlug } from '@/lib/data';
+import { Sheet } from '@/components/ui';
+import { getContent } from '@/lib/data';
+import { cn } from '@/lib/utils';
 import { MODULE_LABEL } from '@/lib/types';
-import { formatDate } from '@/lib/utils';
 
 const RIGHTS_TOPICS = [
-  { title: 'Women\'s Rights', slug: 'womens-rights', category: "Women's Rights", icon: 'landmark', tone: '#7b4bc9', bg: '#eee7fb' },
-  { title: 'Protection from Violence', slug: 'protection-from-violence', category: 'Protection', icon: 'shieldCheck', tone: '#f0a32a', bg: '#fdf1da' },
-  { title: 'Legal Assistance', slug: 'legal-assistance', category: 'Legal Assistance', icon: 'scale', tone: '#3b82f6', bg: '#e3effd' },
-  { title: 'Your Choices', slug: 'your-choices', category: 'Your Choices', icon: 'heartHandshake', tone: '#e93b74', bg: '#fde7ef' },
+  { title: 'Women\'s Rights', slug: 'womens-rights', categories: ["Women's Rights", 'Women Rights'], icon: Landmark, tone: '#7b4bc9', bg: '#eee7fb' },
+  { title: 'Protection from Violence', slug: 'protection-from-violence', categories: ['Protection', 'Protection from Violence'], icon: ShieldCheck, tone: '#f0a32a', bg: '#fdf1da' },
+  { title: 'Legal Assistance', slug: 'legal-assistance', categories: ['Legal Assistance', 'Legal Aid'], icon: Scale, tone: '#3b82f6', bg: '#e3effd' },
+  { title: 'Your Choices', slug: 'your-choices', categories: ['Your Choices', 'Choices'], icon: BookOpen, tone: '#e93b74', bg: '#fde7ef' },
 ];
 
 export default function RightsPage() {
-  const [activeTopic, setActiveTopic] = useState<string>('womens-rights');
+  const [activeTopic, setActiveTopic] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
 
@@ -38,6 +38,15 @@ export default function RightsPage() {
         item.category.toLowerCase().includes(q),
     );
   }, [allContent, query]);
+
+  const activeService = RIGHTS_TOPICS.find((topic) => topic.slug === activeTopic);
+
+  const visibleContent = useMemo(() => {
+    if (!activeService) return filteredContent;
+    return filteredContent.filter((item) =>
+      activeService.categories.some((category) => item.category.toLowerCase().includes(category.toLowerCase())),
+    );
+  }, [activeService, filteredContent]);
 
   return (
     <PhoneShell statusTone="dark">
@@ -72,27 +81,67 @@ export default function RightsPage() {
               </button>
             </div>
 
-            <Segmented
-              value={activeTopic}
-              onChange={setActiveTopic}
-              options={RIGHTS_TOPICS.map((t) => ({
-                value: t.slug,
-                label: t.title,
-              }))}
-            />
+            <div className="mb-2.5 flex items-center justify-between gap-3">
+              <h3 className="text-[12px] font-bold tracking-tight text-ink-900">Services</h3>
+              {activeService && (
+                <button
+                  type="button"
+                  className="text-[10px] font-semibold text-brand-700"
+                  onClick={() => setActiveTopic(null)}
+                >
+                  Show all
+                </button>
+              )}
+            </div>
+            <div className="grid grid-cols-2 gap-2.5">
+              {RIGHTS_TOPICS.map((topic) => {
+                const Icon = topic.icon;
+                const selected = activeTopic === topic.slug;
+                return (
+                  <button
+                    key={topic.slug}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => setActiveTopic(selected ? null : topic.slug)}
+                    className={cn(
+                      'min-w-0 rounded-2xl border px-3 py-3 text-left transition-colors',
+                      selected
+                        ? 'border-brand-300 bg-[#faf8ff] shadow-[0_6px_18px_-12px_rgba(60,31,142,0.55)]'
+                        : 'border-[#ece8f5] bg-white hover:bg-[#faf8ff]',
+                    )}
+                  >
+                    <span
+                      className="flex h-9 w-9 items-center justify-center rounded-xl"
+                      style={{ background: topic.bg, color: topic.tone }}
+                    >
+                      <Icon size={18} />
+                    </span>
+                    <span className="mt-2 block break-words text-[11px] font-semibold leading-snug text-ink-900">
+                      {topic.title}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Topic content */}
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <h3 className="text-[13px] font-bold tracking-tight text-ink-900">
+              {activeService ? `${activeService.title} articles` : 'Rights & legal articles'}
+            </h3>
+            <span className="text-[10px] font-semibold text-ink-500">{visibleContent.length}</span>
+          </div>
+
           <div>
-            {filteredContent.length > 0 ? (
-              filteredContent.map((article) => (
+            {visibleContent.length > 0 ? (
+              visibleContent.map((article) => (
                 <div
                   key={article.id}
                   className="card card-press rounded-xl px-4 py-4 transition-transform hover:transform-y-[-1px] mb-3"
                 >
                   <div className="flex items-start gap-3">
                     <div className="flex-shrink-0 h-10 w-10 rounded-lg bg-brand-50 flex items-center justify-center">
-                      <Scale size={18} className={activeTopic === article.slug ? 'text-brand-600' : 'text-ink-300'} />
+                      <Scale size={18} className="text-brand-600" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <h3 className="text-[13px] font-semibold text-ink-900 line-clamp-1">
@@ -109,14 +158,14 @@ export default function RightsPage() {
                     </div>
                   </div>
                 </div>
-              ))) : (
-              <p className="mt-6 text-center text-ink-500">
-                No articles found. Try searching below.
+              ))
+            ) : (
+              <p className="rounded-xl bg-[#faf8ff] px-4 py-5 text-center text-[11px] leading-relaxed text-ink-500">
+                No articles in this service yet. Choose another service or show all rights articles.
               </p>
             )}
           </div>
 
-          {/* Search panel */}
           {searchOpen && (
             <Sheet
               open={searchOpen}

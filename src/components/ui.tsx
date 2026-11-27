@@ -43,14 +43,14 @@ export function Sheet({
 
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-[100]" role="dialog" aria-modal="true" aria-label={title}>
+    <div className="absolute inset-0 z-[100] overflow-hidden" role="dialog" aria-modal="true" aria-label={title}>
       <button
         type="button"
         className="absolute inset-0 bg-[#180c37]/45 backdrop-blur-[2px] animate-fade-in"
         aria-label="Close"
         onClick={onClose}
       />
-      <div className="absolute inset-x-0 bottom-0 mx-auto w-full max-w-[430px] rounded-t-[26px] bg-white px-4 pb-[calc(22px+env(safe-area-inset-bottom))] pt-3 shadow-[0_-20px_60px_-20px_rgba(24,12,55,0.45)] animate-[sheet-up_0.28s_cubic-bezier(0.2,0.8,0.2,1)_both] max-h-[86dvh] overflow-y-auto no-scrollbar sm:px-5">
+      <div className="absolute inset-x-0 bottom-0 mx-auto w-full max-w-full rounded-t-[26px] bg-white px-4 pb-[calc(22px+env(safe-area-inset-bottom))] pt-3 shadow-[0_-20px_60px_-20px_rgba(24,12,55,0.45)] animate-[sheet-up_0.28s_cubic-bezier(0.2,0.8,0.2,1)_both] max-h-[86%] overflow-y-auto no-scrollbar sm:px-5">
         <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-[#e7e2f2]" />
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>

@@ -1,17 +1,37 @@
 import { NextResponse } from 'next/server';
-import { z } from 'zod';
 import { ADMIN_ACCOUNT, DEMO_ACCOUNT, hashValue, normalizeAnswer } from '@/lib/accounts';
 
-const schema = z.object({
-  identifier: z.string().min(3).max(160).optional(),
-  email: z.string().min(3).max(160).optional(),
-  phone: z.string().min(3).max(160).optional(),
-  password: z.string().min(1).max(200),
-  securityAnswer: z.string().min(1).max(160),
-  portal: z.enum(['public', 'admin']).optional().default('public'),
-});
+type LoginPayload = {
+  identifier?: string;
+  email?: string;
+  phone?: string;
+  password: string;
+  securityAnswer: string;
+  portal: 'public' | 'admin';
+};
 
 const attempts = new Map<string, { count: number; reset: number }>();
+
+function boundedText(value: unknown, min: number, max: number): string | null {
+  return typeof value === 'string' && value.length >= min && value.length <= max ? value : null;
+}
+
+function parseLoginPayload(body: unknown): LoginPayload | null {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return null;
+
+  const value = body as Record<string, unknown>;
+  const identifier = value.identifier === undefined ? undefined : boundedText(value.identifier, 3, 160);
+  const email = value.email === undefined ? undefined : boundedText(value.email, 3, 160);
+  const phone = value.phone === undefined ? undefined : boundedText(value.phone, 3, 160);
+  const password = boundedText(value.password, 1, 200);
+  const securityAnswer = boundedText(value.securityAnswer, 1, 160);
+  const portal = value.portal === undefined ? 'public' : value.portal;
+
+  if (identifier === null || email === null || phone === null || password === null || securityAnswer === null) return null;
+  if (portal !== 'public' && portal !== 'admin') return null;
+
+  return { identifier, email, phone, password, securityAnswer, portal };
+}
 
 function rateLimited(key: string) {
   const now = Date.now();
@@ -37,12 +57,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: false, message: 'Invalid request.' }, { status: 400 });
   }
 
-  const parsed = schema.safeParse(body);
-  if (!parsed.success) {
+  const parsed = parseLoginPayload(body);
+  if (!parsed) {
     return NextResponse.json({ success: false, message: 'Please check your details.' }, { status: 400 });
   }
 
-  const identifier = (parsed.data.identifier ?? parsed.data.email ?? parsed.data.phone ?? '').trim().toLowerCase();
+  const identifier = (parsed.identifier ?? parsed.email ?? parsed.phone ?? '').trim().toLowerCase();
   const accounts = [DEMO_ACCOUNT, ADMIN_ACCOUNT];
   const user = accounts.find(
     (account) => account.username.toLowerCase() === identifier || account.phone.toLowerCase() === identifier,
@@ -53,17 +73,17 @@ export async function POST(request: Request) {
   }
 
   const [passwordHash, answerHash] = await Promise.all([
-    hashValue(parsed.data.password),
-    hashValue(normalizeAnswer(parsed.data.securityAnswer)),
+    hashValue(parsed.password),
+    hashValue(normalizeAnswer(parsed.securityAnswer)),
   ]);
   if (passwordHash !== user.passwordHash || answerHash !== user.securityAnswerHash) {
     return NextResponse.json({ success: false, message: 'Your password or security answer is incorrect.' }, { status: 401 });
   }
 
-  if (parsed.data.portal === 'admin' && user.role !== 'admin') {
+  if (parsed.portal === 'admin' && user.role !== 'admin') {
     return NextResponse.json({ success: false, message: 'This account cannot access the admin portal.' }, { status: 403 });
   }
-  if (parsed.data.portal === 'public' && user.role === 'admin') {
+  if (parsed.portal === 'public' && user.role === 'admin') {
     return NextResponse.json({ success: false, message: 'Please use the admin portal for this account.' }, { status: 403 });
   }
 
