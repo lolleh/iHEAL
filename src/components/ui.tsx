@@ -54,7 +54,7 @@ export function Sheet({
       />
       <div
         className={cn(
-          'mx-auto bg-white shadow-[0_-20px_60px_-20px_rgba(24,12,55,0.45)] animate-[sheet-up_0.28s_cubic-bezier(0.2,0.8,0.2,1)_both] max-h-[86%] overflow-y-auto no-scrollbar',
+          'mx-auto bg-white shadow-[0_-20px_60px_-20px_rgba(24,12,55,0.45)] animate-[sheet-up_0.28s_cubic-bezier(0.2,0.8,0.2,1)_both] max-h-[92%] overflow-y-auto no-scrollbar',
           floating
             ? 'fixed inset-0 m-auto h-fit w-[min(92vw,520px)] rounded-[26px] px-5 pb-6 pt-4 sm:px-6'
             : 'absolute inset-x-0 bottom-0 w-full max-w-full rounded-t-[26px] px-4 pb-[calc(22px+env(safe-area-inset-bottom))] pt-3 sm:px-5',

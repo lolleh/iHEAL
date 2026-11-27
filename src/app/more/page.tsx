@@ -315,17 +315,17 @@ export default function MorePage() {
             <p className="text-[11px] leading-relaxed text-ink-500 mb-4">
               Are you sure you want to log out? Your session will end and you'll need to sign in again to access saved data.
             </p>
-            <div className="flex flex-col gap-2 min-[360px]:flex-row min-[360px]:gap-3">
+            <div className="grid grid-cols-2 gap-3">
               <button
                 type="button"
-                className="flex-1 btn btn-ghost text-[10px]"
+                className="btn btn-ghost w-full !py-3 text-[10px]"
                 onClick={() => setLogoutOpen(false)}
               >
                 Cancel
               </button>
               <button
                 type="button"
-                className="flex-1 btn btn-danger text-[10px]"
+                className="btn btn-danger w-full !py-3 text-[10px]"
                 onClick={() => {
                   localStorage.removeItem('iheal_name');
                   localStorage.removeItem('iheal_email');

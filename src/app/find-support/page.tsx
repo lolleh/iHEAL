@@ -374,7 +374,7 @@ export default function FindSupportPage() {
             eyebrow="Connect with a verified service"
           >
             <form
-              className="space-y-4 p-4"
+              className="space-y-3 px-1 pb-2 pt-0"
               onSubmit={(e) => {
                 e.preventDefault();
                 // Create referral
@@ -392,13 +392,13 @@ export default function FindSupportPage() {
                 }, 100);
               }}
             >
-              <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
+              <div className="grid grid-cols-1 gap-2 min-[360px]:grid-cols-2">
                 <div>
-                  <label className="label text-[10px] text-ink-700 mb-1">
+                  <label className="label mb-0.5 text-[10px] text-ink-700">
                     Service needed
                   </label>
                   <select
-                    className="input"
+                    className="input !py-2.5 text-[12px]"
                     value={newReferral.service}
                     onChange={(e) => setNewReferral({ ...newReferral, service: e.target.value })}
                   >
@@ -409,11 +409,11 @@ export default function FindSupportPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="label text-[10px] text-ink-700 mb-1">
+                  <label className="label mb-0.5 text-[10px] text-ink-700">
                     Provider
                   </label>
                   <select
-                    className="input"
+                    className="input !py-2.5 text-[12px]"
                     value={newReferral.provider}
                     onChange={(e) => setNewReferral({ ...newReferral, provider: e.target.value })}
                   >
@@ -428,11 +428,11 @@ export default function FindSupportPage() {
               </div>
 
               <div>
-                <label className="label text-[10px] text-ink-700 mb-1">
+                <label className="label mb-0.5 text-[10px] text-ink-700">
                   Preferred contact
                 </label>
                 <select
-                  className="input"
+                  className="input !py-2.5 text-[12px]"
                   value={newReferral.preferred_contact}
                   onChange={(e) => setNewReferral({ ...newReferral, preferred_contact: e.target.value })}
                 >
@@ -443,7 +443,7 @@ export default function FindSupportPage() {
               </div>
 
               <div>
-                <label className="label text-[10px] text-ink-700 mb-1">
+                <label className="label mb-0.5 text-[10px] text-ink-700">
                   Contact value (phone/number)
                 </label>
                 <input
@@ -451,35 +451,35 @@ export default function FindSupportPage() {
                   value={newReferral.contact_value}
                   onChange={(e) => setNewReferral({ ...newReferral, contact_value: e.target.value })}
                   placeholder="+232 76 ..."
-                  className="input"
+                  className="input !py-2.5 text-[12px]"
                   aria-label="Contact value"
                 />
               </div>
 
               <div>
-                <label className="label text-[10px] text-ink-700 mb-1">
+                <label className="label mb-0.5 text-[10px] text-ink-700">
                   Notes
                 </label>
                 <textarea
-                  rows={3}
+                  rows={2}
                   value={newReferral.notes}
                   onChange={(e) => setNewReferral({ ...newReferral, notes: e.target.value })}
-                  className="input h-[60px] resize-none"
+                  className="input !h-[64px] !py-2.5 resize-none text-[12px]"
                   aria-label="Notes"
                 />
               </div>
 
-              <div className="flex gap-3">
+              <div className="sticky bottom-0 -mx-1 grid grid-cols-2 gap-3 bg-white px-1 pb-1 pt-2">
                 <button
                   type="button"
-                  className="flex-1 btn btn-ghost text-[10px] mt-3"
+                  className="btn btn-ghost w-full !py-3 text-[10px]"
                   onClick={() => setShowReferralForm(false)}
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 btn btn-primary text-[10px] mt-3"
+                  className="btn btn-primary w-full !py-3 text-[10px]"
                 >
                   Submit Referral
                 </button>
