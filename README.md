@@ -1,0 +1,102 @@
+# iHEAL
+
+iHEAL is a women's health, safety, rights and empowerment platform for Sierra Leone. It provides trusted, reviewable health information, a searchable support-service directory, private cycle and symptom tracking, referrals, provider messaging, and a secure admin portal for maintaining content and providers.
+
+Repository description: **iHEAL — a responsive Sierra Leone women's health, safety, rights and empowerment platform with public mobile/web experiences and an admin portal.**
+
+## Features
+
+- Mobile-first public app with Care & Wellness, Rights & Legal, Feel Better, Choices & Planning, Safe Support and Find Support modules.
+- Reviewed care topics including Menstrual Health, Reproductive Health, Family Planning, Uterine Health and Maternal Health.
+- Cycle Tracker with period logs, fertility insights, pregnancy and perimenopause modes, and private symptom/mood tracking stored on device.
+- Find Support directory with district/community search, live geolocation fallback, distance sorting, online presence, chat and referral requests.
+- Optional account signup and security-question login for public and admin portals.
+- Admin portal with dashboard, content management, provider management, referrals management, analytics and settings.
+- Responsive web experience at `/web` and admin portal at `/admin`.
+
+## Tech stack
+
+- Next.js 15 App Router
+- React 19
+- TypeScript
+- Tailwind CSS
+- lucide-react
+- Playwright for browser regression checks
+
+## Getting started
+
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:3200`.
+
+Production build:
+
+```bash
+npm run build
+npm start
+```
+
+Type checking:
+
+```bash
+npm run typecheck
+```
+
+## Main routes
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Entry screen |
+| `/home` | Mobile app home |
+| `/web` | Desktop web experience |
+| `/login` | Public login and optional signup |
+| `/care` | Care & Wellness topics |
+| `/care/[topic]` | Care topic detail |
+| `/article/[slug]` | Reviewed article |
+| `/cycle` | Cycle and symptom tracker |
+| `/find-support` | Service directory and map |
+| `/referral/new` | Referral request form |
+| `/admin/login` | Admin login |
+| `/admin` | Admin dashboard |
+| `/admin/content` | Content management |
+| `/admin/providers` | Provider management |
+| `/admin/referrals` | Referral management |
+| `/admin/analytics` | Content, symptom/mood and usage analysis |
+| `/admin/settings` | App settings |
+
+## Demo accounts
+
+| Portal | Username | Password | Security answer |
+| --- | --- | --- | --- |
+| Public | `fatmata` | `Fatmata@2026` | `mercy` |
+| Admin | `admin` | `Admin@2026` | `kabala` |
+
+The public and admin portals both require a security answer at every login. Accounts are optional; people can browse without signing in.
+
+## Data and privacy notes
+
+- Articles, providers and referrals are seeded from `src/lib/data.ts` so the app runs without external services.
+- Accounts, messages, referrals and admin-created content/providers are stored in browser `localStorage`.
+- Sensitive cycle, symptom and temperature data is stored only on the device that entered it and is not sent to administrators.
+- Admin-created content and providers are available in the admin preview/directory on the same browser.
+- Authentication in this build is a local demo implementation, not a production identity provider.
+
+## Admin content and providers
+
+Administrators can add, view and edit content and providers from the admin portal:
+
+- Content: `/admin/content`, `/admin/content/new`, `/admin/content/view?id=...`, `/admin/content/edit?id=...`
+- Providers: `/admin/providers`, `/admin/providers/new`, `/admin/providers/view?id=...`, `/admin/providers/edit?id=...`
+
+These screens persist changes in browser storage and are designed for the seeded/demo backend.
+
+## Verification
+
+The app has been verified with:
+
+- `npm run typecheck`
+- `npm run build`
+- Playwright browser checks covering login, signup, admin portal, responsive layouts, content actions, provider actions, support directory, chat, referrals and the web experience.
