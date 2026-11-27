@@ -6,6 +6,11 @@ coverage/
 .env
 .env.*
 *.log
+/.open-next/
+/.wrangler/
+/cloudflare-env.d.ts
+/.dev.vars
+/.dev.vars.*
 data/*.db
 data/*.db-shm
 data/*.db-wal

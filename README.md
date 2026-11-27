@@ -45,6 +45,19 @@ Type checking:
 npm run typecheck
 ```
 
+## Cloudflare deployment
+
+This branch adds an OpenNext Cloudflare deployment without changing the `main` version.
+
+```bash
+npm install
+npm run build:cloudflare
+npm run preview:cloudflare
+npm run deploy:cloudflare
+```
+
+`wrangler.jsonc` contains the Workers configuration. The adapter output is generated in `.open-next/` and is ignored by Git. The original Next.js scripts (`dev`, `build`, `start`, `typecheck`) are unchanged.
+
 ## Main routes
 
 | Route | Purpose |
