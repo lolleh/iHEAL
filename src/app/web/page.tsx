@@ -30,35 +30,22 @@ export default function WebHomePage() {
 
       <main>
         <section className="relative overflow-hidden bg-gradient-to-br from-[#4b2394] via-[#3b1e8d] to-[#6b3bbd] text-white">
-          <div className="mx-auto grid w-full max-w-[1440px] items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:gap-14 lg:py-24">
-            <div className="min-w-0">
+          <div className="mx-auto flex w-full max-w-[1440px] justify-center px-4 py-12 sm:px-6 sm:py-16 lg:py-24">
+            <div className="w-full max-w-3xl text-center">
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/70 sm:text-[12px] sm:tracking-[0.18em]">iHEAL web experience</p>
               <h1 className="mt-4 text-[clamp(2rem,7vw,3.5rem)] font-bold leading-[1.12] tracking-tight">
                 Health. Safety. Rights.
                 <br /> Empowerment for every woman.
               </h1>
-              <p className="mt-5 max-w-xl text-[clamp(13px,2.6vw,14px)] leading-relaxed text-white/80">
+              <p className="mx-auto mt-5 max-w-xl text-[clamp(13px,2.6vw,14px)] leading-relaxed text-white/80">
                 Trusted information, verified services and confidential support for women and girls in Sierra Leone — on mobile and on the web.
               </p>
-              <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
+              <div className="mt-8 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center">
                 <a href="#services" className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-[12px] font-bold text-[#3b1e8d] hover:bg-white/90 sm:w-auto">
                   Find support <ArrowRight size={15} />
                 </a>
                 <Link href="/home" className="inline-flex w-full items-center justify-center rounded-full border border-white/40 px-6 py-3 text-[12px] font-semibold text-white hover:bg-white/10 sm:w-auto">Open mobile app</Link>
               </div>
-            </div>
-            <div className="relative mt-8 flex min-h-[clamp(220px,52vw,360px)] w-full min-w-0 items-end justify-center sm:mt-0">
-              <div className="pointer-events-none absolute bottom-3 left-1/2 h-[clamp(120px,30vw,240px)] w-[clamp(220px,52vw,430px)] -translate-x-1/2 rounded-[50%] bg-white/10 blur-2xl" />
-              <img
-                src="/images/eunice-cutout.webp"
-                alt="A smiling health worker"
-                className="relative z-0 h-auto w-[clamp(115px,21vw,200px)] object-contain object-bottom drop-shadow-2xl"
-              />
-              <img
-                src="/images/doctor-cutout.webp"
-                alt="A smiling doctor"
-                className="relative z-10 -ml-[clamp(10px,2vw,28px)] h-auto w-[clamp(140px,25vw,245px)] object-contain object-bottom drop-shadow-2xl"
-              />
             </div>
           </div>
         </section>
