@@ -13,7 +13,7 @@ export default function WebHomePage() {
   return (
     <div className="min-h-screen bg-[#f7f6fd] text-ink-900">
       <header className="sticky top-0 z-40 border-b border-[#ebe7f5] bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:gap-6 sm:px-5">
+        <div className="mx-auto flex max-w-[1440px] items-center gap-3 px-4 py-3 sm:gap-6 sm:px-5">
           <div className="sm:hidden"><Logo size="sm" showTagline={false} href="/web" /></div>
           <div className="hidden sm:block"><Logo size="md" href="/web" /></div>
           <nav className="ml-4 hidden gap-5 text-[12px] font-semibold text-ink-600 md:flex">
@@ -30,8 +30,8 @@ export default function WebHomePage() {
 
       <main>
         <section className="relative overflow-hidden bg-gradient-to-br from-[#4b2394] via-[#3b1e8d] to-[#6b3bbd] text-white">
-          <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:py-24">
-            <div>
+          <div className="mx-auto grid w-full max-w-[1440px] items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:gap-14 lg:py-24">
+            <div className="min-w-0">
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/70 sm:text-[12px] sm:tracking-[0.18em]">iHEAL web experience</p>
               <h1 className="mt-4 text-[clamp(2rem,7vw,3.5rem)] font-bold leading-[1.12] tracking-tight">
                 Health. Safety. Rights.
@@ -47,37 +47,37 @@ export default function WebHomePage() {
                 <Link href="/home" className="inline-flex w-full items-center justify-center rounded-full border border-white/40 px-6 py-3 text-[12px] font-semibold text-white hover:bg-white/10 sm:w-auto">Open mobile app</Link>
               </div>
             </div>
-            <div className="relative flex min-h-[clamp(220px,52vw,340px)] w-full items-end justify-center">
-              <img src="/images/eunice-cutout.webp" alt="A smiling health worker" className="h-[clamp(150px,38vw,230px)] w-auto max-w-[45%] object-contain object-bottom drop-shadow-2xl" />
-              <img src="/images/doctor-cutout.webp" alt="A smiling doctor" className="-ml-[6vw] h-[clamp(165px,42vw,330px)] w-auto max-w-[50%] object-contain object-bottom drop-shadow-2xl sm:-ml-12" />
+            <div className="relative mt-6 flex min-h-[clamp(230px,58vw,360px)] w-full min-w-0 items-end justify-center sm:mt-0">
+              <img src="/images/eunice-cutout.webp" alt="A smiling health worker" className="h-[clamp(160px,34vw,250px)] w-auto max-w-[42%] object-contain object-bottom drop-shadow-2xl" />
+              <img src="/images/doctor-cutout.webp" alt="A smiling doctor" className="-ml-[4vw] h-[clamp(180px,38vw,340px)] w-auto max-w-[48%] object-contain object-bottom drop-shadow-2xl sm:-ml-10" />
             </div>
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        <section className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 sm:py-12">
+          <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-4 sm:gap-4">
             {[
               ['12,540', 'Women reached'],
               ['284', 'Referrals handled'],
               [String(providers.length), 'Verified providers'],
               ['14', 'Districts covered'],
             ].map(([value, label]) => (
-              <div key={label} className="rounded-2xl bg-white p-5 shadow-sm">
-                <p className="text-2xl font-bold text-[#5426a4]">{value}</p>
+              <div key={label} className="rounded-2xl bg-white p-4 shadow-sm sm:p-5">
+                <p className="text-[22px] font-bold text-[#5426a4] sm:text-2xl">{value}</p>
                 <p className="mt-1 text-[11px] text-ink-500">{label}</p>
               </div>
             ))}
           </div>
         </section>
 
-        <section id="modules" className="mx-auto max-w-7xl px-4 pb-14 sm:px-6">
+        <section id="modules" className="mx-auto max-w-[1440px] px-4 pb-14 sm:px-6">
           <h2 className="text-[clamp(1.4rem,4.5vw,1.75rem)] font-bold tracking-tight">Explore iHEAL</h2>
           <p className="mt-2 text-[13px] text-ink-500">Choose the support you need. No account is required to read public information.</p>
           <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {MODULES.map((module, index) => {
               const Icon = MODULE_ICONS[index];
               return (
-                <Link key={module.key} href={module.href} className="group rounded-2xl bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                <Link key={module.key} href={module.href} className="group rounded-2xl bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md sm:p-6">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#f2edfb] text-[#5b2bb5]"><Icon size={21} /></span>
                   <h3 className="mt-4 text-[15px] font-bold">{module.title}</h3>
                   <p className="mt-1.5 text-[12px] leading-relaxed text-ink-500">{module.short}</p>
@@ -88,7 +88,7 @@ export default function WebHomePage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6">
+        <section className="mx-auto max-w-[1440px] px-4 pb-14 sm:px-6">
           <div className="grid gap-6 rounded-3xl bg-white p-5 shadow-sm sm:p-8 lg:grid-cols-2">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#b84bd3]">Care & Wellness</p>
@@ -108,7 +108,7 @@ export default function WebHomePage() {
           </div>
         </section>
 
-        <section id="services" className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
+        <section id="services" className="mx-auto max-w-[1440px] px-4 pb-20 sm:px-6">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
             <div>
               <h2 className="text-[clamp(1.4rem,4.5vw,1.75rem)] font-bold tracking-tight">Verified support services</h2>
@@ -121,7 +121,7 @@ export default function WebHomePage() {
       </main>
 
       <footer className="border-t border-[#ebe7f5] bg-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-8 text-[11px] text-ink-500">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-8 text-[11px] text-ink-500 sm:px-6">
           <p>iHEAL — Healthy. Safe. Empowered.</p>
           <div className="flex gap-5">
             <Link href="/home" className="hover:text-brand-700">Mobile app</Link>

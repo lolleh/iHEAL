@@ -2,31 +2,14 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Calendar, Eye, MapPin, Shield, Sun, UserRound, X } from 'lucide-react';
+import { Calendar, MapPin, Shield, Sun, UserRound } from 'lucide-react';
 import { PhoneShell } from '@/components/PhoneShell';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { BottomNav } from '@/components/BottomNav';
-import { Accordion, Sheet, Toast, Toggle } from '@/components/ui';
 
 export default function MorePage() {
   const [name, setName] = useState('Fatmata');
   const [email, setEmail] = useState('fatmata@iheal.sl');
-  const [phone, setPhone] = useState('+232 76 111 231');
-  const [privacyOpen, setPrivacyOpen] = useState(false);
-  const [changePasswordOpen, setChangePasswordOpen] = useState(false);
-  const [notificationsOpen, setNotificationsOpen] = useState(false);
-  const [toast, setToast] = useState<string | null>(null);
-  const [notificationSettings, setNotificationSettings] = useState<Record<string, string>>({
-    notifications_sensitive: 'off',
-  });
-  const [changePassword, setChangePassword] = useState({
-    current: '',
-    new: '',
-    confirm: '',
-  });
-  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
-  const [showNewPassword, setShowNewPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   useEffect(() => {
     const stored = localStorage.getItem('iheal_name');
@@ -34,13 +17,6 @@ export default function MorePage() {
     const storedEmail = localStorage.getItem('iheal_email');
     if (storedEmail) setEmail(storedEmail);
   }, []);
-
-  const toggleNotification = (key: string) => {
-    setNotificationSettings((current) => ({
-      ...current,
-      [key]: current[key] === 'on' ? 'off' : 'on',
-    }));
-  };
 
   return (
     <PhoneShell statusTone="dark">
@@ -123,27 +99,24 @@ export default function MorePage() {
           <div className="mb-4 border-b border-[#f6e3c8] pb-3">
             <h3 className="text-[11px] font-semibold text-ink-700 mb-3">Account</h3>
             <div className="space-y-2">
-              <button
-                type="button"
+              <Link
+                href="/change-password"
                 className="w-full flex items-center justify-between rounded-xl px-4 py-2.5 text-[11px] font-medium text-ink-700 hover:text-brand-700 transition-colors"
-                onClick={() => setChangePasswordOpen(true)}
               >
                 Change Password
-              </button>
-              <button
-                type="button"
+              </Link>
+              <Link
+                href="/notifications"
                 className="w-full flex items-center justify-between rounded-xl px-4 py-2.5 text-[11px] font-medium text-ink-700 hover:text-brand-700 transition-colors"
-                onClick={() => setNotificationsOpen(true)}
               >
                 Notifications
-              </button>
-              <button
-                type="button"
+              </Link>
+              <Link
+                href="/privacy"
                 className="w-full flex items-center justify-between rounded-xl px-4 py-2.5 text-[11px] font-medium text-ink-700 hover:text-brand-700 transition-colors"
-                onClick={() => setPrivacyOpen(true)}
               >
                 Privacy & Safety
-              </button>
+              </Link>
               <Link
                 href="/logout"
                 className="w-full flex items-center justify-between rounded-xl px-4 py-2.5 text-[11px] font-medium text-ink-700 hover:text-brand-700 transition-colors"
@@ -152,160 +125,9 @@ export default function MorePage() {
               </Link>
             </div>
           </div>
-
-          {/* Change Password Sheet */}
-          <Sheet
-            open={changePasswordOpen}
-            onClose={() => setChangePasswordOpen(false)}
-            title="Change Password"
-            eyebrow="Account security"
-          >
-            <form
-              className="space-y-4 p-4"
-              onSubmit={(e) => {
-                e.preventDefault();
-                const { current, new: newPass, confirm } = changePassword;
-                if (newPass !== confirm) {
-                  setToast('Passwords do not match');
-                  return;
-                }
-                // In a real app, verify current password and update
-                setChangePasswordOpen(false);
-                setToast('Password updated successfully');
-              }}
-            >
-              <div>
-                <label className="label text-[10px] text-ink-700 mb-1">Current password</label>
-                <div className="flex items-center gap-2">
-                  <input
-                    type={showCurrentPassword ? 'text' : 'password'}
-                    value={changePassword.current}
-                    onChange={(e) => setChangePassword({ ...changePassword, current: e.target.value })}
-                    className="input flex-1 h-[42px]"
-                    aria-label="Current password"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowCurrentPassword((v) => !v)}
-                    className="icon-btn text-ink-400 text-xs"
-                  >
-                    {showCurrentPassword ? <X size={14} /> : <Eye size={14} />}
-                  </button>
-                </div>
-              </div>
-
-              <div>
-                <label className="label text-[10px] text-ink-700 mb-1">New password</label>
-                <div className="flex items-center gap-2">
-                  <input
-                    type={showNewPassword ? 'text' : 'password'}
-                    value={changePassword.new}
-                    onChange={(e) => setChangePassword({ ...changePassword, new: e.target.value })}
-                    className="input flex-1 h-[42px]"
-                    aria-label="New password"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowNewPassword((v) => !v)}
-                    className="icon-btn text-ink-400 text-xs"
-                  >
-                    {showNewPassword ? <X size={14} /> : <Eye size={14} />}
-                  </button>
-                </div>
-              </div>
-
-              <div>
-                <label className="label text-[10px] text-ink-700 mb-1">Confirm password</label>
-                <div className="flex items-center gap-2">
-                  <input
-                    type={showConfirmPassword ? 'text' : 'password'}
-                    value={changePassword.confirm}
-                    onChange={(e) => setChangePassword({ ...changePassword, confirm: e.target.value })}
-                    className="input flex-1 h-[42px]"
-                    aria-label="Confirm password"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowConfirmPassword((v) => !v)}
-                    className="icon-btn text-ink-400 text-xs"
-                  >
-                    {showConfirmPassword ? <X size={14} /> : <Eye size={14} />}
-                  </button>
-                </div>
-              </div>
-
-              <button type="submit" className="btn btn-primary w-full text-[11px]">
-                Update Password
-              </button>
-            </form>
-          </Sheet>
-
-          {/* Notifications Sheet */}
-          <Sheet
-            open={notificationsOpen}
-            onClose={() => setNotificationsOpen(false)}
-            title="Notifications"
-            eyebrow="Sensitive topics"
-          >
-            <p className="text-[12px] leading-relaxed text-ink-500 mb-4">
-              Sensitive notifications are off by default. You will only receive messages you have chosen to receive, and they will
-              never mention abuse, reproductive health or legal support.
-            </p>
-            <div className="grid grid-cols-1 gap-1 min-[520px]:grid-cols-2 min-[520px]:gap-3">
-              <Toggle
-                checked={notificationSettings.notifications_sensitive === 'on'}
-                onChange={(v) => toggleNotification('notifications_sensitive')}
-                label="Sensitive topic alerts"
-                description="Receive alerts about safety, reproductive health and legal updates"
-              />
-              <Toggle
-                checked={false}
-                onChange={() => {}}
-                label="Daily summary"
-                description="Morning summary of new content"
-              />
-            </div>
-            <button type="button" className="btn btn-primary mt-4 w-full text-[11px]">
-              Save Settings
-            </button>
-          </Sheet>
-
-          {/* Privacy Sheet */}
-          <Sheet
-            open={privacyOpen}
-            onClose={() => setPrivacyOpen(false)}
-            title="Privacy & Safety"
-            eyebrow="Your data, your control"
-          >
-            <p className="text-[11px] leading-relaxed text-ink-500 mb-4">
-              Your cycle data, saved articles and preferences stay on your device. iHEAL does not track your activity or share
-              data with third parties. Read our full privacy policy in More → Privacy Policy.
-            </p>
-            <Accordion items={[
-              {
-                question: 'Data storage',
-                answer:
-                  'All personal data (cycle records, saved items, journals) is stored locally on this device using secure localStorage. No server copy exists unless you create an account and sign in.',
-              },
-              {
-                question: 'Emergency exit',
-                answer:
-                  'Use the Quick Help page to quickly navigate away. Consider using a private/incognito browser window if someone may check your device.',
-              },
-              {
-                question: 'Delete all data',
-                answer:
-                  'In More → Settings → Change Password, or clear cycle data from the Cycle Tracker. Account data can be removed by contacting support.',
-              },
-            ]} />
-            <button type="button" className="btn btn-soft mt-4 w-full text-[10px]">
-              Read Full Privacy Policy
-            </button>
-          </Sheet>
         </div>
       </div>
 
-      <Toast message={toast} onDone={() => setToast(null)} />
       <BottomNav />
     </PhoneShell>
   );

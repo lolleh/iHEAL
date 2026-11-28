@@ -1,38 +1,36 @@
 'use client';
 
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useMemo, useState, type KeyboardEvent } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   Baby,
-  BookOpen,
-  CalendarDays,
   CalendarHeart,
-  ChevronRight,
   HeartPulse,
   MapPin,
   Scale,
   Search,
-  Shield,
 } from 'lucide-react';
 import { PhoneShell } from '@/components/PhoneShell';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { BottomNav } from '@/components/BottomNav';
-import { Accordion, Sheet, Segmented } from '@/components/ui';
+import { Sheet, Segmented } from '@/components/ui';
 import { getContent } from '@/lib/data';
-import { formatDate } from '@/lib/utils';
+import { suggestLearn, type LearnSearchItem, type LearnSuggestion } from '@/lib/search';
 
 export default function LearnPage() {
+  const router = useRouter();
   const [tab, setTab] = useState<'care' | 'rights' | 'wellness'>('care');
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
 
   const careContent = useMemo(
-    () => getContent({ module: 'CARE_WELLNESS', status: 'published', limit: 6 }),
+    () => getContent({ module: 'CARE_WELLNESS', status: 'published', limit: 50 }),
     [],
   );
 
   const rightsContent = useMemo(
-    () => getContent({ module: 'RIGHTS_LEGAL', status: 'published', limit: 6 }),
+    () => getContent({ module: 'RIGHTS_LEGAL', status: 'published', limit: 50 }),
     [],
   );
 
@@ -62,6 +60,58 @@ export default function LearnPage() {
       ],
     [],
   );
+
+  const allContent = useMemo(
+    () => getContent({ status: 'published', limit: 50 }),
+    [],
+  );
+
+  const searchIndex = useMemo<LearnSearchItem[]>(
+    () => [
+      ...allContent.map((article) => ({
+        id: `content-${article.id}`,
+        title: String(article.title ?? ''),
+        excerpt: String(article.excerpt ?? ''),
+        category: String(article.category ?? 'Learn'),
+        body: String(article.body ?? ''),
+        keywords:
+          article.module === 'RIGHTS_LEGAL'
+            ? ['rights', 'legal', 'law', 'abuse', 'violence', 'safety', 'protection']
+            : article.module === 'CARE_WELLNESS'
+              ? ['care', 'health', 'wellness', 'symptoms', 'body']
+              : ['emotional', 'wellbeing', 'stress', 'mood', 'support'],
+        href: `/article/${article.slug}`,
+        kind: 'article' as const,
+      })),
+      ...wellnessModules.map((module) => ({
+        id: `guide-${module.slug}`,
+        title: module.title,
+        excerpt: `${module.key} guide`,
+        category: module.key,
+        body: '',
+        keywords: [module.key, 'wellness', 'guide'],
+        href: `/care/${module.slug}`,
+        kind: 'guide' as const,
+      })),
+    ],
+    [allContent, wellnessModules],
+  );
+
+  const suggestions = useMemo(() => suggestLearn(query, searchIndex, 6), [query, searchIndex]);
+  const hasQuery = query.trim().length > 0;
+
+  function handleSearchKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key === 'Escape') {
+      setQuery('');
+      return;
+    }
+    if (event.key === 'Enter' && suggestions[0]) {
+      event.preventDefault();
+      setSearchOpen(false);
+      setQuery('');
+      router.push(suggestions[0].item.href);
+    }
+  }
 
   return (
     <PhoneShell statusTone="dark">
@@ -94,11 +144,17 @@ export default function LearnPage() {
             <input
               type="text"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search articles…"
-              className="input mt-2 w-full h-[42px] bg-[#f5f4fb] text-[12px]"
+              onChange={(event) => setQuery(event.target.value)}
+              onKeyDown={handleSearchKeyDown}
+              placeholder="Search articles, symptoms or topics…"
+              className="input mt-2 h-[42px] bg-[#f5f4fb] text-[12px]"
               aria-label="Search articles"
             />
+            {hasQuery && (
+              <div className="mt-2">
+                <SearchSuggestions suggestions={suggestions} query={query} onNavigate={() => setQuery('')} />
+              </div>
+            )}
           </div>
 
           <div>
@@ -115,21 +171,38 @@ export default function LearnPage() {
           >
             <form
               className="space-y-3 p-4"
-              onSubmit={(e) => {
-                e.preventDefault();
+              onSubmit={(event) => {
+                event.preventDefault();
+                if (suggestions[0]) {
+                  setSearchOpen(false);
+                  setQuery('');
+                  router.push(suggestions[0].item.href);
+                  return;
+                }
                 setSearchOpen(false);
               }}
             >
               <input
                 type="text"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search articles, topics, or keywords…"
+                onChange={(event) => setQuery(event.target.value)}
+                onKeyDown={handleSearchKeyDown}
+                placeholder="Try “period pain” or “birth control”…"
                 className="input h-[42px] bg-white"
                 aria-label="Search learn content"
               />
+              {hasQuery && (
+                <SearchSuggestions
+                  suggestions={suggestions}
+                  query={query}
+                  onNavigate={() => {
+                    setSearchOpen(false);
+                    setQuery('');
+                  }}
+                />
+              )}
               <button type="submit" className="btn btn-primary w-full text-[11px]">
-                Search
+                Open Top Match
               </button>
             </form>
           </Sheet>
@@ -138,6 +211,54 @@ export default function LearnPage() {
 
       <BottomNav />
     </PhoneShell>
+  );
+}
+
+function SearchSuggestions({
+  suggestions,
+  query,
+  onNavigate,
+}: {
+  suggestions: LearnSuggestion[];
+  query: string;
+  onNavigate: () => void;
+}) {
+  if (!query.trim()) return null;
+  if (suggestions.length === 0) {
+    return (
+      <p className="rounded-xl bg-[#faf8ff] px-3 py-3 text-[10.5px] leading-relaxed text-ink-500">
+        No close matches for “{query.trim()}”. Try a shorter word like period, womb, rights or pregnancy.
+      </p>
+    );
+  }
+
+  return (
+    <div className="rounded-xl border border-[#ece7f8] bg-white p-2 shadow-sm">
+      <p className="px-1 pb-1.5 text-[9.5px] font-semibold uppercase tracking-[0.12em] text-ink-400">
+        Closest matches
+      </p>
+      <div className="space-y-1">
+        {suggestions.map(({ item, exact, matched }) => (
+          <Link
+            key={item.id}
+            href={item.href}
+            onClick={onNavigate}
+            className="block rounded-lg px-2 py-2 transition hover:bg-[#f7f4fe]"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <p className="min-w-0 flex-1 truncate text-[11px] font-semibold text-ink-900">{item.title}</p>
+              <span className="shrink-0 rounded-full bg-brand-50 px-1.5 py-0.5 text-[8px] font-bold uppercase text-brand-700">
+                {exact ? 'Match' : 'Closest'}
+              </span>
+            </div>
+            <p className="mt-0.5 truncate text-[9px] text-ink-500">
+              {item.category}
+              {matched.length > 0 ? ` · ${matched.join(', ')}` : ''}
+            </p>
+          </Link>
+        ))}
+      </div>
+    </div>
   );
 }
 

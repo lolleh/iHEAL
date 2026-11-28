@@ -1,19 +1,25 @@
 import type { Metadata, Viewport } from 'next';
-import { Poppins, Lora } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { PwaRegister } from '@/components/PwaRegister';
 
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+const poppins = localFont({
+  src: [
+    { path: '../../public/fonts/poppins-400.woff2', weight: '400', style: 'normal' },
+    { path: '../../public/fonts/poppins-500.woff2', weight: '500', style: 'normal' },
+    { path: '../../public/fonts/poppins-600.woff2', weight: '600', style: 'normal' },
+    { path: '../../public/fonts/poppins-700.woff2', weight: '700', style: 'normal' },
+    { path: '../../public/fonts/poppins-800.woff2', weight: '800', style: 'normal' },
+  ],
   variable: '--font-poppins',
   display: 'swap',
 });
 
-const lora = Lora({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  style: ['normal', 'italic'],
+const lora = localFont({
+  src: [
+    { path: '../../public/fonts/lora-normal.woff2', weight: '500 700', style: 'normal' },
+    { path: '../../public/fonts/lora-italic.woff2', weight: '500 700', style: 'italic' },
+  ],
   variable: '--font-lora',
   display: 'swap',
 });
