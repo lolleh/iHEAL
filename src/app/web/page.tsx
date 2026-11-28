@@ -47,9 +47,18 @@ export default function WebHomePage() {
                 <Link href="/home" className="inline-flex w-full items-center justify-center rounded-full border border-white/40 px-6 py-3 text-[12px] font-semibold text-white hover:bg-white/10 sm:w-auto">Open mobile app</Link>
               </div>
             </div>
-            <div className="relative mt-6 flex min-h-[clamp(230px,58vw,360px)] w-full min-w-0 items-end justify-center sm:mt-0">
-              <img src="/images/eunice-cutout.webp" alt="A smiling health worker" className="h-[clamp(160px,34vw,250px)] w-auto max-w-[42%] object-contain object-bottom drop-shadow-2xl" />
-              <img src="/images/doctor-cutout.webp" alt="A smiling doctor" className="-ml-[4vw] h-[clamp(180px,38vw,340px)] w-auto max-w-[48%] object-contain object-bottom drop-shadow-2xl sm:-ml-10" />
+            <div className="relative mt-8 flex min-h-[clamp(220px,52vw,360px)] w-full min-w-0 items-end justify-center sm:mt-0">
+              <div className="pointer-events-none absolute bottom-3 left-1/2 h-[clamp(120px,30vw,240px)] w-[clamp(220px,52vw,430px)] -translate-x-1/2 rounded-[50%] bg-white/10 blur-2xl" />
+              <img
+                src="/images/eunice-cutout.webp"
+                alt="A smiling health worker"
+                className="relative z-0 h-auto w-[clamp(115px,21vw,200px)] object-contain object-bottom drop-shadow-2xl"
+              />
+              <img
+                src="/images/doctor-cutout.webp"
+                alt="A smiling doctor"
+                className="relative z-10 -ml-[clamp(10px,2vw,28px)] h-auto w-[clamp(140px,25vw,245px)] object-contain object-bottom drop-shadow-2xl"
+              />
             </div>
           </div>
         </section>
