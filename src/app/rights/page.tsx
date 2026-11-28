@@ -6,7 +6,6 @@ import { ShieldCheck, Scale, Landmark, BookOpen, Search } from 'lucide-react';
 import { PhoneShell } from '@/components/PhoneShell';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { BottomNav } from '@/components/BottomNav';
-import { Sheet } from '@/components/ui';
 import { getContent } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { MODULE_LABEL } from '@/lib/types';
@@ -20,33 +19,20 @@ const RIGHTS_TOPICS = [
 
 export default function RightsPage() {
   const [activeTopic, setActiveTopic] = useState<string | null>(null);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [query, setQuery] = useState('');
 
   const allContent = useMemo(
     () => getContent({ module: 'RIGHTS_LEGAL', status: 'published', limit: 100 }),
     [],
   );
 
-  const filteredContent = useMemo(() => {
-    if (!query.trim()) return allContent;
-    const q = query.toLowerCase();
-    return allContent.filter(
-      (item) =>
-        item.title.toLowerCase().includes(q) ||
-        item.excerpt.toLowerCase().includes(q) ||
-        item.category.toLowerCase().includes(q),
-    );
-  }, [allContent, query]);
-
   const activeService = RIGHTS_TOPICS.find((topic) => topic.slug === activeTopic);
 
   const visibleContent = useMemo(() => {
-    if (!activeService) return filteredContent;
-    return filteredContent.filter((item) =>
+    if (!activeService) return allContent;
+    return allContent.filter((item) =>
       activeService.categories.some((category) => item.category.toLowerCase().includes(category.toLowerCase())),
     );
-  }, [activeService, filteredContent]);
+  }, [activeService, allContent]);
 
   return (
     <PhoneShell statusTone="dark">
@@ -54,14 +40,9 @@ export default function RightsPage() {
         title="Rights & Legal Help"
         backHref="/home"
         right={
-          <button
-            type="button"
-            className="icon-btn"
-            aria-label="Search rights"
-            onClick={() => setSearchOpen(true)}
-          >
+          <Link href="/rights/search" className="icon-btn" aria-label="Search rights">
             <Search size={19} />
-          </button>
+          </Link>
         }
       />
       <div className="app-scroll bg-white">
@@ -71,14 +52,13 @@ export default function RightsPage() {
               <h2 className="text-[15px] font-bold tracking-tight text-ink-900">
                 {MODULE_LABEL['RIGHTS_LEGAL']}
               </h2>
-              <button
-                type="button"
+              <Link
+                href="/rights/search"
                 className="icon-btn text-ink-600 hover:bg-[#f4f1fb] rounded-lg p-1.5"
                 aria-label="Search rights"
-                onClick={() => setSearchOpen(true)}
               >
                 <Search size={16} />
-              </button>
+              </Link>
             </div>
 
             <div className="mb-2.5 flex items-center justify-between gap-3">
@@ -166,37 +146,6 @@ export default function RightsPage() {
             )}
           </div>
 
-          {searchOpen && (
-            <Sheet
-              open={searchOpen}
-              onClose={() => setSearchOpen(false)}
-              title="Search Rights Content"
-              eyebrow="Find legal information"
-            >
-              <form
-                className="space-y-3 p-4"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setSearchOpen(false);
-                }}
-              >
-                <input
-                  type="text"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search topics, articles, or keywords…"
-                  className="input h-[42px] bg-white"
-                  aria-label="Search rights content"
-                />
-                <button
-                  type="submit"
-                  className="btn btn-primary w-full text-[11px]"
-                >
-                  Search
-                </button>
-              </form>
-            </Sheet>
-          )}
         </div>
       </div>
 
