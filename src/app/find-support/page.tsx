@@ -8,6 +8,7 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { BottomNav } from '@/components/BottomNav';
 import { Segmented } from '@/components/ui';
 import { ProviderChat } from '@/components/ProviderChat';
+import { DISTRICTS } from '@/lib/accounts';
 import { getProviders } from '@/lib/data';
 import { formatDate } from '@/lib/utils';
 import type { ProviderRow } from '@/lib/types';
@@ -58,6 +59,7 @@ function mapPoint(lat: number | null, lng: number | null, center: UserLocation) 
 export default function FindSupportPage() {
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [selectedDistrict, setSelectedDistrict] = useState<string>('all');
   const [view, setView] = useState<'list' | 'map'>('list');
   const [location, setLocation] = useState<UserLocation | null>(null);
   const [locationStatus, setLocationStatus] = useState<LocationStatus>('idle');
@@ -102,9 +104,10 @@ export default function FindSupportPage() {
   const providers = useMemo(
     () => getProviders({
       category: selectedCategory === 'all' ? undefined : selectedCategory,
+      district: selectedDistrict === 'all' ? undefined : selectedDistrict,
       search: search || undefined,
     }),
-    [search, selectedCategory],
+    [search, selectedCategory, selectedDistrict],
   );
 
   const filteredProviders = useMemo(() => {
@@ -169,14 +172,35 @@ export default function FindSupportPage() {
                 </button>
               ))}
             </div>
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search providers…"
-              className="input mt-2 w-full h-[42px] bg-[#f5f4fb] text-[12px]"
-              aria-label="Search providers"
-            />
+            <div className="mt-2 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2">
+              <div>
+                <label htmlFor="district-filter" className="mb-1 block text-[10px] font-semibold text-ink-600">Select District</label>
+                <select
+                  id="district-filter"
+                  value={selectedDistrict}
+                  onChange={(e) => setSelectedDistrict(e.target.value)}
+                  className="input h-[42px] w-full bg-[#f5f4fb] text-[12px]"
+                  aria-label="Select District"
+                >
+                  <option value="all">All Districts</option>
+                  {DISTRICTS.map((district) => (
+                    <option key={district} value={district}>{district}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="provider-search" className="mb-1 block text-[10px] font-semibold text-ink-600">Search</label>
+                <input
+                  id="provider-search"
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search providers…"
+                  className="input w-full h-[42px] bg-[#f5f4fb] text-[12px]"
+                  aria-label="Search providers"
+                />
+              </div>
+            </div>
             <Segmented
               className="mt-2"
               value={view}

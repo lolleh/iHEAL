@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { MapPin, MessageCircle, Search } from 'lucide-react';
 import { ProviderChat } from '@/components/ProviderChat';
+import { DISTRICTS } from '@/lib/accounts';
 import { formatDate } from '@/lib/utils';
 import type { ProviderRow } from '@/lib/types';
 
@@ -23,6 +24,7 @@ function Presence({ provider }: { provider: ProviderRow }) {
 
 export function WebProviderDirectory({ providers }: { providers: ProviderRow[] }) {
   const [category, setCategory] = useState<string>('All Services');
+  const [district, setDistrict] = useState<string>('all');
   const [search, setSearch] = useState('');
   const [chatProvider, setChatProvider] = useState<ProviderRow | null>(null);
 
@@ -30,10 +32,11 @@ export function WebProviderDirectory({ providers }: { providers: ProviderRow[] }
     const q = search.trim().toLowerCase();
     return providers.filter((provider) => {
       if (category !== 'All Services' && provider.category !== category) return false;
+      if (district !== 'all' && provider.district !== district) return false;
       if (!q) return true;
-      return `${provider.name} ${provider.services} ${provider.district}`.toLowerCase().includes(q);
+      return `${provider.name} ${provider.services} ${provider.district} ${provider.address}`.toLowerCase().includes(q);
     });
-  }, [providers, category, search]);
+  }, [providers, category, district, search]);
 
   return (
     <div>
@@ -52,15 +55,26 @@ export function WebProviderDirectory({ providers }: { providers: ProviderRow[] }
             </button>
           ))}
         </div>
-        <div className="relative ml-auto w-full flex-1 sm:max-w-[320px] sm:min-w-[220px]">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#8b84a3]" />
-          <input
-            className="w-full rounded-full border border-[#e6e2f1] bg-white py-2.5 pl-10 pr-4 text-[12px] outline-none focus:border-[#5b2bb5]"
-            aria-label="Search providers"
-            placeholder="Search providers or districts"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-          />
+        <div className="ml-auto flex w-full flex-1 flex-col gap-2 sm:max-w-[520px] sm:flex-row">
+          <select
+            aria-label="Select District"
+            value={district}
+            onChange={(event) => setDistrict(event.target.value)}
+            className="w-full rounded-full border border-[#e6e2f1] bg-white px-4 py-2.5 text-[12px] outline-none focus:border-[#5b2bb5] sm:max-w-[220px]"
+          >
+            <option value="all">All Districts</option>
+            {DISTRICTS.map((item) => <option key={item} value={item}>{item}</option>)}
+          </select>
+          <div className="relative w-full flex-1">
+            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#8b84a3]" />
+            <input
+              className="w-full rounded-full border border-[#e6e2f1] bg-white py-2.5 pl-10 pr-4 text-[12px] outline-none focus:border-[#5b2bb5]"
+              aria-label="Search providers"
+              placeholder="Search providers or districts"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+          </div>
         </div>
       </div>
 

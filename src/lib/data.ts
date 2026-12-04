@@ -60,6 +60,12 @@ const SAMPLE_PROVIDERS: ProviderRow[] = [
   makeProvider(14, 'Safe Shelter Makeni', 'Shelter', 'Temporary safe accommodation for women and children leaving unsafe homes.', 'Private address', 'Bombali', '+232 76 000 107', '24 hours', 8.869, -12.051, 1, 'Emergency shelter, case support'),
   makeProvider(15, 'Freetown Transition House', 'Shelter', 'Short-term accommodation with counselling and referrals.', 'Private address', 'Western Area Urban', '+232 76 000 122', '24 hours', 8.49, -13.236, 1, 'Emergency shelter, counselling'),
   makeProvider(16, 'Mental Health Wellness Clinic', 'Mental Health', 'Assessment, counselling and medication review for anxiety, depression and stress.', 'Hill Station', 'Western Area Urban', '+232 76 000 123', 'Mon–Fri 9am–5pm', 8.475, -13.215, 1, 'Mental health assessment, counselling, medication review'),
+  makeProvider(17, 'Rainbo Initiative — Freetown Rainbo Centre', 'GBV Response', 'Free, confidential survivor-centred support for sexual and gender-based violence: medical treatment, psychosocial care, counselling and referrals.', 'Freetown', 'Western Area Urban', '599', 'Mon–Fri 8am–5pm; emergency support available', 8.465, -13.233, 1, 'Medical treatment, psychosocial care, counselling, legal referral, economic empowerment referral'),
+  makeProvider(18, 'Rainbo Initiative — Freetown Rainbo Centre (PCMH)', 'GBV Response', 'Free, confidential SGBV survivor support embedded at Princess Christian Maternity Hospital, providing medical care, psychosocial support and referrals.', 'Princess Christian Maternity Hospital, Freetown', 'Western Area Urban', '599', 'Mon–Fri 8am–5pm; emergency support available', 8.488, -13.218, 1, 'Medical treatment, psychosocial care, counselling, referral support'),
+  makeProvider(19, 'Rainbo Initiative — Bo Rainbo Centre', 'GBV Response', 'Free, confidential SGBV survivor support through Rainbo Initiative’s national network: medical care, psychosocial support and referrals.', 'Bo Town, Southern Province', 'Bo', '599', 'Mon–Fri 8am–5pm', 7.964, -11.738, 1, 'Medical treatment, psychosocial care, counselling, referral support'),
+  makeProvider(20, 'Rainbo Initiative — Kenema Rainbo Centre', 'GBV Response', 'Free, confidential SGBV survivor support embedded at Kenema Government Hospital: medical treatment, psychosocial care and referrals.', 'Kenema Government Hospital, Kenema', 'Kenema', '599', 'Mon–Fri 8am–5pm', 7.876, -11.19, 1, 'Medical treatment, psychosocial care, counselling, referral support'),
+  makeProvider(21, 'Rainbo Initiative — Makeni Rainbo Centre', 'GBV Response', 'Free, confidential SGBV survivor support serving the Northern Province: medical treatment, psychosocial care and referrals.', 'Makeni, Bombali District', 'Bombali', '599', 'Mon–Fri 8am–5pm', 8.889, -12.044, 1, 'Medical treatment, psychosocial care, counselling, referral support'),
+  makeProvider(22, 'Rainbo Initiative — Kono Rainbo Centre', 'GBV Response', 'Free, confidential SGBV survivor support embedded at Koidu Government Hospital: medical treatment, psychosocial care and referrals.', 'Koidu Government Hospital, Koidu', 'Kono', '599', 'Mon–Fri 8am–5pm', 8.644, -10.971, 1, 'Medical treatment, psychosocial care, counselling, referral support'),
 ];
 
 function makeContent(
@@ -187,7 +193,7 @@ export function getContentBySlug(slug: string): ContentRow | null {
   return row ?? SAMPLE_CONTENT.find((item) => item.slug === slug) ?? null;
 }
 
-export function getProviders(options?: { category?: string; search?: string; status?: string }): ProviderRow[] {
+export function getProviders(options?: { category?: string; search?: string; status?: string; district?: string }): ProviderRow[] {
   const db = getDb();
   const clauses: string[] = [];
   const params: string[] = [];
@@ -198,6 +204,10 @@ export function getProviders(options?: { category?: string; search?: string; sta
   if (options?.status) {
     clauses.push('verification_status = ?');
     params.push(options.status);
+  }
+  if (options?.district) {
+    clauses.push('district = ?');
+    params.push(options.district);
   }
   if (options?.search) {
     clauses.push('(name LIKE ? OR services LIKE ? OR address LIKE ?)');
@@ -214,6 +224,7 @@ export function getProviders(options?: { category?: string; search?: string; sta
     .filter((row) => {
       if (options?.category && options.category !== 'all' && row.category !== options.category) return false;
       if (options?.status && row.verification_status !== options.status) return false;
+      if (options?.district && options.district !== 'all' && row.district !== options.district) return false;
       if (search && !`${row.name} ${row.services} ${row.address} ${row.district}`.toLowerCase().includes(search)) return false;
       return true;
     })

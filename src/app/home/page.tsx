@@ -9,6 +9,7 @@ import {
   Flower2,
   Heart,
   MapPin,
+  MessageCircleHeart,
   Scale,
   Shield,
 } from 'lucide-react';
@@ -64,6 +65,21 @@ const TILES = [
     bg: '#fdf1da',
     fg: '#e0961f',
     fill: true,
+  },
+  {
+    href: '/rainbo',
+    label: 'Rainbo Initiative',
+    image: '/images/rainbo-initiative.jpeg',
+    bg: '#fdecef',
+    fg: '#c62857',
+  },
+  {
+    href: '/rainbo-ai',
+    label: 'Rainbo AI',
+    icon: MessageCircleHeart,
+    bg: '#ece7fd',
+    fg: '#5b2bb5',
+    fill: false,
   },
 ];
 
@@ -140,13 +156,13 @@ export default function HomePage() {
                   className="group flex h-[104px] flex-col items-center justify-center rounded-[16px] px-1.5 text-center transition-transform active:scale-[0.97]"
                   style={{ background: tile.bg }}
                 >
-                  <span className="mb-2 flex h-9 w-9 items-center justify-center rounded-full bg-white/55 shadow-[0_1px_0_rgba(255,255,255,0.7)_inset]">
-                    <Icon
-                      size={19}
-                      strokeWidth={2}
-                      style={{ color: tile.fg }}
-                      fill={tile.fill ? tile.fg : 'none'}
-                    />
+                  <span className="mb-2 flex h-9 w-9 items-center justify-center rounded-full bg-white/55 shadow-[0_1px_0_rgba(255,255,255,0.7)_inset] overflow-hidden">
+                    {'image' in tile && tile.image ? (
+                      <img src={tile.image} alt="" className="h-full w-full object-cover" />
+                    ) : (() => {
+                      const Icon = tile.icon;
+                      return Icon ? <Icon size={19} strokeWidth={2} style={{ color: tile.fg }} fill={tile.fill ? tile.fg : 'none'} /> : null;
+                    })()}
                   </span>
                   <span className="text-[10.5px] font-semibold leading-[1.25] text-ink-900">{tile.label}</span>
                 </Link>
