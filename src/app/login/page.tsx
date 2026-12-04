@@ -319,6 +319,11 @@ export default function LoginPage() {
               Sign Up
             </button>
           </p>
+          <div className="mt-4">
+            <Link href="/rainbo/staff/login" className="flex h-[46px] w-full items-center justify-center gap-2.5 rounded-[13px] border border-[#d8cff2] bg-[#f7f4fe] text-[12px] font-semibold text-[#5426a4] shadow-sm transition hover:bg-[#efe8ff]">
+              <ShieldCheck size={16} /> Rainbo Staff
+            </Link>
+          </div>
 
           <div className="mt-auto pt-6 text-center">
             <button type="button" onClick={() => useDemoIdentifier(false)} className="text-[9.5px] text-ink-500 underline-offset-4 hover:underline">

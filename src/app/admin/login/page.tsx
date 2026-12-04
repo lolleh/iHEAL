@@ -75,7 +75,7 @@ export default function AdminLoginPage() {
         <div className="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full bg-white/5" />
         <div className="pointer-events-none absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-[#7c52e6]/25" />
         <div className="relative flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/12"><Shield size={22} /></span>
+          <img src="/brand/logo-icon-white.png" alt="iHEAL logo" className="h-11 w-11 rounded-2xl bg-white/10 object-contain p-1" />
           <div>
             <p className="text-[18px] font-bold leading-none">iHEAL</p>
             <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-white/60">Admin Portal</p>
@@ -98,8 +98,12 @@ export default function AdminLoginPage() {
 
       <main className="flex min-h-screen items-center justify-center px-5 py-10 sm:px-8">
         <div className="w-full max-w-[440px] rounded-2xl bg-white p-6 shadow-[0_24px_70px_-30px_rgba(39,25,91,0.35)] sm:p-8">
-          <div className="lg:hidden">
-            <Logo size="md" href={null} />
+          <div className="lg:hidden flex items-center gap-3">
+            <img src="/brand/logo-icon.png" alt="iHEAL logo" className="h-11 w-11 object-contain" />
+            <div>
+              <p className="text-[18px] font-bold leading-none text-ink-900">iHEAL</p>
+              <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-ink-500">Admin Portal</p>
+            </div>
           </div>
           <div className="mt-6 lg:mt-0">
             <h2 className="text-[22px] font-bold tracking-tight text-ink-900">Sign in to continue</h2>
