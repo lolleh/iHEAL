@@ -67,8 +67,9 @@ export default function RainboStaffLoginPage() {
           <button type="submit" disabled={loading} className="btn btn-primary h-[46px] w-full disabled:opacity-70">{loading ? 'Signing in…' : 'Sign in'}</button>
         </form>
         <div className="mt-5 rounded-xl bg-[#faf8ff] p-3 text-[10px] text-ink-500">
-          <p className="font-semibold text-ink-700 flex items-center gap-1.5"><Shield size={13} className="text-brand-600" /> Demo admin</p>
-          <p className="mt-1">Username: <span className="font-semibold">rainbo-admin</span> · Password: <span className="font-semibold">Rainbo@2026</span></p>
+          <p className="font-semibold text-ink-700 flex items-center gap-1.5"><Shield size={13} className="text-brand-600" /> Demo accounts</p>
+          <p className="mt-1">rainbo-admin / password</p>
+          <p className="mt-0.5">jsessay / password · vlolleh / password</p>
         </div>
         <p className="mt-4 text-center text-[10px] text-ink-500"><Link href="/rainbo" className="font-semibold text-brand-700 hover:underline">Back to Rainbo Initiative</Link></p>
       </div>
