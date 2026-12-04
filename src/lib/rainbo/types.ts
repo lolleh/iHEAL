@@ -13,9 +13,9 @@ export type RainboUser = {
   updatedAt: string;
 };
 
-export type RainboServiceType = 'Healthcare' | 'Legal' | 'Counselling' | 'GBV Response';
+export type RainboServiceType = 'Healthcare' | 'Legal' | 'Counselling' | 'GBV Response' | 'Economic Empowerment';
 
-export type RainboFormType = 'healthcare' | 'legal' | 'counselling' | 'gbv';
+export type RainboFormType = 'medical' | 'psychosocial' | 'legal' | 'economic' | 'gbv' | 'healthcare' | 'counselling';
 
 export type RainboReferralForm = {
   id: string;
@@ -48,6 +48,7 @@ export type RainboFieldReferral = {
   staffName: string;
   createdAt: string;
   status: 'pending' | 'received';
+  screening?: Record<string, string>;
 };
 
 export type RainboActivity = {
@@ -73,4 +74,19 @@ export const RAINBO_CENTERS = [
   { id: 'kono', name: 'Kono Rainbo Centre', district: 'Kono' },
 ] as const;
 
-export const RAINBO_SERVICES: RainboServiceType[] = ['Healthcare', 'Legal', 'Counselling', 'GBV Response'];
+export const RAINBO_SERVICES: RainboServiceType[] = ['Healthcare', 'Legal', 'Counselling', 'GBV Response', 'Economic Empowerment'];
+
+export type ReferredClient = {
+  id: string;
+  source: 'app' | 'field';
+  reference: string;
+  clientName: string;
+  district: string;
+  center: string;
+  service: string;
+  contact: string;
+  notes: string;
+  status: string;
+  createdAt: string;
+  submittedBy: string;
+};

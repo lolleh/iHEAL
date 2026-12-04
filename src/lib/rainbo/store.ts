@@ -10,6 +10,7 @@ import {
   type RainboReferralForm,
   type RainboRole,
   type RainboUser,
+  type ReferredClient,
 } from './types';
 
 const USERS_KEY = 'iheal_rainbo_users';
@@ -119,23 +120,68 @@ export function getAppReferrals(): ReferralRow[] {
 export function getVisibleReferrals(user: RainboUser): ReferralRow[] {
   const all = getAppReferrals();
   if (user.role === 'admin') return all.filter((r) => String(r.provider_name || '').toLowerCase().includes('rainbo'));
-  const centerName = user.center.toLowerCase();
   return all.filter((r) => {
-    const pn = String(r.provider_name || '').toLowerCase();
-    if (!pn.includes('rainbo')) return false;
-    return pn.includes(centerName.toLowerCase()) ||
-      pn.includes(centerName.replace(' rainbo centre', '').replace(' (pcmh)', 'pcmh').toLowerCase()) ||
-      (centerName.includes('kono') && (pn.includes('kono') || pn.includes('koidu')));
+    const center = providerToCenter(r.provider_name);
+    if (!center) return false;
+    if (user.role === 'center') return center.district === user.district;
+    return center.name === user.center;
   });
 }
 
 export function getVisibleFieldReferrals(user: RainboUser): RainboFieldReferral[] {
   const all = getRainboFieldReferrals();
   if (user.role === 'admin') return all;
-  return all.filter((r) => r.nearestCenter === user.center || r.district === user.district && r.nearestCenter.toLowerCase().includes(user.center.replace(' Rainbo Centre', '').toLowerCase()));
+  if (user.role === 'center') return all.filter((r) => r.district === user.district);
+  return all.filter((r) => r.staffId === user.id);
 }
 
 export function providerToCenter(providerName: string | null | undefined) {
   const n = String(providerName || '').toLowerCase();
   return RAINBO_CENTERS.find((c) => n.includes(c.name.toLowerCase().replace(' rainbo centre', '').split(' (')[0]) || (n.includes('pcmh') && c.id === 'freetown-pcmh') || (n.includes('koidu') && c.id === 'kono'));
+}
+
+function appReferralToClient(r: ReferralRow): ReferredClient | null {
+  const center = providerToCenter(r.provider_name);
+  if (!center) return null;
+  return {
+    id: String(r.reference),
+    source: 'app',
+    reference: String(r.reference),
+    clientName: r.user_name,
+    district: center.district,
+    center: center.name,
+    service: r.service,
+    contact: r.contact_value || 'Not provided',
+    notes: r.notes || '',
+    status: r.status,
+    createdAt: r.date || r.created_at,
+    submittedBy: 'iHEAL app',
+  };
+}
+
+function fieldReferralToClient(r: RainboFieldReferral): ReferredClient {
+  return {
+    id: r.reference,
+    source: 'field',
+    reference: r.reference,
+    clientName: r.clientName,
+    district: r.district,
+    center: r.nearestCenter,
+    service: r.service,
+    contact: r.clientContact,
+    notes: [r.community && `Community: ${r.community}`, r.notes].filter(Boolean).join(' · '),
+    status: r.status,
+    createdAt: r.createdAt,
+    submittedBy: r.staffName,
+  };
+}
+
+export function getReferredClients(user: RainboUser): ReferredClient[] {
+  const app = getVisibleReferrals(user).map(appReferralToClient).filter((r): r is ReferredClient => r !== null);
+  const field = getVisibleFieldReferrals(user).map(fieldReferralToClient);
+  return [...app, ...field].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+}
+
+export function getReferredClient(user: RainboUser, reference: string): ReferredClient | null {
+  return getReferredClients(user).find((r) => r.reference === reference || r.id === reference) ?? null;
 }
