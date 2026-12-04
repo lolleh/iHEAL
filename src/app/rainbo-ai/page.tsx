@@ -416,19 +416,12 @@ export default function RainboAIPage() {
                   </div>
                 )}
                 {m.text}
-                {m.verifiedFacts && m.verifiedFacts.length > 0 && (
-                  <div className="mt-2 rounded-lg bg-[#f7f5ff] p-2">
-                    <p className="text-[9px] font-semibold text-[#5426a4]">{t.verifiedFacts}</p>
-                    {m.verifiedFacts.map((f, i) => <p key={i} className="text-[9px] text-ink-600 mt-0.5">• {f}</p>)}
-                  </div>
-                )}
                 {m.unknowns && m.unknowns.length > 0 && (
                   <div className="mt-2 rounded-lg bg-[#fffaf0] p-2">
                     <p className="text-[9px] font-semibold text-[#8a5a00]">{t.unknowns}</p>
                     {m.unknowns.map((u, i) => <p key={i} className="text-[9px] text-ink-600 mt-0.5">• {u}</p>)}
                   </div>
                 )}
-                {m.sources && m.sources.length > 0 && <p className="mt-2 text-[9px] text-ink-400">{t.sources}: {m.sources.join(", ")}</p>}
                 {m.options && m.options.length > 0 && (
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {m.options.map((o) => (
