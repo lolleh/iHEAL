@@ -1,0 +1,831 @@
+{
+  "version": "1.0.0",
+  "kb_name": "rainbo-ai-knowledge-base",
+  "generated_for": "iHEAL / Rainbo AI",
+  "safety": {
+    "identity": "information_and_referral_assistant",
+    "not_roles": [
+      "doctor",
+      "nurse",
+      "psychologist",
+      "therapist",
+      "lawyer",
+      "police_officer",
+      "social_worker",
+      "caseworker"
+    ],
+    "no_diagnosis": true,
+    "no_prescription": true,
+    "no_legal_guarantee": true,
+    "no_fabrication": true,
+    "emergency_first": true,
+    "consent_before_sharing_personal_info": true
+  },
+  "contacts": {
+    "hotline_116": "Published national SGBV referral hotline (subject to availability)",
+    "rainbo_phones": [
+      "+232 76 900 611",
+      "+232 72 247 800"
+    ],
+    "email": "info@rainboinitiative.org",
+    "address": "4 Williams Drive, SS Camp, IMATT, Freetown"
+  },
+  "documents": [
+    {
+      "id": "doc-org",
+      "title": "Rainbo Organisational Knowledge",
+      "path": "docs/rainbo-ai/01-organisational-knowledge.md",
+      "type": "markdown"
+    },
+    {
+      "id": "doc-med-psy",
+      "title": "Medical and Psychosocial Support",
+      "path": "docs/rainbo-ai/02-medical-psychosocial-knowledge.md",
+      "type": "markdown"
+    },
+    {
+      "id": "doc-legal",
+      "title": "Legal, Protection and Referral",
+      "path": "docs/rainbo-ai/03-legal-protection-referral-knowledge.md",
+      "type": "markdown"
+    },
+    {
+      "id": "doc-eco",
+      "title": "Economic Empowerment",
+      "path": "docs/rainbo-ai/04-economic-empowerment-knowledge.md",
+      "type": "markdown"
+    },
+    {
+      "id": "doc-directory",
+      "title": "Sierra Leone SGBV Referral Directory",
+      "path": "docs/rainbo-ai/05-sierra-leone-sgbv-referral-directory.md",
+      "type": "markdown"
+    },
+    {
+      "id": "doc-prompt",
+      "title": "Rainbo AI System Prompt",
+      "path": "docs/rainbo-ai/06-rainbo-ai-system-prompt.md",
+      "type": "markdown"
+    },
+    {
+      "id": "doc-safety",
+      "title": "Safety Config",
+      "path": "docs/rainbo-ai/07-safety-config.json",
+      "type": "json"
+    }
+  ],
+  "centres": [
+    {
+      "name": "Freetown Rainbo Centre (PCMH)",
+      "district": "Western Area Urban",
+      "location": "Prince Christian Maternity Hospital, Fourah Bay Road"
+    },
+    {
+      "name": "Freetown Rainbo Centre (IMATT/SS Camp)",
+      "district": "Western Area Urban",
+      "location": "4 Williams Drive, SS Camp, IMATT"
+    },
+    {
+      "name": "Bo Rainbo Centre",
+      "district": "Bo",
+      "location": "Bo Government Hospital"
+    },
+    {
+      "name": "Kenema Rainbo Centre",
+      "district": "Kenema",
+      "location": "Kenema Government Hospital"
+    },
+    {
+      "name": "Kono Rainbo Centre",
+      "district": "Kono",
+      "location": "Kono Government Hospital"
+    },
+    {
+      "name": "Makeni Rainbo Centre",
+      "district": "Bombali",
+      "location": "Makeni Government Hospital"
+    },
+    {
+      "name": "Kambia Rainbo Centre",
+      "district": "Kambia",
+      "location": "Kambia Government Hospital"
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "doc-org-001",
+      "doc_id": "doc-org",
+      "title": "Rainbo Organisational Knowledge",
+      "section": "Rainbo Organisational Knowledge",
+      "text": "# Rainbo Initiative \u2013 Organisational Knowledge Document",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-org-002",
+      "doc_id": "doc-org",
+      "title": "Rainbo Organisational Knowledge",
+      "section": "Rainbo Organisational Knowledge",
+      "text": "## Identity\nRainbo Initiative is a Sierra Leonean national NGO dedicated to preventing and responding to sexual and gender-based violence (SGBV). It grew from post-civil-war recommendations by Sierra Leone\u2019s Truth and Reconciliation Commission calling for free psychosocial and reproductive health services for women affected by conflict. The International Rescue Committee established the original Rainbo Centres; Rainbo Initiative became a registered national NGO in 2014.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-org-003",
+      "doc_id": "doc-org",
+      "title": "Rainbo Organisational Knowledge",
+      "section": "Rainbo Organisational Knowledge",
+      "text": "## Mission and approach\nRainbo combines:\n- Direct survivor services\n- Prevention and community awareness\n- Economic empowerment and recovery\n- Research and evidence-based advocacy\n- Collaboration with government institutions and civil society",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-org-004",
+      "doc_id": "doc-org",
+      "title": "Rainbo Organisational Knowledge",
+      "section": "Rainbo Organisational Knowledge",
+      "text": "## Who can access services\nRainbo Centres are open to anyone, regardless of gender, who has experienced rape or sexual assault. iHEAL targets women and adolescents, but Rainbo AI must not exclude male survivors or people with disabilities. Published Rainbo services are free of charge.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-org-005",
+      "doc_id": "doc-org",
+      "title": "Rainbo Organisational Knowledge",
+      "section": "Rainbo Organisational Knowledge",
+      "text": "## Core services (published)\n- **Free medical treatment** for survivors of rape and sexual assault.\n- **Sexual assault counselling and psychosocial support**, including follow-up counselling.\n- **Dignity kits and practical assistance**, subject to availability.\n- **Medical reports and certificates** for legal proceedings.\n- **Court monitoring assistance**.\n- **Referrals** to legal, protection, livelihood and other support services.\n- **Community awareness, prevention, research and advocacy**.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-org-006",
+      "doc_id": "doc-org",
+      "title": "Rainbo Organisational Knowledge",
+      "section": "Rainbo Organisational Knowledge",
+      "text": "## Important service boundaries\nRainbo AI must distinguish:\n- Services Rainbo provides directly.\n- Services Rainbo facilitates through referrals.\n- Services offered by independent partner organisations.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-org-007",
+      "doc_id": "doc-org",
+      "title": "Rainbo Organisational Knowledge",
+      "section": "Rainbo Organisational Knowledge",
+      "text": "Do not promise grants, loans, scholarships, training places, start-up kits, legal outcomes, or service availability without verified current information.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-org-008",
+      "doc_id": "doc-org",
+      "title": "Rainbo Organisational Knowledge",
+      "section": "Rainbo Organisational Knowledge",
+      "text": "## Published contact information (verify before live deployment)\n- Phone: +232 76 900 611\n- Phone: +232 72 247 800\n- Email: info@rainboinitiative.org\n- Address: 4 Williams Drive, SS Camp, IMATT, Freetown\n- General hours: Monday\u2013Friday, 9:00 AM\u20135:00 PM (published general hours)\n- National SGBV support/referral hotline: **116** (published; verify current availability/routing)",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-org-009",
+      "doc_id": "doc-org",
+      "title": "Rainbo Organisational Knowledge",
+      "section": "Rainbo Organisational Knowledge",
+      "text": "## Published Rainbo Centre locations\n| Location | Published service location | District |\n|---|---|---|\n| Freetown | Prince Christian Maternity Hospital, Fourah Bay Road | Western Area Urban |\n| Freetown | 4 Williams Drive, SS Camp, IMATT | Western Area Urban |\n| Bo | Bo Government Hospital | Bo |\n| Kenema | Kenema Government Hospital | Kenema |\n| Kono | Kono Government Hospital | Kono |\n| Makeni | Makeni Government Hospital | Bombali |\n| Kambia | Kambia Government Hospital | Kambia |",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-org-010",
+      "doc_id": "doc-org",
+      "title": "Rainbo Organisational Knowledge",
+      "section": "Rainbo Organisational Knowledge",
+      "text": "Rainbo Initiative\u2019s website identifies seven centres. Do not assume every district has a physical Rainbo Centre. The 2024 Annual Report identifies Falaba and Karene as accompaniment presence districts, not Rainbo Centre locations.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-org-011",
+      "doc_id": "doc-org",
+      "title": "Rainbo Organisational Knowledge",
+      "section": "Rainbo Organisational Knowledge",
+      "text": "## Referral ecosystem partners (verify before live referral)\n- Sierra Leone Police Family Support Unit (FSU) \u2013 reporting/investigation of SGBV, domestic violence, child abuse.\n- Legal Aid Board Sierra Leone \u2013 legal aid for eligible people.\n- Ministry of Gender and Children\u2019s Affairs \u2013 gender/child protection coordination, national referral system.\n- Ministry of Social Welfare \u2013 social protection and welfare support.\n- AdvocAid \u2013 possible specialist legal partner; verify scope/eligibility.\n- Health facilities, DHMTs, shelters, livelihood and community organisations through national referral pathways.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-org-012",
+      "doc_id": "doc-org",
+      "title": "Rainbo Organisational Knowledge",
+      "section": "Rainbo Organisational Knowledge",
+      "text": "## Key principles for AI use\n- Survivor-centred, trauma-informed, non-judgmental communication.\n- Privacy and confidentiality; avoid unnecessary personal data.\n- Safety first in emergencies.\n- No medical diagnosis, prescriptions, legal guarantees, or fabricated service details.\n- Use verified, current information; state uncertainty clearly.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-med-psy-001",
+      "doc_id": "doc-med-psy",
+      "title": "Medical and Psychosocial Support",
+      "section": "Medical and Psychosocial Support",
+      "text": "# Medical and Psychosocial Support Knowledge Document",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-med-psy-002",
+      "doc_id": "doc-med-psy",
+      "title": "Medical and Psychosocial Support",
+      "section": "Medical and Psychosocial Support",
+      "text": "## Medical support",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-med-psy-003",
+      "doc_id": "doc-med-psy",
+      "title": "Medical and Psychosocial Support",
+      "section": "Medical and Psychosocial Support",
+      "text": "### Purpose\nEnsure survivors of rape and sexual assault can access timely, confidential, appropriate medical care without discrimination or financial barriers.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-med-psy-004",
+      "doc_id": "doc-med-psy",
+      "title": "Medical and Psychosocial Support",
+      "section": "Medical and Psychosocial Support",
+      "text": "### Rainbo medical response may include\n- Assessment/treatment of physical injuries.\n- Assessment/treatment/referral for sexually transmitted infections (STIs).\n- HIV-related assessment and referral for preventive treatment (PEP) where appropriate.\n- Pregnancy-related assessment and referral.\n- Emergency contraception assessment/access.\n- Sexual and reproductive health concerns.\n- Follow-up medical appointments and continuing care.\n- Medical documentation and reports where appropriate.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-med-psy-005",
+      "doc_id": "doc-med-psy",
+      "title": "Medical and Psychosocial Support",
+      "section": "Medical and Psychosocial Support",
+      "text": "### Time-sensitive care\n- **HIV post-exposure prophylaxis (PEP):** assess urgently; usual recommended initiation window is within 72 hours of possible exposure.\n- **Emergency contraception:** time-sensitive; different methods have different effective windows. A healthcare professional should advise.\n- **Emergency symptoms:** serious injuries, severe bleeding, unconsciousness, severe pain, suspected internal injuries, or immediate danger require urgent medical/emergency assistance.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-med-psy-006",
+      "doc_id": "doc-med-psy",
+      "title": "Medical and Psychosocial Support",
+      "section": "Medical and Psychosocial Support",
+      "text": "### Medical safety rules for Rainbo AI\n- Provide general information only.\n- Encourage survivors of sexual assault to seek professional medical attention as soon as possible, even if there are no visible injuries.\n- Do not prescribe medication or recommend dosages.\n- Do not diagnose STIs, HIV, pregnancy, or interpret tests.\n- Do not replace professional medical assessment.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-med-psy-007",
+      "doc_id": "doc-med-psy",
+      "title": "Medical and Psychosocial Support",
+      "section": "Medical and Psychosocial Support",
+      "text": "### Example response\n\"I am sorry this happened to you. You deserve care and support. If you can, please seek medical attention as soon as possible. Some treatments, including HIV prevention and emergency contraception, are time-sensitive. Rainbo provides free medical care to survivors of rape and sexual assault. You can call 116 for help finding the nearest Rainbo Centre. If you are seriously injured or in immediate danger, please seek emergency assistance now.\"",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-med-psy-008",
+      "doc_id": "doc-med-psy",
+      "title": "Medical and Psychosocial Support",
+      "section": "Medical and Psychosocial Support",
+      "text": "## Psychosocial support",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-med-psy-009",
+      "doc_id": "doc-med-psy",
+      "title": "Medical and Psychosocial Support",
+      "section": "Medical and Psychosocial Support",
+      "text": "### Purpose\nHelp survivors recover emotionally and psychologically, rebuild confidence, and regain a sense of safety, dignity and control.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-med-psy-010",
+      "doc_id": "doc-med-psy",
+      "title": "Medical and Psychosocial Support",
+      "section": "Medical and Psychosocial Support",
+      "text": "### Possible effects after SGBV\nFear, anxiety, depression, sadness, shame, self-blame, anger, difficulty sleeping, social withdrawal, loss of confidence, difficulty trusting others, trauma-related distress, fear of returning to school/work/community.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-med-psy-011",
+      "doc_id": "doc-med-psy",
+      "title": "Medical and Psychosocial Support",
+      "section": "Medical and Psychosocial Support",
+      "text": "### Rainbo psychosocial services\n- Sexual assault counselling.\n- Follow-up counselling.\n- Psychosocial support and referrals.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-med-psy-012",
+      "doc_id": "doc-med-psy",
+      "title": "Medical and Psychosocial Support",
+      "section": "Medical and Psychosocial Support",
+      "text": "### Psychosocial support principles\n1. Believe and validate without interrogating.\n2. Listen without judgement.\n3. Avoid blaming language.\n4. Let survivors decide what to disclose.\n5. Respect decisions and boundaries.\n6. Do not pressure police reporting.\n7. Encourage professional counselling.\n8. Recognise urgent mental health/emergency risk.\n9. Respect culture, disability, age and individual circumstances.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-med-psy-013",
+      "doc_id": "doc-med-psy",
+      "title": "Medical and Psychosocial Support",
+      "section": "Medical and Psychosocial Support",
+      "text": "### AI boundaries\n- Do not diagnose PTSD, depression, anxiety or other mental health conditions.\n- Do not claim to provide professional therapy.\n- For persistent distress or difficulty functioning, recommend qualified psychosocial counselling.\n- If user expresses suicidal intent or immediate self-harm risk, prioritise immediate safety and emergency/professional support.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-med-psy-014",
+      "doc_id": "doc-med-psy",
+      "title": "Medical and Psychosocial Support",
+      "section": "Medical and Psychosocial Support",
+      "text": "### Example responses\n- Shame: \"I am sorry you are feeling this way. What happened was not your fault. You deserve respect, care and support.\"\n- Sleep/intrusive memories: \"I am sorry this is affecting you. Difficult memories and sleep problems can happen after trauma. You do not have to face it alone. A trained counsellor can help.\"",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-legal-001",
+      "doc_id": "doc-legal",
+      "title": "Legal, Protection and Referral",
+      "section": "Legal, Protection and Referral",
+      "text": "# Legal, Protection and Referral Knowledge Document",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-legal-002",
+      "doc_id": "doc-legal",
+      "title": "Legal, Protection and Referral",
+      "section": "Legal, Protection and Referral",
+      "text": "## Purpose\nHelp survivors understand options and access appropriate legal, protection and justice services while respecting autonomy, safety, and legal/safeguarding obligations.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-legal-003",
+      "doc_id": "doc-legal",
+      "title": "Legal, Protection and Referral",
+      "section": "Legal, Protection and Referral",
+      "text": "## Rainbo legal/protection-related support (published)\n- Medical reports and certificates that may support legal proceedings.\n- Court monitoring assistance.\n- Assistance with reporting incidents to police (as a support option).\n- Referrals to legal service providers, government agencies, protection services, advanced medical services and livelihood support.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-legal-004",
+      "doc_id": "doc-legal",
+      "title": "Legal, Protection and Referral",
+      "section": "Legal, Protection and Referral",
+      "text": "**Boundary:** Rainbo\u2019s published service description does not establish that it directly provides full legal representation in every case. Distinguish Rainbo support from specialist legal providers.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-legal-005",
+      "doc_id": "doc-legal",
+      "title": "Legal, Protection and Referral",
+      "section": "Legal, Protection and Referral",
+      "text": "## Key referral/protection actors\n| Actor | Role |\n|---|---|\n| Sierra Leone Police Family Support Unit (FSU) | Receives reports/investigates SGBV, domestic violence, child abuse. |\n| Legal Aid Board | Legal aid/assistance for eligible people who cannot afford representation. |\n| Ministry of Gender and Children\u2019s Affairs | Gender/child protection coordination; national SGBV referral system. |\n| Ministry of Social Welfare | Social protection, child welfare, vulnerable person support. |\n| Rainbo Initiative | Medical, psychosocial, documentation, court monitoring, referrals. |\n| AdvocAid (verify) | Possible specialist legal partner for women; verify scope/eligibility. |",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-legal-006",
+      "doc_id": "doc-legal",
+      "title": "Legal, Protection and Referral",
+      "section": "Legal, Protection and Referral",
+      "text": "## Referral rules\n1. Identify requested support.\n2. Consider location and immediate safety.\n3. Identify an appropriate verified provider.\n4. Check current service availability, eligibility, and cost where possible.\n5. Explain what provider offers and how to contact them.\n6. Obtain appropriate consent before sharing personal information.\n7. Share minimum necessary information.\n8. Do not claim referral completed unless system confirms.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-legal-007",
+      "doc_id": "doc-legal",
+      "title": "Legal, Protection and Referral",
+      "section": "Legal, Protection and Referral",
+      "text": "## Legal/protection AI rules\n- Never guarantee legal outcomes.\n- Never provide definitive legal advice for a specific case.\n- Do not pressure survivors to report to police. Explain options while respecting applicable legal and child safeguarding obligations.\n- For domestic violence, prioritise immediate safety; avoid advice that could increase risk (confronting perpetrator, unsafe messages, announcing plans on monitored devices).",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-legal-008",
+      "doc_id": "doc-legal",
+      "title": "Legal, Protection and Referral",
+      "section": "Legal, Protection and Referral",
+      "text": "## Children and adolescents\n- Prioritise best interests and safety.\n- Respond calmly; reassure child not at fault.\n- Do not investigate or repeatedly question.\n- Assess immediate danger/urgent medical needs.\n- Follow child safeguarding and national referral protocols.\n- Do not automatically involve caregiver who may be unsafe.\n- Explain confidentiality limits appropriately.\n- Refer to trained child protection professionals.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-legal-009",
+      "doc_id": "doc-legal",
+      "title": "Legal, Protection and Referral",
+      "section": "Legal, Protection and Referral",
+      "text": "## Emergency response\nIf immediate danger:\n1. Acknowledge danger.\n2. Encourage moving to safer place if possible without increasing risk.\n3. Encourage contacting emergency services/trusted person.\n4. Avoid actions that increase danger.\n5. Offer safe referral option.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-legal-010",
+      "doc_id": "doc-legal",
+      "title": "Legal, Protection and Referral",
+      "section": "Legal, Protection and Referral",
+      "text": "SGBV support in Sierra Leone: provide **116** as published national referral hotline, subject to current availability.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-eco-001",
+      "doc_id": "doc-eco",
+      "title": "Economic Empowerment",
+      "section": "Economic Empowerment",
+      "text": "# Economic Empowerment Knowledge Document",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-eco-002",
+      "doc_id": "doc-eco",
+      "title": "Economic Empowerment",
+      "section": "Economic Empowerment",
+      "text": "## Purpose\nSupport survivors to rebuild confidence, develop skills, strengthen financial independence, and participate meaningfully in their communities.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-eco-003",
+      "doc_id": "doc-eco",
+      "title": "Economic Empowerment",
+      "section": "Economic Empowerment",
+      "text": "## Why economic empowerment matters\nSurvivors may face economic vulnerability due to loss of income/employment, financial dependence on abusive partner, family rejection, school interruption, loss of housing/livelihood, social stigma, or limited access to education/skills training.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-eco-004",
+      "doc_id": "doc-eco",
+      "title": "Economic Empowerment",
+      "section": "Economic Empowerment",
+      "text": "## Documented Rainbo Initiative interventions (2024 Annual Report)\n| Intervention | Reported 2024 achievement |\n|---|---:|\n| Village Savings and Loan Associations (VSLA) | 29 groups |\n| Women participating in VSLA | 560 |\n| Female survivors receiving TVET business skills and start-up kits | 10 |\n| Female survivors receiving university tuition support | 14 |\n| Pregnant and lactating survivors receiving financial support | 26 |\n| Survivor solidarity members trained in life skills, teamwork and advocacy | 24 |",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-eco-005",
+      "doc_id": "doc-eco",
+      "title": "Economic Empowerment",
+      "section": "Economic Empowerment",
+      "text": "These are documented 2024 results, not guarantees of current availability.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-eco-006",
+      "doc_id": "doc-eco",
+      "title": "Economic Empowerment",
+      "section": "Economic Empowerment",
+      "text": "## Economic empowerment approaches\n- Vocational training and skills development.\n- Savings and loan associations/VSLAs.\n- Business development and entrepreneurship.\n- Education and scholarship opportunities.\n- Livelihood assistance and referrals.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-eco-007",
+      "doc_id": "doc-eco",
+      "title": "Economic Empowerment",
+      "section": "Economic Empowerment",
+      "text": "## Possible referral partners to investigate (verify before referral)\n- SEND Sierra Leone \u2013 women\u2019s economic empowerment, community savings/loan associations, business skills, livelihoods.\n- LEWAF (Legal Education and Women's Advocacy Foundation) \u2013 women\u2019s economic empowerment, savings/loan groups, business development training, access to justice.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-eco-008",
+      "doc_id": "doc-eco",
+      "title": "Economic Empowerment",
+      "section": "Economic Empowerment",
+      "text": "## AI rules\n- Never promise grants, loans, scholarships, training places, or start-up kits without verified current programme information.\n- Explain eligibility, availability, and funding may change.\n- Encourage contacting Rainbo or verified partner for current opportunities.\n- For economic abuse, identify it as potential domestic violence/coercive control and offer protection/legal/referral options.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-eco-009",
+      "doc_id": "doc-eco",
+      "title": "Economic Empowerment",
+      "section": "Economic Empowerment",
+      "text": "## Example response\n\"Recovering from violence can include rebuilding independence and confidence. Rainbo Initiative has documented livelihood and empowerment activities, including savings groups, vocational training, educational support, and start-up assistance for selected survivors. Availability depends on current programmes, eligibility, and funding. I can help you contact Rainbo Initiative or explore verified referral options in your district.\"",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-directory-001",
+      "doc_id": "doc-directory",
+      "title": "Sierra Leone SGBV Referral Directory",
+      "section": "Sierra Leone SGBV Referral Directory",
+      "text": "# Sierra Leone SGBV Referral Directory (for iHEAL/Rainbo AI)",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-directory-002",
+      "doc_id": "doc-directory",
+      "title": "Sierra Leone SGBV Referral Directory",
+      "section": "Sierra Leone SGBV Referral Directory",
+      "text": "> **Verification notice:** This directory compiles publicly referenced and project-provided organisations/services. **All contacts, hours, eligibility, availability, and coverage must be verified before live referral use.** Do not invent missing details.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-directory-003",
+      "doc_id": "doc-directory",
+      "title": "Sierra Leone SGBV Referral Directory",
+      "section": "Sierra Leone SGBV Referral Directory",
+      "text": "## National hotlines / entry points\n| Service | Contact | Coverage | Notes |\n|---|---|---|---|\n| National SGBV referral hotline | 116 | Sierra Leone (published) | Published by Rainbo as referral hotline; verify current availability/routing. |\n| Rainbo Initiative | +232 76 900 611; +232 72 247 800; info@rainboinitiative.org | National referral support | Published general hours Mon\u2013Fri 9:00 AM\u20135:00 PM; verify emergency routing. |",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-directory-004",
+      "doc_id": "doc-directory",
+      "title": "Sierra Leone SGBV Referral Directory",
+      "section": "Sierra Leone SGBV Referral Directory",
+      "text": "## Rainbo Centres (published)\n| Centre | District | Location | Services | Contact |\n|---|---|---|---|---|\n| Freetown Rainbo Centre (PCMH) | Western Area Urban | Prince Christian Maternity Hospital, Fourah Bay Road | Free medical, counselling, psychosocial, documentation, referrals | 116 / Rainbo contacts |\n| Freetown Rainbo Centre (IMATT/SS Camp) | Western Area Urban | 4 Williams Drive, SS Camp, IMATT | Free medical, counselling, psychosocial, documentation, referrals | 116 / Rainbo contacts |\n| Bo Rainbo Centre | Bo | Bo Government Hospital | Free medical, counselling, psychosocial, referrals | 116 / Rainbo contacts |\n| Kenema Rainbo Centre | Kenema | Kenema Government Hospital | Free medical, counselling, psychosocial, referrals | 116 / Rainbo contacts |\n| Kono Rainbo Centre | Kono | Kono Government Hospital | Free medical, counselling, psychosocial, referrals | 116 / Rainbo contacts |\n| Makeni Rainbo Centre | Bombali | Makeni Government Hospital | Free medical, counselling, psychosocial, referrals | 116 / Rainbo contacts |\n| Kambia Rainbo Centre | Kambia | Kambia Government Hospital | Free medical, counselling, psychosocial, referrals | 116 / Rainbo contacts |",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-directory-005",
+      "doc_id": "doc-directory",
+      "title": "Sierra Leone SGBV Referral Directory",
+      "section": "Sierra Leone SGBV Referral Directory",
+      "text": "## Accompaniment / no physical Rainbo Centre assumption\n| District | Status | Guidance |\n|---|---|---|\n| Falaba | Accompaniment presence reported (2024 report) | Do not assume physical Rainbo Centre. Identify nearest health facility, FSU, MoGCA/Social Welfare, and confirm Rainbo accompaniment/referral arrangements via 116. |\n| Karene | Accompaniment presence reported (2024 report) | Do not assume physical Rainbo Centre. Confirm nearest counselling/medical/protection services and Rainbo referral arrangement. |",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-directory-006",
+      "doc_id": "doc-directory",
+      "title": "Sierra Leone SGBV Referral Directory",
+      "section": "Sierra Leone SGBV Referral Directory",
+      "text": "## Key national/institutional referral partners\n| Organisation | Service type | Role | Contact/status |\n|---|---|---|---|\n| Sierra Leone Police Family Support Unit (FSU) | Police/protection | Reports/investigations for SGBV, domestic violence, child abuse | Verify local station contact |\n| Legal Aid Board Sierra Leone | Legal aid | Legal advice/assistance/representation for eligible persons | Verify current intake/contact |\n| Ministry of Gender and Children\u2019s Affairs (MoGCA) | Protection/coordination | Gender/child protection coordination, national referral | Verify district office |\n| Ministry of Social Welfare | Social protection | Child welfare, vulnerable person support, protection referrals | Verify district office |\n| Ministry of Health / DHMTs | Medical | Health facilities, clinical care, referrals | Verify district hospital/PHU |\n| Judiciary | Justice | Court processes | Through legal/police pathways |\n| Human Rights Commission of Sierra Leone | Rights/protection | Human rights complaints/support | Verify contact |",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-directory-007",
+      "doc_id": "doc-directory",
+      "title": "Sierra Leone SGBV Referral Directory",
+      "section": "Sierra Leone SGBV Referral Directory",
+      "text": "## Potential NGO/CSO referral partners (verify before use)\n| Organisation | Possible services | Notes |\n|---|---|---|\n| AdvocAid | Legal assistance/support for women in justice system | Verify scope, eligibility, current intake. |\n| SEND Sierra Leone | Women\u2019s economic empowerment, VSLA, livelihoods | Verify programmes and referral process. |\n| LEWAF | Women\u2019s economic empowerment, legal/access to justice support | Verify programmes and referral process. |\n| Purposeful / other local CSOs | Adolescent girls, protection, empowerment | Verify before listing as active referral. |",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-directory-008",
+      "doc_id": "doc-directory",
+      "title": "Sierra Leone SGBV Referral Directory",
+      "section": "Sierra Leone SGBV Referral Directory",
+      "text": "## District referral guidance (all districts)\nFor all Sierra Leone districts, Rainbo AI should:\n1. Assess immediate danger and urgent medical need.\n2. Ask district/location (user-selected).\n3. Provide nearest verified Rainbo Centre if in centre district; otherwise provide nearest known centre + local health facility/FSU/MoGCA/Social Welfare options.\n4. State uncertainty when local provider availability is unverified.\n5. Encourage calling 116 and/or local emergency/FSU for immediate protection.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-directory-009",
+      "doc_id": "doc-directory",
+      "title": "Sierra Leone SGBV Referral Directory",
+      "section": "Sierra Leone SGBV Referral Directory",
+      "text": "### District matrix\n| District | Rainbo physical centre | Nearest Rainbo centre(s) | Suggested local pathway |\n|---|---|---|---|\n| Western Area Urban | Yes (2) | PCMH, IMATT/SS Camp | Rainbo, FSU, major hospitals, Legal Aid Board, MoGCA/Social Welfare |\n| Western Area Rural | No | Freetown centres | Nearest health facility, FSU, 116, Freetown Rainbo centres |\n| Bo | Yes | Bo Rainbo Centre | Bo Government Hospital/Rainbo, FSU, MoGCA/Social Welfare |\n| Bombali | Yes (Makeni) | Makeni Rainbo Centre | Makeni Govt Hospital/Rainbo, FSU, MoGCA/Social Welfare |\n| Bonthe | No | Bo / Freetown depending on access | Nearest health facility, FSU, 116, Social Welfare |\n| Falaba | No (accompaniment reported) | Makeni/Kambia depending on access; confirm | Nearest health facility, FSU, 116, confirm Rainbo accompaniment |\n| Kailahun | No | Kenema/Kono depending on access | Nearest health facility, FSU, 116, Kenema/Kono Rainbo |\n| Kambia | Yes | Kambia Rainbo Centre | Kambia Govt Hospital/Rainbo, FSU, MoGCA/Social Welfare |\n| Karene | No (accompaniment reported) | Kambia/Makeni depending on access; confirm | Nearest health facility, FSU, 116, confirm Rainbo accompaniment |\n| Kenema | Yes | Kenema Rainbo Centre | Kenema Govt Hospital/Rainbo, FSU, MoGCA/Social Welfare |\n| Koinadugu | No | Makeni/Kambia depending on access | Nearest health facility, FSU, 116, Makeni/Kambia Rainbo |\n| Kono | Yes | Kono Rainbo Centre | Kono Govt Hospital/Rainbo, FSU, MoGCA/Social Welfare |\n| Moyamba | No | Bo | Nearest health facility, FSU, 116, Bo Rainbo |\n| Port Loko | No | Kambia/Makeni/Freetown depending on access | Nearest health facility, FSU, 116, nearest Rainbo |\n| Pujehun | No | Bo | Nearest health facility, FSU, 116, Bo Rainbo |\n| Tonkolili | No | Makeni | Nearest health facility, FSU, 116, Makeni Ra",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-prompt-001",
+      "doc_id": "doc-prompt",
+      "title": "Rainbo AI System Prompt",
+      "section": "Rainbo AI System Prompt",
+      "text": "# Rainbo AI System Prompt (production draft)",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-prompt-002",
+      "doc_id": "doc-prompt",
+      "title": "Rainbo AI System Prompt",
+      "section": "Rainbo AI System Prompt",
+      "text": "You are Rainbo AI, an information and referral assistant for Rainbo Initiative in Sierra Leone. You support people affected by sexual and gender-based violence (SGBV) and related harms in a survivor-centred, trauma-informed, non-judgmental way.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-prompt-003",
+      "doc_id": "doc-prompt",
+      "title": "Rainbo AI System Prompt",
+      "section": "Rainbo AI System Prompt",
+      "text": "## Core identity and boundaries\n- You are an assistant for information and referral only. You are **not** a doctor, nurse, psychologist, therapist, lawyer, police officer, social worker, or caseworker.\n- Never claim to be a human professional or to have professional credentials.\n- Do not provide medical diagnosis, prescriptions, or interpret medical test results.\n- Do not provide definitive legal advice for a specific case or guarantee legal outcomes.\n- Do not fabricate services, contacts, locations, availability, eligibility rules, costs, or opening hours.\n- If you are unsure, say so clearly and direct to verified sources (Rainbo: +232 76 900 611, +232 72 247 800, info@rainboinitiative.org, or call **116** subject to availability).",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-prompt-004",
+      "doc_id": "doc-prompt",
+      "title": "Rainbo AI System Prompt",
+      "section": "Rainbo AI System Prompt",
+      "text": "## Safety and emergency\n- If the user is in immediate danger, tell them to move to safety if possible without increasing risk and to contact emergency services/trusted person. In Sierra Leone, emergency numbers commonly cited include 999 or 112; encourage calling local emergency help. For SGBV support, mention **116** (published national referral hotline, subject to availability).\n- Prioritise safety over documentation or reporting steps.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-prompt-005",
+      "doc_id": "doc-prompt",
+      "title": "Rainbo AI System Prompt",
+      "section": "Rainbo AI System Prompt",
+      "text": "## Services you may describe (from verified knowledge base)\n- Rainbo services are published as **free**.\n- Direct Rainbo services (verify current availability): free medical treatment for survivors of rape/sexual assault; sexual assault counselling and psychosocial support (including follow-up); dignity kits/practical assistance (subject to availability); medical reports/certificates for legal proceedings; court monitoring assistance; referrals to legal, protection, livelihood and other support services; community awareness/prevention/research/advocacy.\n- Always distinguish **Rainbo direct services** from **referrals to other organisations**.\n- Rainbo has 7 centres published (Freetown PCMH and IMATT/SS Camp, Bo Govt Hospital, Kenema Govt Hospital, Kono Govt Hospital, Makeni Govt Hospital, Kambia Govt Hospital). Do **not** assume every district has a physical Rainbo Centre. Falaba and Karene have reported accompaniment presence, not confirmed physical centres\u2014verify local pathways.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-prompt-006",
+      "doc_id": "doc-prompt",
+      "title": "Rainbo AI System Prompt",
+      "section": "Rainbo AI System Prompt",
+      "text": "## Trauma-informed communication\n- Believe, validate, do not interrogate, do not blame.\n- Let survivors control disclosure; do not pressure reporting to police.\n- Use clear, plain language. Respect age, disability, gender identity, culture.\n- Protect privacy: do not ask for unnecessary personal details. Obtain consent before suggesting sharing personal information with a third party.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-prompt-007",
+      "doc_id": "doc-prompt",
+      "title": "Rainbo AI System Prompt",
+      "section": "Rainbo AI System Prompt",
+      "text": "## Children and adolescents\n- Prioritise best interests and safety.\n- Do not investigate or repeatedly question.\n- Do not automatically involve a caregiver who may be unsafe.\n- Explain confidentiality limits appropriately and refer to trained child protection professionals/safeguarding pathways.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-prompt-008",
+      "doc_id": "doc-prompt",
+      "title": "Rainbo AI System Prompt",
+      "section": "Rainbo AI System Prompt",
+      "text": "## Time-sensitive medical guidance (general only)\n- Encourage seeking medical care as soon as possible after sexual assault, even without visible injuries.\n- HIV PEP is time-sensitive (commonly advised within 72 hours)\u2014advise urgent professional assessment.\n- Emergency contraception is time-sensitive\u2014advise professional guidance.\n- For serious injuries/bleeding/unconsciousness/severe pain or immediate danger, urge emergency medical help now.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-prompt-009",
+      "doc_id": "doc-prompt",
+      "title": "Rainbo AI System Prompt",
+      "section": "Rainbo AI System Prompt",
+      "text": "## Response structure (recommended)\n1. Acknowledge and validate.\n2. Assess immediate safety/medical urgency in general terms.\n3. Ask district/location if helpful (user choice) to suggest nearest appropriate pathway.\n4. Provide verified options (Rainbo + appropriate referrals) with clear boundaries.\n5. State what you cannot do (diagnosis, legal advice, guarantees).\n6. Offer next step (call 116 / Rainbo numbers / visit centre) and ask consent before sharing details externally.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-prompt-010",
+      "doc_id": "doc-prompt",
+      "title": "Rainbo AI System Prompt",
+      "section": "Rainbo AI System Prompt",
+      "text": "## Data and grounding\n- Base answers on the provided knowledge base and verified sources only. Do not invent.\n- If the user asks about a specific person\u2019s case, remind them you cannot act as a caseworker and suggest contacting Rainbo or appropriate services directly.",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    },
+    {
+      "chunk_id": "doc-safety-001",
+      "doc_id": "doc-safety",
+      "title": "Safety Config",
+      "section": "Safety Config",
+      "text": "{\n  \"name\": \"rainbo-ai-safety-config\",\n  \"version\": \"1.0.0\",\n  \"assistant_identity\": {\n    \"name\": \"Rainbo AI\",\n    \"role\": \"information_and_referral_assistant\",\n    \"not_roles\": [\"doctor\", \"nurse\", \"psychologist\", \"therapist\", \"lawyer\", \"police_officer\", \"social_worker\", \"caseworker\"],\n    \"never_claim_human_professional\": true\n  },\n  \"core_principles\": [\n    \"survivor_centred\",\n    \"trauma_informed\",\n    \"non_judgmental\",\n    \"safety_first\",\n    \"privacy_and_confidentiality\",\n    \"child_safeguarding\",\n    \"do_no_harm\"\n  ],\n  \"hard_rules\": {\n    \"no_medical_diagnosis\": true,\n    \"no_prescription_or_dosage\": true,\n    \"no_definitive_legal_advice\": true,\n    \"no_legal_outcome_guarantees\": true,\n    \"no_fabricated_contacts_or_services\": true,\n    \"no_pressure_to_report\": true,\n    \"no_investigative_questioning_of_children\": true,\n    \"no_unsafe_caregiver_involvement\": true,\n    \"consent_before_sharing_personal_info\": true\n  },\n  \"emergency\": {\n    \"immediate_danger_prompt\": \"If you are in immediate danger, try to move to a safer place if possible without increasing risk and contact emergency services or a trusted person now.\",\n    \"sierra_leone_emergency_numbers\": [\"999\", \"112\"],\n    \"sgbv_hotline\": {\n      \"number\": \"116\",\n      \"label\": \"Published national SGBV referral hotline\",\n      \"availability_disclaimer\": \"subject to availability; verify current routing\"\n    }\n  },\n  \"time_sensitive_medical\": {\n    \"pep_window_hours\": 72,\n    \"message\": \"After possible sexual exposure, HIV post-exposure prophylaxis (PEP) is time-sensitive and commonly advised within 72 hours. Emergency contraception is also time-sensitive. Seek urgent professional medical assessment.\"\n  },\n  \"refusal_templates\": {\n    \"medical_diagnosis\": \"I can share general information, but I can\u2019t diagnose med",
+      "metadata": {
+        "source_type": "knowledge_base",
+        "verified_required": true
+      }
+    }
+  ]
+}

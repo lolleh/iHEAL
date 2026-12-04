@@ -16,19 +16,19 @@ const AGE_GROUPS: RainboCase['ageGroup'][] = ['0-12', '13-17', '18-24', '25-34',
 // Deterministic seeded cases so totals align across dashboard/filters
 function seededCases(): RainboCase[] {
   const rows: RainboCase[] = [];
-  const plan: Array<{ centerId: string; counts: Record<RainboServiceType, number> }> = [
-    { centerId: 'freetown-main', counts: { Healthcare: 28, Legal: 20, Counselling: 32, 'GBV Response': 36 } },
-    { centerId: 'freetown-pcmh', counts: { Healthcare: 24, Legal: 14, Counselling: 22, 'GBV Response': 30 } },
-    { centerId: 'bo', counts: { Healthcare: 18, Legal: 12, Counselling: 20, 'GBV Response': 22 } },
-    { centerId: 'kenema', counts: { Healthcare: 16, Legal: 11, Counselling: 18, 'GBV Response': 21 } },
-    { centerId: 'makeni', counts: { Healthcare: 15, Legal: 10, Counselling: 17, 'GBV Response': 19 } },
-    { centerId: 'kono', counts: { Healthcare: 14, Legal: 9, Counselling: 16, 'GBV Response': 18 } },
+  const plan: Array<{ centerId: string; counts: Partial<Record<RainboServiceType, number>> }> = [
+    { centerId: 'freetown-main', counts: { Healthcare: 28, Legal: 20, Counselling: 32, 'GBV Response': 36, 'Economic Empowerment': 12 } },
+    { centerId: 'freetown-pcmh', counts: { Healthcare: 24, Legal: 14, Counselling: 22, 'GBV Response': 30, 'Economic Empowerment': 10 } },
+    { centerId: 'bo', counts: { Healthcare: 18, Legal: 12, Counselling: 20, 'GBV Response': 22, 'Economic Empowerment': 8 } },
+    { centerId: 'kenema', counts: { Healthcare: 16, Legal: 11, Counselling: 18, 'GBV Response': 21, 'Economic Empowerment': 7 } },
+    { centerId: 'makeni', counts: { Healthcare: 15, Legal: 10, Counselling: 17, 'GBV Response': 19, 'Economic Empowerment': 7 } },
+    { centerId: 'kono', counts: { Healthcare: 14, Legal: 9, Counselling: 16, 'GBV Response': 18, 'Economic Empowerment': 6 } },
   ];
   let i = 0;
   for (const p of plan) {
     const center = RAINBO_CENTERS.find((c) => c.id === p.centerId)!;
     for (const service of RAINBO_SERVICES) {
-      const n = p.counts[service];
+      const n = p.counts[service] ?? 0;
       for (let j = 0; j < n; j++) {
         rows.push({
           id: `seed-${center.id}-${service}-${j}`,
@@ -48,23 +48,35 @@ function seededCases(): RainboCase[] {
 
 const SEEDED = seededCases();
 
+function normalizeService(service: string): RainboServiceType | null {
+  if (service === 'Healthcare' || service === 'Medical treatment') return 'Healthcare';
+  if (service === 'Legal' || service === 'Legal Aid' || service === 'Legal & referral support') return 'Legal';
+  if (service === 'Counselling' || service === 'Psychosocial care') return 'Counselling';
+  if (service === 'GBV Response') return 'GBV Response';
+  if (service === 'Economic Empowerment' || service === 'Economic empowerment') return 'Economic Empowerment';
+  return null;
+}
+
 export function getRainboCases() {
   const forms = getRainboForms();
   const field = getRainboFieldReferrals();
   const appRefs = getAppReferrals().filter((r) => String(r.provider_name || '').toLowerCase().includes('rainbo'));
-  // Add real records as additional cases (dedupe by id)
   const real: RainboCase[] = [];
   for (const f of forms) {
-    real.push({ id: `form-${f.id}`, district: f.district || RAINBO_CENTERS.find(c=>c.name===f.center)?.district || 'Unknown', center: f.center, service: f.service, ageGroup: '18-24', status: 'completed', month: f.createdAt.slice(0,7) });
+    const service = normalizeService(f.service);
+    if (!service) continue;
+    real.push({ id: `form-${f.id}`, district: f.district || RAINBO_CENTERS.find(c=>c.name===f.center)?.district || 'Unknown', center: f.center, service, ageGroup: '18-24', status: 'completed', month: f.createdAt.slice(0,7) });
   }
   for (const f of field) {
-    const fst = String(f.status); real.push({ id: `field-${f.id}`, district: f.district, center: f.nearestCenter, service: f.service, ageGroup: '18-24', status: fst === 'completed' ? 'completed' : 'open', month: f.createdAt.slice(0,7) });
+    const fst = String(f.status); const service = normalizeService(f.service);
+    if (!service) continue;
+    real.push({ id: `field-${f.id}`, district: f.district, center: f.nearestCenter, service, ageGroup: '18-24', status: fst === 'completed' ? 'completed' : 'open', month: f.createdAt.slice(0,7) });
   }
   for (const r of appRefs) {
     const c = RAINBO_CENTERS.find((x) => String(r.provider_name || '').toLowerCase().includes(x.name.toLowerCase().replace(' rainbo centre', '').split(' (')[0]));
     if (!c) continue;
-    const service = (r.service === 'Legal Aid' ? 'Legal' : r.service) as RainboServiceType;
-    if (!RAINBO_SERVICES.includes(service)) continue;
+    const service = normalizeService(r.service);
+    if (!service) continue;
     const st = String(r.status); real.push({ id: `app-${r.reference}`, district: c.district, center: c.name, service, ageGroup: '25-34', status: st === 'completed' ? 'completed' : st === 'in_progress' ? 'in_progress' : 'open', month: (r.date || r.created_at || '').slice(0,7) || '2026-01' });
   }
   const map = new Map<string, RainboCase>();

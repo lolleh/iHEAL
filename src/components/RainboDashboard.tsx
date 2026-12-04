@@ -29,48 +29,56 @@ function Kpi({ label, value, icon: Icon, hint }: { label: string; value: string 
   return <div className="rounded-2xl bg-white p-4 border border-[#ece8f6] shadow-sm"><div className="flex items-center justify-between"><span className="text-[11px] font-semibold text-ink-500">{label}</span><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f4f0fc] text-[#5426a4]"><Icon size={17} /></span></div><p className="mt-3 text-2xl font-bold text-ink-900">{value}</p>{hint && <p className="mt-1 text-[9px] text-ink-500">{hint}</p>}</div>;
 }
 
-// Simplified Sierra Leone district map (schematic positions for GIS visual)
-const DISTRICT_POS: Record<string, { x: number; y: number; r: number }> = {
-  'Western Area Urban': { x: 85, y: 235, r: 18 },
-  'Western Area Rural': { x: 105, y: 215, r: 14 },
-  'Bo': { x: 170, y: 210, r: 20 },
-  'Bombali': { x: 170, y: 120, r: 20 },
-  'Bonthe': { x: 140, y: 255, r: 18 },
-  'Kailahun': { x: 295, y: 190, r: 18 },
-  'Kambia': { x: 95, y: 95, r: 18 },
-  'Kenema': { x: 245, y: 200, r: 20 },
-  'Koinadugu': { x: 240, y: 70, r: 22 },
-  'Kono': { x: 270, y: 150, r: 20 },
-  'Moyamba': { x: 130, y: 190, r: 20 },
-  'Port Loko': { x: 115, y: 140, r: 18 },
-  'Pujehun': { x: 195, y: 255, r: 18 },
-  'Tonkolili': { x: 175, y: 160, r: 20 },
-  'Karene': { x: 130, y: 100, r: 16 },
-  'Falaba': { x: 240, y: 35, r: 18 },
-};
+import { SIERRA_LEONE_DISTRICTS_GEOJSON } from '@/lib/rainbo/sierraLeoneGeo';
+
+type GeoFeature = { properties: { name: string }; geometry: { type: 'Polygon'|'MultiPolygon'; coordinates: number[][][] | number[][][][] } };
+
+function projectGeo(features: GeoFeature[], width=360, height=320, padding=14) {
+  let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+  const walk=(coords:any)=>{ if(typeof coords[0]==='number'){ const [x,y]=coords; if(x<minX)minX=x; if(y<minY)minY=y; if(x>maxX)maxX=x; if(y>maxY)maxY=y; } else coords.forEach(walk); };
+  features.forEach(f=>walk(f.geometry.coordinates));
+  const scale=Math.min((width-padding*2)/(maxX-minX||1),(height-padding*2)/(maxY-minY||1));
+  const ox=(width-(maxX-minX)*scale)/2-minX*scale;
+  const oy=(height+(maxY-minY)*scale)/2+minY*scale;
+  const proj=([x,y]:number[])=>[x*scale+ox, oy-y*scale] as [number,number];
+  const pathFor=(coords:any):string=>{
+    if(typeof coords[0][0]==='number') return coords.map((p:number[],i:number)=>`${i===0?'M':'L'}${proj(p as any)[0].toFixed(1)} ${proj(p as any)[1].toFixed(1)}`).join(' ')+' Z';
+    return coords.map(pathFor).join(' ');
+  };
+  const centroid=(feature:GeoFeature):[number,number]=>{
+    let xs:number[]=[],ys:number[]=[]; 
+    function walkPts(c:any){ if(typeof c[0]==='number'){ const [x,y]=proj(c); xs.push(x); ys.push(y);} else c.forEach(walkPts);} 
+    walkPts(feature.geometry.coordinates);
+    const n=xs.length||1; return [xs.reduce((a,b)=>a+b,0)/n, ys.reduce((a,b)=>a+b,0)/n];
+  };
+  return features.map(f=>({ name:f.properties.name, d:pathFor(f.geometry.coordinates), c:centroid(f) }));
+}
+
+const SL_PATHS = projectGeo(SIERRA_LEONE_DISTRICTS_GEOJSON.features as any);
 
 function SierraLeoneMap({ byDistrict }: { byDistrict: Row[] }) {
   const max = Math.max(1, ...byDistrict.map((d) => d.value));
   const lookup = new Map(byDistrict.map((d) => [d.label, d.value]));
   return (
     <div className="w-full overflow-x-auto">
-      <svg viewBox="0 0 360 300" className="w-full max-w-[520px] mx-auto h-auto">
+      <svg viewBox="0 0 360 320" className="w-full max-w-[520px] mx-auto h-auto" role="img" aria-label="Sierra Leone district case distribution map">
         <defs>
           <linearGradient id="slbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#f7f4fe" /><stop offset="100%" stopColor="#ece7fd" /></linearGradient>
         </defs>
-        <rect x="0" y="0" width="360" height="300" rx="18" fill="url(#slbg)" />
-        <path d="M70,80 L120,40 L210,20 L280,30 L320,70 L330,140 L310,210 L270,250 L210,275 L150,280 L100,260 L70,230 L60,170 L55,120 Z" fill="#e9e2f8" stroke="#cbbce9" strokeWidth="2" />
-        {Object.entries(DISTRICT_POS).map(([name, pos]) => {
-          const value = lookup.get(name) || 0;
+        <rect x="0" y="0" width="360" height="320" rx="18" fill="url(#slbg)" />
+        {SL_PATHS.map((p) => {
+          const value = lookup.get(p.name) || 0;
           const intensity = value / max;
           const fill = value === 0 ? '#ddd6ee' : `rgba(111,66,193,${0.25 + intensity * 0.7})`;
-          return (
-            <g key={name}>
-              <circle cx={pos.x} cy={pos.y} r={pos.r} fill={fill} stroke="#5426a4" strokeOpacity="0.25" />
-              <text x={pos.x} y={pos.y - 2} textAnchor="middle" fontSize="8" fill="#2d1b69" fontWeight="700">{value}</text>
-              <text x={pos.x} y={pos.y + 8} textAnchor="middle" fontSize="5.5" fill="#4b3b77">{name.replace('Western Area ', 'W. Area ')}</text>
-            </g>
-          );
+          return <g key={p.name}><path d={p.d} fill={fill} stroke="#7b68a8" strokeWidth="0.8"><title>{`${p.name}: ${value} cases`}</title></path></g>;
+        })}
+        {SL_PATHS.map((p) => {
+          const value = lookup.get(p.name) || 0;
+          const short = p.name.replace('Western Area ', 'W. Area ');
+          return <g key={`lbl-${p.name}`} pointerEvents="none">
+            <text x={p.c[0]} y={p.c[1] - 2} textAnchor="middle" fontSize="7.5" fill="#2d1b69" fontWeight="700">{value}</text>
+            <text x={p.c[0]} y={p.c[1] + 7} textAnchor="middle" fontSize="5.2" fill="#4b3b77">{short}</text>
+          </g>;
         })}
       </svg>
       <div className="mt-3 flex items-center justify-center gap-3 text-[9px] text-ink-500">
@@ -78,6 +86,7 @@ function SierraLeoneMap({ byDistrict }: { byDistrict: Row[] }) {
         <span className="flex items-center gap-1"><span className="h-2.5 w-2.5 rounded bg-[rgba(111,66,193,0.35)]" /> Lower</span>
         <span className="flex items-center gap-1"><span className="h-2.5 w-2.5 rounded bg-[rgba(111,66,193,0.9)]" /> Higher</span>
       </div>
+      <p className="mt-2 text-center text-[9px] text-ink-400">District boundaries: geoBoundaries/OSM (simplified). Falaba/Karene may appear in data table when present.</p>
     </div>
   );
 }

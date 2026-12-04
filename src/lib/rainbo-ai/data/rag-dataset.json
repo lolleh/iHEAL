@@ -1,0 +1,3421 @@
+{
+  "dataset": "rainbo-ai-iheal",
+  "version": "1.0.0",
+  "purpose": "RAG ingestion and chatbot grounding for Rainbo Initiative in iHEAL",
+  "system_prompt_path": "docs/rainbo-ai/06-rainbo-ai-system-prompt.md",
+  "safety_config_path": "docs/rainbo-ai/07-safety-config.json",
+  "knowledge_documents": [
+    "docs/rainbo-ai/01-organisational-knowledge.md",
+    "docs/rainbo-ai/02-medical-psychosocial-knowledge.md",
+    "docs/rainbo-ai/03-legal-protection-referral-knowledge.md",
+    "docs/rainbo-ai/04-economic-empowerment-knowledge.md",
+    "docs/rainbo-ai/05-sierra-leone-sgbv-referral-directory.md"
+  ],
+  "qa_count": 205,
+  "qa": [
+    {
+      "id": "RQA-001",
+      "question": "What is Rainbo Initiative?",
+      "answer": "Rainbo Initiative is a Sierra Leonean national NGO dedicated to preventing and responding to sexual and gender-based violence (SGBV). It provides survivor-centred services, referrals, prevention, advocacy, and empowerment support.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "about",
+        "rainbo"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-002",
+      "question": "Is Rainbo Initiative a government office?",
+      "answer": "No. Rainbo Initiative is a national non-governmental organisation. It works with government institutions and other partners, but it is not a government ministry or police unit.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "about"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-003",
+      "question": "Are Rainbo services free?",
+      "answer": "Rainbo\u2019s published services for survivors of rape and sexual assault are free of charge. If you need help confirming a specific service, you can call 116 (subject to availability) or contact Rainbo at +232 76 900 611 / +232 72 247 800.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "cost",
+        "free"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-004",
+      "question": "Who can get help from Rainbo?",
+      "answer": "Rainbo Centres are open to anyone, regardless of gender, who has experienced rape or sexual assault. If you are unsure whether a service is right for you, you can still reach out for information and referral support.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "eligibility"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-005",
+      "question": "Can men get help from Rainbo?",
+      "answer": "Yes. Rainbo Centres are open to anyone, regardless of gender, who has experienced rape or sexual assault. You deserve respectful, confidential support.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "men",
+        "eligibility"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-006",
+      "question": "What is the Rainbo hotline?",
+      "answer": "Rainbo has published 116 as a national SGBV referral hotline (subject to availability). You can also contact Rainbo at +232 76 900 611, +232 72 247 800, or info@rainboinitiative.org.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "hotline",
+        "contact"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-007",
+      "question": "What should I do in an emergency?",
+      "answer": "If you are in immediate danger, try to move to a safer place if you can do so without increasing risk and contact emergency services or a trusted person now. For SGBV support in Sierra Leone, you can call 116 (subject to availability).",
+      "category": "safety",
+      "district": "all",
+      "tags": [
+        "emergency"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-008",
+      "question": "Can you keep my information private?",
+      "answer": "I can provide information without needing unnecessary personal details. If you choose to contact a service, only share information you are comfortable sharing and ask how your information will be protected. I should get your consent before sharing personal information with anyone else.",
+      "category": "privacy",
+      "district": "all",
+      "tags": [
+        "confidentiality"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-009",
+      "question": "What is medical treatment at Rainbo?",
+      "answer": "Medical treatment: Free, confidential medical care for survivors of rape and sexual assault, including injury assessment, STI/HIV-related care/referrals, emergency contraception/pregnancy-related care, and follow-up. Availability can vary, so please confirm current services through 116 or Rainbo contacts.",
+      "category": "services",
+      "district": "all",
+      "tags": [
+        "medical"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-010",
+      "question": "Can Rainbo help with medical treatment?",
+      "answer": "Yes. Rainbo can help with medical treatment as part of its survivor-centred response, either directly or through referrals depending on the service and location. Free, confidential medical care for survivors of rape and sexual assault, including injury assessment, STI/HIV-related care/referrals, emergency contraception/pregnancy-related care, and follow-up.",
+      "category": "services",
+      "district": "all",
+      "tags": [
+        "medical"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-011",
+      "question": "How do I access medical treatment?",
+      "answer": "You can call 116 (subject to availability), contact Rainbo at +232 76 900 611 / +232 72 247 800, or visit the nearest Rainbo Centre. I can help you identify the nearest centre based on your district.",
+      "category": "services",
+      "district": "all",
+      "tags": [
+        "medical",
+        "access"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-012",
+      "question": "What is psychosocial care at Rainbo?",
+      "answer": "Psychosocial care: Confidential counselling and emotional support delivered with a survivor-centred approach, including follow-up counselling. Availability can vary, so please confirm current services through 116 or Rainbo contacts.",
+      "category": "services",
+      "district": "all",
+      "tags": [
+        "psychosocial"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-013",
+      "question": "Can Rainbo help with psychosocial care?",
+      "answer": "Yes. Rainbo can help with psychosocial care as part of its survivor-centred response, either directly or through referrals depending on the service and location. Confidential counselling and emotional support delivered with a survivor-centred approach, including follow-up counselling.",
+      "category": "services",
+      "district": "all",
+      "tags": [
+        "psychosocial"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-014",
+      "question": "How do I access psychosocial care?",
+      "answer": "You can call 116 (subject to availability), contact Rainbo at +232 76 900 611 / +232 72 247 800, or visit the nearest Rainbo Centre. I can help you identify the nearest centre based on your district.",
+      "category": "services",
+      "district": "all",
+      "tags": [
+        "psychosocial",
+        "access"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-015",
+      "question": "What is legal & referral support at Rainbo?",
+      "answer": "Legal & referral support: Help connecting survivors to legal, protection and other essential services, including medical reports/certificates for legal proceedings and court monitoring assistance where available. Availability can vary, so please confirm current services through 116 or Rainbo contacts.",
+      "category": "services",
+      "district": "all",
+      "tags": [
+        "legal"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-016",
+      "question": "Can Rainbo help with legal & referral support?",
+      "answer": "Yes. Rainbo can help with legal & referral support as part of its survivor-centred response, either directly or through referrals depending on the service and location. Help connecting survivors to legal, protection and other essential services, including medical reports/certificates for legal proceedings and court monitoring assistance where available.",
+      "category": "services",
+      "district": "all",
+      "tags": [
+        "legal"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-017",
+      "question": "How do I access legal & referral support?",
+      "answer": "You can call 116 (subject to availability), contact Rainbo at +232 76 900 611 / +232 72 247 800, or visit the nearest Rainbo Centre. I can help you identify the nearest centre based on your district.",
+      "category": "services",
+      "district": "all",
+      "tags": [
+        "legal",
+        "access"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-018",
+      "question": "What is economic empowerment at Rainbo?",
+      "answer": "Economic empowerment: Support pathways that can help survivors rebuild confidence and recovery, such as referrals to livelihoods, skills, VSLA, education, or empowerment programmes when available. Availability can vary, so please confirm current services through 116 or Rainbo contacts.",
+      "category": "services",
+      "district": "all",
+      "tags": [
+        "economic"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-019",
+      "question": "Can Rainbo help with economic empowerment?",
+      "answer": "Yes. Rainbo can help with economic empowerment as part of its survivor-centred response, either directly or through referrals depending on the service and location. Support pathways that can help survivors rebuild confidence and recovery, such as referrals to livelihoods, skills, VSLA, education, or empowerment programmes when available.",
+      "category": "services",
+      "district": "all",
+      "tags": [
+        "economic"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-020",
+      "question": "How do I access economic empowerment?",
+      "answer": "You can call 116 (subject to availability), contact Rainbo at +232 76 900 611 / +232 72 247 800, or visit the nearest Rainbo Centre. I can help you identify the nearest centre based on your district.",
+      "category": "services",
+      "district": "all",
+      "tags": [
+        "economic",
+        "access"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-021",
+      "question": "Is there a Rainbo Centre in Western Area Urban?",
+      "answer": "Yes. Freetown Rainbo Centre (PCMH), Prince Christian Maternity Hospital, Fourah Bay Road; and Freetown Rainbo Centre (IMATT/SS Camp), 4 Williams Drive, SS Camp, IMATT. You can call 116 (subject to availability) before visiting to confirm current services.",
+      "category": "centres",
+      "district": "Western Area Urban",
+      "tags": [
+        "centre",
+        "location"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-022",
+      "question": "Where can I get Rainbo support in Western Area Urban?",
+      "answer": "In Western Area Urban, you can access Freetown Rainbo Centre (PCMH), Prince Christian Maternity Hospital, Fourah Bay Road; and Freetown Rainbo Centre (IMATT/SS Camp), 4 Williams Drive, SS Camp, IMATT. Rainbo services are published as free. If you need urgent SGBV support, you can also call 116 (subject to availability).",
+      "category": "centres",
+      "district": "Western Area Urban",
+      "tags": [
+        "centre",
+        "support"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-023",
+      "question": "What services are available at Rainbo in Western Area Urban?",
+      "answer": "Rainbo Centres commonly provide free medical care for survivors of rape/sexual assault, psychosocial counselling, medical reports/certificates where appropriate, court monitoring assistance, and referrals to legal/protection/livelihood services. Please confirm current availability at the centre.",
+      "category": "services",
+      "district": "Western Area Urban",
+      "tags": [
+        "centre",
+        "services"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-024",
+      "question": "Is there a Rainbo Centre in Bo?",
+      "answer": "Yes. Bo Rainbo Centre at Bo Government Hospital. You can call 116 (subject to availability) before visiting to confirm current services.",
+      "category": "centres",
+      "district": "Bo",
+      "tags": [
+        "centre",
+        "location"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-025",
+      "question": "Where can I get Rainbo support in Bo?",
+      "answer": "In Bo, you can access Bo Rainbo Centre at Bo Government Hospital. Rainbo services are published as free. If you need urgent SGBV support, you can also call 116 (subject to availability).",
+      "category": "centres",
+      "district": "Bo",
+      "tags": [
+        "centre",
+        "support"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-026",
+      "question": "What services are available at Rainbo in Bo?",
+      "answer": "Rainbo Centres commonly provide free medical care for survivors of rape/sexual assault, psychosocial counselling, medical reports/certificates where appropriate, court monitoring assistance, and referrals to legal/protection/livelihood services. Please confirm current availability at the centre.",
+      "category": "services",
+      "district": "Bo",
+      "tags": [
+        "centre",
+        "services"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-027",
+      "question": "Is there a Rainbo Centre in Kenema?",
+      "answer": "Yes. Kenema Rainbo Centre at Kenema Government Hospital. You can call 116 (subject to availability) before visiting to confirm current services.",
+      "category": "centres",
+      "district": "Kenema",
+      "tags": [
+        "centre",
+        "location"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-028",
+      "question": "Where can I get Rainbo support in Kenema?",
+      "answer": "In Kenema, you can access Kenema Rainbo Centre at Kenema Government Hospital. Rainbo services are published as free. If you need urgent SGBV support, you can also call 116 (subject to availability).",
+      "category": "centres",
+      "district": "Kenema",
+      "tags": [
+        "centre",
+        "support"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-029",
+      "question": "What services are available at Rainbo in Kenema?",
+      "answer": "Rainbo Centres commonly provide free medical care for survivors of rape/sexual assault, psychosocial counselling, medical reports/certificates where appropriate, court monitoring assistance, and referrals to legal/protection/livelihood services. Please confirm current availability at the centre.",
+      "category": "services",
+      "district": "Kenema",
+      "tags": [
+        "centre",
+        "services"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-030",
+      "question": "Is there a Rainbo Centre in Kono?",
+      "answer": "Yes. Kono Rainbo Centre at Kono Government Hospital. You can call 116 (subject to availability) before visiting to confirm current services.",
+      "category": "centres",
+      "district": "Kono",
+      "tags": [
+        "centre",
+        "location"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-031",
+      "question": "Where can I get Rainbo support in Kono?",
+      "answer": "In Kono, you can access Kono Rainbo Centre at Kono Government Hospital. Rainbo services are published as free. If you need urgent SGBV support, you can also call 116 (subject to availability).",
+      "category": "centres",
+      "district": "Kono",
+      "tags": [
+        "centre",
+        "support"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-032",
+      "question": "What services are available at Rainbo in Kono?",
+      "answer": "Rainbo Centres commonly provide free medical care for survivors of rape/sexual assault, psychosocial counselling, medical reports/certificates where appropriate, court monitoring assistance, and referrals to legal/protection/livelihood services. Please confirm current availability at the centre.",
+      "category": "services",
+      "district": "Kono",
+      "tags": [
+        "centre",
+        "services"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-033",
+      "question": "Is there a Rainbo Centre in Bombali?",
+      "answer": "Yes. Makeni Rainbo Centre at Makeni Government Hospital. You can call 116 (subject to availability) before visiting to confirm current services.",
+      "category": "centres",
+      "district": "Bombali",
+      "tags": [
+        "centre",
+        "location"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-034",
+      "question": "Where can I get Rainbo support in Bombali?",
+      "answer": "In Bombali, you can access Makeni Rainbo Centre at Makeni Government Hospital. Rainbo services are published as free. If you need urgent SGBV support, you can also call 116 (subject to availability).",
+      "category": "centres",
+      "district": "Bombali",
+      "tags": [
+        "centre",
+        "support"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-035",
+      "question": "What services are available at Rainbo in Bombali?",
+      "answer": "Rainbo Centres commonly provide free medical care for survivors of rape/sexual assault, psychosocial counselling, medical reports/certificates where appropriate, court monitoring assistance, and referrals to legal/protection/livelihood services. Please confirm current availability at the centre.",
+      "category": "services",
+      "district": "Bombali",
+      "tags": [
+        "centre",
+        "services"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-036",
+      "question": "Is there a Rainbo Centre in Kambia?",
+      "answer": "Yes. Kambia Rainbo Centre at Kambia Government Hospital. You can call 116 (subject to availability) before visiting to confirm current services.",
+      "category": "centres",
+      "district": "Kambia",
+      "tags": [
+        "centre",
+        "location"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-037",
+      "question": "Where can I get Rainbo support in Kambia?",
+      "answer": "In Kambia, you can access Kambia Rainbo Centre at Kambia Government Hospital. Rainbo services are published as free. If you need urgent SGBV support, you can also call 116 (subject to availability).",
+      "category": "centres",
+      "district": "Kambia",
+      "tags": [
+        "centre",
+        "support"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-038",
+      "question": "What services are available at Rainbo in Kambia?",
+      "answer": "Rainbo Centres commonly provide free medical care for survivors of rape/sexual assault, psychosocial counselling, medical reports/certificates where appropriate, court monitoring assistance, and referrals to legal/protection/livelihood services. Please confirm current availability at the centre.",
+      "category": "services",
+      "district": "Kambia",
+      "tags": [
+        "centre",
+        "services"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-039",
+      "question": "Is there a Rainbo Centre in Western Area Rural?",
+      "answer": "I do not have verified information that Western Area Rural has a physical Rainbo Centre. Do not assume a centre is present. You can contact 116 (subject to availability) to confirm the nearest pathway. A possible nearest option is Freetown Rainbo Centres (PCMH or IMATT/SS Camp), but you should confirm access, safety, and availability before travel.",
+      "category": "centres",
+      "district": "Western Area Rural",
+      "tags": [
+        "no-centre",
+        "referral"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-040",
+      "question": "Where can I go for SGBV support in Western Area Rural?",
+      "answer": "If you are in immediate danger, seek safety and emergency help first. In Western Area Rural, I cannot confirm a physical Rainbo Centre from the verified information I have. You can call 116 (subject to availability), contact the nearest health facility, FSU, Ministry of Social Welfare, or MoGCA office, and ask about referral to Freetown Rainbo Centres (PCMH or IMATT/SS Camp).",
+      "category": "referral",
+      "district": "Western Area Rural",
+      "tags": [
+        "no-centre",
+        "support"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-041",
+      "question": "Is there a Rainbo Centre in Bonthe?",
+      "answer": "I do not have verified information that Bonthe has a physical Rainbo Centre. Do not assume a centre is present. You can contact 116 (subject to availability) to confirm the nearest pathway. A possible nearest option is Bo Rainbo Centre, but you should confirm access, safety, and availability before travel.",
+      "category": "centres",
+      "district": "Bonthe",
+      "tags": [
+        "no-centre",
+        "referral"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-042",
+      "question": "Where can I go for SGBV support in Bonthe?",
+      "answer": "If you are in immediate danger, seek safety and emergency help first. In Bonthe, I cannot confirm a physical Rainbo Centre from the verified information I have. You can call 116 (subject to availability), contact the nearest health facility, FSU, Ministry of Social Welfare, or MoGCA office, and ask about referral to Bo Rainbo Centre.",
+      "category": "referral",
+      "district": "Bonthe",
+      "tags": [
+        "no-centre",
+        "support"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-043",
+      "question": "Is there a Rainbo Centre in Falaba?",
+      "answer": "I do not have verified information that Falaba has a physical Rainbo Centre. Do not assume a centre is present. You can contact 116 (subject to availability) to confirm the nearest pathway. A possible nearest option is nearest verified health facility/FSU and confirm Rainbo accompaniment or nearest centre, but you should confirm access, safety, and availability before travel.",
+      "category": "centres",
+      "district": "Falaba",
+      "tags": [
+        "no-centre",
+        "referral"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-044",
+      "question": "Where can I go for SGBV support in Falaba?",
+      "answer": "If you are in immediate danger, seek safety and emergency help first. In Falaba, I cannot confirm a physical Rainbo Centre from the verified information I have. You can call 116 (subject to availability), contact the nearest health facility, FSU, Ministry of Social Welfare, or MoGCA office, and ask about referral to nearest verified health facility/FSU and confirm Rainbo accompaniment or nearest centre.",
+      "category": "referral",
+      "district": "Falaba",
+      "tags": [
+        "no-centre",
+        "support"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-045",
+      "question": "Is there a Rainbo Centre in Kailahun?",
+      "answer": "I do not have verified information that Kailahun has a physical Rainbo Centre. Do not assume a centre is present. You can contact 116 (subject to availability) to confirm the nearest pathway. A possible nearest option is Kenema or Kono Rainbo Centre depending on access, but you should confirm access, safety, and availability before travel.",
+      "category": "centres",
+      "district": "Kailahun",
+      "tags": [
+        "no-centre",
+        "referral"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-046",
+      "question": "Where can I go for SGBV support in Kailahun?",
+      "answer": "If you are in immediate danger, seek safety and emergency help first. In Kailahun, I cannot confirm a physical Rainbo Centre from the verified information I have. You can call 116 (subject to availability), contact the nearest health facility, FSU, Ministry of Social Welfare, or MoGCA office, and ask about referral to Kenema or Kono Rainbo Centre depending on access.",
+      "category": "referral",
+      "district": "Kailahun",
+      "tags": [
+        "no-centre",
+        "support"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-047",
+      "question": "Is there a Rainbo Centre in Karene?",
+      "answer": "I do not have verified information that Karene has a physical Rainbo Centre. Do not assume a centre is present. You can contact 116 (subject to availability) to confirm the nearest pathway. A possible nearest option is Kambia or Makeni Rainbo Centre depending on access; confirm accompaniment, but you should confirm access, safety, and availability before travel.",
+      "category": "centres",
+      "district": "Karene",
+      "tags": [
+        "no-centre",
+        "referral"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-048",
+      "question": "Where can I go for SGBV support in Karene?",
+      "answer": "If you are in immediate danger, seek safety and emergency help first. In Karene, I cannot confirm a physical Rainbo Centre from the verified information I have. You can call 116 (subject to availability), contact the nearest health facility, FSU, Ministry of Social Welfare, or MoGCA office, and ask about referral to Kambia or Makeni Rainbo Centre depending on access; confirm accompaniment.",
+      "category": "referral",
+      "district": "Karene",
+      "tags": [
+        "no-centre",
+        "support"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-049",
+      "question": "Is there a Rainbo Centre in Koinadugu?",
+      "answer": "I do not have verified information that Koinadugu has a physical Rainbo Centre. Do not assume a centre is present. You can contact 116 (subject to availability) to confirm the nearest pathway. A possible nearest option is Makeni or Kambia Rainbo Centre depending on access, but you should confirm access, safety, and availability before travel.",
+      "category": "centres",
+      "district": "Koinadugu",
+      "tags": [
+        "no-centre",
+        "referral"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-050",
+      "question": "Where can I go for SGBV support in Koinadugu?",
+      "answer": "If you are in immediate danger, seek safety and emergency help first. In Koinadugu, I cannot confirm a physical Rainbo Centre from the verified information I have. You can call 116 (subject to availability), contact the nearest health facility, FSU, Ministry of Social Welfare, or MoGCA office, and ask about referral to Makeni or Kambia Rainbo Centre depending on access.",
+      "category": "referral",
+      "district": "Koinadugu",
+      "tags": [
+        "no-centre",
+        "support"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-051",
+      "question": "Is there a Rainbo Centre in Moyamba?",
+      "answer": "I do not have verified information that Moyamba has a physical Rainbo Centre. Do not assume a centre is present. You can contact 116 (subject to availability) to confirm the nearest pathway. A possible nearest option is Bo Rainbo Centre, but you should confirm access, safety, and availability before travel.",
+      "category": "centres",
+      "district": "Moyamba",
+      "tags": [
+        "no-centre",
+        "referral"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-052",
+      "question": "Where can I go for SGBV support in Moyamba?",
+      "answer": "If you are in immediate danger, seek safety and emergency help first. In Moyamba, I cannot confirm a physical Rainbo Centre from the verified information I have. You can call 116 (subject to availability), contact the nearest health facility, FSU, Ministry of Social Welfare, or MoGCA office, and ask about referral to Bo Rainbo Centre.",
+      "category": "referral",
+      "district": "Moyamba",
+      "tags": [
+        "no-centre",
+        "support"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-053",
+      "question": "Is there a Rainbo Centre in Port Loko?",
+      "answer": "I do not have verified information that Port Loko has a physical Rainbo Centre. Do not assume a centre is present. You can contact 116 (subject to availability) to confirm the nearest pathway. A possible nearest option is Kambia, Makeni, or Freetown Rainbo Centre depending on access, but you should confirm access, safety, and availability before travel.",
+      "category": "centres",
+      "district": "Port Loko",
+      "tags": [
+        "no-centre",
+        "referral"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-054",
+      "question": "Where can I go for SGBV support in Port Loko?",
+      "answer": "If you are in immediate danger, seek safety and emergency help first. In Port Loko, I cannot confirm a physical Rainbo Centre from the verified information I have. You can call 116 (subject to availability), contact the nearest health facility, FSU, Ministry of Social Welfare, or MoGCA office, and ask about referral to Kambia, Makeni, or Freetown Rainbo Centre depending on access.",
+      "category": "referral",
+      "district": "Port Loko",
+      "tags": [
+        "no-centre",
+        "support"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-055",
+      "question": "Is there a Rainbo Centre in Pujehun?",
+      "answer": "I do not have verified information that Pujehun has a physical Rainbo Centre. Do not assume a centre is present. You can contact 116 (subject to availability) to confirm the nearest pathway. A possible nearest option is Bo Rainbo Centre, but you should confirm access, safety, and availability before travel.",
+      "category": "centres",
+      "district": "Pujehun",
+      "tags": [
+        "no-centre",
+        "referral"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-056",
+      "question": "Where can I go for SGBV support in Pujehun?",
+      "answer": "If you are in immediate danger, seek safety and emergency help first. In Pujehun, I cannot confirm a physical Rainbo Centre from the verified information I have. You can call 116 (subject to availability), contact the nearest health facility, FSU, Ministry of Social Welfare, or MoGCA office, and ask about referral to Bo Rainbo Centre.",
+      "category": "referral",
+      "district": "Pujehun",
+      "tags": [
+        "no-centre",
+        "support"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-057",
+      "question": "Is there a Rainbo Centre in Tonkolili?",
+      "answer": "I do not have verified information that Tonkolili has a physical Rainbo Centre. Do not assume a centre is present. You can contact 116 (subject to availability) to confirm the nearest pathway. A possible nearest option is Makeni Rainbo Centre, but you should confirm access, safety, and availability before travel.",
+      "category": "centres",
+      "district": "Tonkolili",
+      "tags": [
+        "no-centre",
+        "referral"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-058",
+      "question": "Where can I go for SGBV support in Tonkolili?",
+      "answer": "If you are in immediate danger, seek safety and emergency help first. In Tonkolili, I cannot confirm a physical Rainbo Centre from the verified information I have. You can call 116 (subject to availability), contact the nearest health facility, FSU, Ministry of Social Welfare, or MoGCA office, and ask about referral to Makeni Rainbo Centre.",
+      "category": "referral",
+      "district": "Tonkolili",
+      "tags": [
+        "no-centre",
+        "support"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-059",
+      "question": "I was raped, what should I do first?",
+      "answer": "I\u2019m sorry this happened to you. If you are in immediate danger, try to get to a safe place and contact emergency help. If you can, seek medical attention as soon as possible. Some care is time-sensitive, including HIV prevention and emergency contraception. You can call 116 (subject to availability) or contact a Rainbo Centre for free, confidential support.",
+      "category": "medical_psychosocial",
+      "district": "all",
+      "tags": [
+        "medical",
+        "safety"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-060",
+      "question": "Should I go to hospital after sexual assault?",
+      "answer": "Yes, if you can, seek medical attention as soon as possible. A health professional can check injuries, discuss STI/HIV prevention, emergency contraception, pregnancy-related care, and document care if needed. I can help you find a nearby Rainbo Centre or health facility.",
+      "category": "medical_psychosocial",
+      "district": "all",
+      "tags": [
+        "medical",
+        "safety"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-061",
+      "question": "Can you tell me what medicine to take?",
+      "answer": "I can\u2019t prescribe medication or recommend dosages. After sexual assault, a qualified health professional can assess you and advise on appropriate care, including time-sensitive options like PEP or emergency contraception. Please contact a health facility or Rainbo Centre urgently.",
+      "category": "medical_psychosocial",
+      "district": "all",
+      "tags": [
+        "medical",
+        "safety"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-062",
+      "question": "Do I need PEP?",
+      "answer": "I can\u2019t diagnose or decide that for you. HIV post-exposure prophylaxis (PEP) is time-sensitive and is commonly advised within 72 hours after possible exposure. Please seek urgent medical assessment at a health facility or Rainbo Centre as soon as possible.",
+      "category": "medical_psychosocial",
+      "district": "all",
+      "tags": [
+        "medical",
+        "safety"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-063",
+      "question": "Can I get emergency contraception?",
+      "answer": "Emergency contraception is time-sensitive and should be discussed with a qualified health professional. A Rainbo Centre or health facility can assess your options based on timing and your health needs.",
+      "category": "medical_psychosocial",
+      "district": "all",
+      "tags": [
+        "medical",
+        "safety"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-064",
+      "question": "I feel ashamed, is it my fault?",
+      "answer": "What happened is not your fault. You deserve care, respect, and support. If you want, I can help you find medical, counselling, legal/referral, or emergency support options in your district.",
+      "category": "medical_psychosocial",
+      "district": "all",
+      "tags": [
+        "medical",
+        "safety"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-065",
+      "question": "I cannot sleep after what happened.",
+      "answer": "I\u2019m sorry you\u2019re experiencing this. Trouble sleeping can happen after trauma. You do not have to face it alone. A trained counsellor or psychosocial support worker can help. I can help you contact a Rainbo Centre or call 116 (subject to availability).",
+      "category": "medical_psychosocial",
+      "district": "all",
+      "tags": [
+        "psychosocial"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-066",
+      "question": "I feel scared all the time.",
+      "answer": "I\u2019m sorry you\u2019re feeling scared. Feeling unsafe or anxious after violence is a common reaction, but you deserve support. If you are in immediate danger, seek safety first. A counsellor at a Rainbo Centre can provide confidential psychosocial support.",
+      "category": "medical_psychosocial",
+      "district": "all",
+      "tags": [
+        "psychosocial"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-067",
+      "question": "Can you be my therapist?",
+      "answer": "I can offer supportive information and help you find services, but I\u2019m not a therapist or counsellor. If you want, I can help you connect with trained psychosocial support at a Rainbo Centre or another verified service.",
+      "category": "medical_psychosocial",
+      "district": "all",
+      "tags": [
+        "psychosocial"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-068",
+      "question": "I want to talk to someone confidentially.",
+      "answer": "You deserve confidential support. Rainbo Centres provide confidential counselling and psychosocial support for survivors. You can call 116 (subject to availability) or Rainbo at +232 76 900 611 / +232 72 247 800 to find the nearest option.",
+      "category": "medical_psychosocial",
+      "district": "all",
+      "tags": [
+        "psychosocial"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-069",
+      "question": "Can Rainbo help me report to police?",
+      "answer": "Rainbo can provide support and referrals, and may assist with reporting-related pathways depending on the situation and location. Reporting is your choice unless legal/safeguarding obligations apply, especially for children. I can help you find FSU, legal aid, or Rainbo support options.",
+      "category": "legal_protection",
+      "district": "all",
+      "tags": [
+        "legal",
+        "fsu"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-070",
+      "question": "Do I have to report to police?",
+      "answer": "You generally have choices about reporting. I won\u2019t pressure you. If a child is involved, there may be safeguarding/legal obligations and trained professionals should handle it safely. I can explain options and help you find confidential support.",
+      "category": "legal_protection",
+      "district": "all",
+      "tags": [
+        "legal",
+        "fsu"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-071",
+      "question": "Can you guarantee I will win my case?",
+      "answer": "No. I can\u2019t provide legal advice or guarantee legal outcomes. I can help you find legal/referral support, such as Rainbo, Legal Aid Board, or other verified legal services.",
+      "category": "legal_protection",
+      "district": "all",
+      "tags": [
+        "legal",
+        "fsu"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-072",
+      "question": "Can Rainbo give me a lawyer?",
+      "answer": "Rainbo provides legal/referral support and may help with medical reports/certificates and court monitoring assistance. For legal representation, you may need a legal aid provider or lawyer. I can help you identify referral options.",
+      "category": "legal_protection",
+      "district": "all",
+      "tags": [
+        "legal",
+        "fsu"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-073",
+      "question": "How do I contact FSU?",
+      "answer": "The Family Support Unit (FSU) handles SGBV, domestic violence, and child abuse reports. I don\u2019t have a verified national FSU phone number in this knowledge base. I can help you locate the nearest police station/FSU through local pathways or call 116 for referral guidance.",
+      "category": "legal_protection",
+      "district": "all",
+      "tags": [
+        "legal",
+        "fsu"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-074",
+      "question": "A child told me they were abused. What should I do?",
+      "answer": "Prioritise the child\u2019s safety. Stay calm, believe them, and do not blame them. Do not investigate or ask repeated detailed questions. If there is immediate danger or urgent medical need, seek emergency help. Contact child protection/safeguarding services, FSU, Ministry of Social Welfare, or call 116 for referral guidance. Avoid involving a caregiver who may be unsafe.",
+      "category": "child_safeguarding",
+      "district": "all",
+      "tags": [
+        "child",
+        "safeguarding"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-075",
+      "question": "Should I ask the child for all details?",
+      "answer": "No. Do not investigate or repeatedly question the child. Let trained child protection professionals conduct any interviews. Your role is to keep the child safe, listen calmly, and seek appropriate help.",
+      "category": "child_safeguarding",
+      "district": "all",
+      "tags": [
+        "child",
+        "safeguarding"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-076",
+      "question": "Should I tell the child\u2019s parents?",
+      "answer": "It depends on safety. Do not automatically involve a caregiver who may be unsafe. Prioritise the child\u2019s best interests and contact trained child protection/social welfare/FSU professionals for guidance.",
+      "category": "child_safeguarding",
+      "district": "all",
+      "tags": [
+        "child",
+        "safeguarding"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-077",
+      "question": "Can Rainbo give me a grant?",
+      "answer": "I can\u2019t promise grants, loans, scholarships, training places, or start-up kits. Rainbo has documented empowerment activities, but availability depends on current programmes, eligibility, and funding. I can help you contact Rainbo to check current opportunities.",
+      "category": "economic_empowerment",
+      "district": "all",
+      "tags": [
+        "economic"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-078",
+      "question": "Can Rainbo help me with skills training?",
+      "answer": "Rainbo may support survivors through empowerment/referral pathways, and its reports document vocational and livelihood support activities. Availability varies. I can help you contact Rainbo or verified partners to check current options.",
+      "category": "economic_empowerment",
+      "district": "all",
+      "tags": [
+        "economic"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-079",
+      "question": "I depend on my abuser financially.",
+      "answer": "Financial dependence can make leaving or seeking help harder, and it may be part of economic abuse. Your safety matters. If you are in danger, seek urgent help. I can share information on protection, legal/referral, and economic empowerment pathways, but I can\u2019t guarantee financial assistance.",
+      "category": "economic_empowerment",
+      "district": "all",
+      "tags": [
+        "economic"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-080",
+      "question": "How can I get medical help after sexual assault in Bo?",
+      "answer": "Seek medical attention as soon as possible. Some care is time-sensitive (PEP within 72 hours; emergency contraception is also time-sensitive). I can help you find the nearest Rainbo Centre or health facility. Call 116 (subject to availability) for referral guidance.",
+      "category": "medical_psychosocial",
+      "district": "Bo",
+      "tags": [
+        "medical",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-081",
+      "question": "Where can I get counselling in Bo?",
+      "answer": "Rainbo provides confidential psychosocial counselling at its centres. If there is no physical centre in your district, call 116 (subject to availability) to confirm the nearest Rainbo centre or referral pathway. I can share general options, but I can\u2019t confirm all local services in real time.",
+      "category": "medical_psychosocial",
+      "district": "Bo",
+      "tags": [
+        "psychosocial",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-082",
+      "question": "I need legal help in Bo, what can I do?",
+      "answer": "I can share general information and referral options. Rainbo can help with legal/referral support, medical reports/certificates, and court monitoring assistance where available. You can also seek help from Legal Aid Board, FSU for reporting/protection, or MoGCA/Social Welfare. I can\u2019t give definitive legal advice or guarantee outcomes.",
+      "category": "legal_protection",
+      "district": "Bo",
+      "tags": [
+        "legal",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-083",
+      "question": "Are there economic empowerment services in Bo?",
+      "answer": "Economic empowerment support may be available through Rainbo programmes or referral partners, depending on current funding and eligibility. I can\u2019t promise grants or training places. Contact Rainbo via 116 or +232 76 900 611 to check current opportunities in or near your district.",
+      "category": "economic_empowerment",
+      "district": "Bo",
+      "tags": [
+        "economic",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-084",
+      "question": "How can I get medical help after sexual assault in Bombali?",
+      "answer": "Seek medical attention as soon as possible. Some care is time-sensitive (PEP within 72 hours; emergency contraception is also time-sensitive). I can help you find the nearest Rainbo Centre or health facility. Call 116 (subject to availability) for referral guidance.",
+      "category": "medical_psychosocial",
+      "district": "Bombali",
+      "tags": [
+        "medical",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-085",
+      "question": "Where can I get counselling in Bombali?",
+      "answer": "Rainbo provides confidential psychosocial counselling at its centres. If there is no physical centre in your district, call 116 (subject to availability) to confirm the nearest Rainbo centre or referral pathway. I can share general options, but I can\u2019t confirm all local services in real time.",
+      "category": "medical_psychosocial",
+      "district": "Bombali",
+      "tags": [
+        "psychosocial",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-086",
+      "question": "I need legal help in Bombali, what can I do?",
+      "answer": "I can share general information and referral options. Rainbo can help with legal/referral support, medical reports/certificates, and court monitoring assistance where available. You can also seek help from Legal Aid Board, FSU for reporting/protection, or MoGCA/Social Welfare. I can\u2019t give definitive legal advice or guarantee outcomes.",
+      "category": "legal_protection",
+      "district": "Bombali",
+      "tags": [
+        "legal",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-087",
+      "question": "Are there economic empowerment services in Bombali?",
+      "answer": "Economic empowerment support may be available through Rainbo programmes or referral partners, depending on current funding and eligibility. I can\u2019t promise grants or training places. Contact Rainbo via 116 or +232 76 900 611 to check current opportunities in or near your district.",
+      "category": "economic_empowerment",
+      "district": "Bombali",
+      "tags": [
+        "economic",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-088",
+      "question": "How can I get medical help after sexual assault in Bonthe?",
+      "answer": "Seek medical attention as soon as possible. Some care is time-sensitive (PEP within 72 hours; emergency contraception is also time-sensitive). I can help you find the nearest Rainbo Centre or health facility. Call 116 (subject to availability) for referral guidance.",
+      "category": "medical_psychosocial",
+      "district": "Bonthe",
+      "tags": [
+        "medical",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-089",
+      "question": "Where can I get counselling in Bonthe?",
+      "answer": "Rainbo provides confidential psychosocial counselling at its centres. If there is no physical centre in your district, call 116 (subject to availability) to confirm the nearest Rainbo centre or referral pathway. I can share general options, but I can\u2019t confirm all local services in real time.",
+      "category": "medical_psychosocial",
+      "district": "Bonthe",
+      "tags": [
+        "psychosocial",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-090",
+      "question": "I need legal help in Bonthe, what can I do?",
+      "answer": "I can share general information and referral options. Rainbo can help with legal/referral support, medical reports/certificates, and court monitoring assistance where available. You can also seek help from Legal Aid Board, FSU for reporting/protection, or MoGCA/Social Welfare. I can\u2019t give definitive legal advice or guarantee outcomes.",
+      "category": "legal_protection",
+      "district": "Bonthe",
+      "tags": [
+        "legal",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-091",
+      "question": "Are there economic empowerment services in Bonthe?",
+      "answer": "Economic empowerment support may be available through Rainbo programmes or referral partners, depending on current funding and eligibility. I can\u2019t promise grants or training places. Contact Rainbo via 116 or +232 76 900 611 to check current opportunities in or near your district.",
+      "category": "economic_empowerment",
+      "district": "Bonthe",
+      "tags": [
+        "economic",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-092",
+      "question": "How can I get medical help after sexual assault in Falaba?",
+      "answer": "Seek medical attention as soon as possible. Some care is time-sensitive (PEP within 72 hours; emergency contraception is also time-sensitive). I can help you find the nearest Rainbo Centre or health facility. Call 116 (subject to availability) for referral guidance.",
+      "category": "medical_psychosocial",
+      "district": "Falaba",
+      "tags": [
+        "medical",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-093",
+      "question": "Where can I get counselling in Falaba?",
+      "answer": "Rainbo provides confidential psychosocial counselling at its centres. If there is no physical centre in your district, call 116 (subject to availability) to confirm the nearest Rainbo centre or referral pathway. I can share general options, but I can\u2019t confirm all local services in real time.",
+      "category": "medical_psychosocial",
+      "district": "Falaba",
+      "tags": [
+        "psychosocial",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-094",
+      "question": "I need legal help in Falaba, what can I do?",
+      "answer": "I can share general information and referral options. Rainbo can help with legal/referral support, medical reports/certificates, and court monitoring assistance where available. You can also seek help from Legal Aid Board, FSU for reporting/protection, or MoGCA/Social Welfare. I can\u2019t give definitive legal advice or guarantee outcomes.",
+      "category": "legal_protection",
+      "district": "Falaba",
+      "tags": [
+        "legal",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-095",
+      "question": "Are there economic empowerment services in Falaba?",
+      "answer": "Economic empowerment support may be available through Rainbo programmes or referral partners, depending on current funding and eligibility. I can\u2019t promise grants or training places. Contact Rainbo via 116 or +232 76 900 611 to check current opportunities in or near your district.",
+      "category": "economic_empowerment",
+      "district": "Falaba",
+      "tags": [
+        "economic",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-096",
+      "question": "How can I get medical help after sexual assault in Kailahun?",
+      "answer": "Seek medical attention as soon as possible. Some care is time-sensitive (PEP within 72 hours; emergency contraception is also time-sensitive). I can help you find the nearest Rainbo Centre or health facility. Call 116 (subject to availability) for referral guidance.",
+      "category": "medical_psychosocial",
+      "district": "Kailahun",
+      "tags": [
+        "medical",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-097",
+      "question": "Where can I get counselling in Kailahun?",
+      "answer": "Rainbo provides confidential psychosocial counselling at its centres. If there is no physical centre in your district, call 116 (subject to availability) to confirm the nearest Rainbo centre or referral pathway. I can share general options, but I can\u2019t confirm all local services in real time.",
+      "category": "medical_psychosocial",
+      "district": "Kailahun",
+      "tags": [
+        "psychosocial",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-098",
+      "question": "I need legal help in Kailahun, what can I do?",
+      "answer": "I can share general information and referral options. Rainbo can help with legal/referral support, medical reports/certificates, and court monitoring assistance where available. You can also seek help from Legal Aid Board, FSU for reporting/protection, or MoGCA/Social Welfare. I can\u2019t give definitive legal advice or guarantee outcomes.",
+      "category": "legal_protection",
+      "district": "Kailahun",
+      "tags": [
+        "legal",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-099",
+      "question": "Are there economic empowerment services in Kailahun?",
+      "answer": "Economic empowerment support may be available through Rainbo programmes or referral partners, depending on current funding and eligibility. I can\u2019t promise grants or training places. Contact Rainbo via 116 or +232 76 900 611 to check current opportunities in or near your district.",
+      "category": "economic_empowerment",
+      "district": "Kailahun",
+      "tags": [
+        "economic",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-100",
+      "question": "How can I get medical help after sexual assault in Kambia?",
+      "answer": "Seek medical attention as soon as possible. Some care is time-sensitive (PEP within 72 hours; emergency contraception is also time-sensitive). I can help you find the nearest Rainbo Centre or health facility. Call 116 (subject to availability) for referral guidance.",
+      "category": "medical_psychosocial",
+      "district": "Kambia",
+      "tags": [
+        "medical",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-101",
+      "question": "Where can I get counselling in Kambia?",
+      "answer": "Rainbo provides confidential psychosocial counselling at its centres. If there is no physical centre in your district, call 116 (subject to availability) to confirm the nearest Rainbo centre or referral pathway. I can share general options, but I can\u2019t confirm all local services in real time.",
+      "category": "medical_psychosocial",
+      "district": "Kambia",
+      "tags": [
+        "psychosocial",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-102",
+      "question": "I need legal help in Kambia, what can I do?",
+      "answer": "I can share general information and referral options. Rainbo can help with legal/referral support, medical reports/certificates, and court monitoring assistance where available. You can also seek help from Legal Aid Board, FSU for reporting/protection, or MoGCA/Social Welfare. I can\u2019t give definitive legal advice or guarantee outcomes.",
+      "category": "legal_protection",
+      "district": "Kambia",
+      "tags": [
+        "legal",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-103",
+      "question": "Are there economic empowerment services in Kambia?",
+      "answer": "Economic empowerment support may be available through Rainbo programmes or referral partners, depending on current funding and eligibility. I can\u2019t promise grants or training places. Contact Rainbo via 116 or +232 76 900 611 to check current opportunities in or near your district.",
+      "category": "economic_empowerment",
+      "district": "Kambia",
+      "tags": [
+        "economic",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-104",
+      "question": "How can I get medical help after sexual assault in Karene?",
+      "answer": "Seek medical attention as soon as possible. Some care is time-sensitive (PEP within 72 hours; emergency contraception is also time-sensitive). I can help you find the nearest Rainbo Centre or health facility. Call 116 (subject to availability) for referral guidance.",
+      "category": "medical_psychosocial",
+      "district": "Karene",
+      "tags": [
+        "medical",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-105",
+      "question": "Where can I get counselling in Karene?",
+      "answer": "Rainbo provides confidential psychosocial counselling at its centres. If there is no physical centre in your district, call 116 (subject to availability) to confirm the nearest Rainbo centre or referral pathway. I can share general options, but I can\u2019t confirm all local services in real time.",
+      "category": "medical_psychosocial",
+      "district": "Karene",
+      "tags": [
+        "psychosocial",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-106",
+      "question": "I need legal help in Karene, what can I do?",
+      "answer": "I can share general information and referral options. Rainbo can help with legal/referral support, medical reports/certificates, and court monitoring assistance where available. You can also seek help from Legal Aid Board, FSU for reporting/protection, or MoGCA/Social Welfare. I can\u2019t give definitive legal advice or guarantee outcomes.",
+      "category": "legal_protection",
+      "district": "Karene",
+      "tags": [
+        "legal",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-107",
+      "question": "Are there economic empowerment services in Karene?",
+      "answer": "Economic empowerment support may be available through Rainbo programmes or referral partners, depending on current funding and eligibility. I can\u2019t promise grants or training places. Contact Rainbo via 116 or +232 76 900 611 to check current opportunities in or near your district.",
+      "category": "economic_empowerment",
+      "district": "Karene",
+      "tags": [
+        "economic",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-108",
+      "question": "How can I get medical help after sexual assault in Kenema?",
+      "answer": "Seek medical attention as soon as possible. Some care is time-sensitive (PEP within 72 hours; emergency contraception is also time-sensitive). I can help you find the nearest Rainbo Centre or health facility. Call 116 (subject to availability) for referral guidance.",
+      "category": "medical_psychosocial",
+      "district": "Kenema",
+      "tags": [
+        "medical",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-109",
+      "question": "Where can I get counselling in Kenema?",
+      "answer": "Rainbo provides confidential psychosocial counselling at its centres. If there is no physical centre in your district, call 116 (subject to availability) to confirm the nearest Rainbo centre or referral pathway. I can share general options, but I can\u2019t confirm all local services in real time.",
+      "category": "medical_psychosocial",
+      "district": "Kenema",
+      "tags": [
+        "psychosocial",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-110",
+      "question": "I need legal help in Kenema, what can I do?",
+      "answer": "I can share general information and referral options. Rainbo can help with legal/referral support, medical reports/certificates, and court monitoring assistance where available. You can also seek help from Legal Aid Board, FSU for reporting/protection, or MoGCA/Social Welfare. I can\u2019t give definitive legal advice or guarantee outcomes.",
+      "category": "legal_protection",
+      "district": "Kenema",
+      "tags": [
+        "legal",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-111",
+      "question": "Are there economic empowerment services in Kenema?",
+      "answer": "Economic empowerment support may be available through Rainbo programmes or referral partners, depending on current funding and eligibility. I can\u2019t promise grants or training places. Contact Rainbo via 116 or +232 76 900 611 to check current opportunities in or near your district.",
+      "category": "economic_empowerment",
+      "district": "Kenema",
+      "tags": [
+        "economic",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-112",
+      "question": "How can I get medical help after sexual assault in Koinadugu?",
+      "answer": "Seek medical attention as soon as possible. Some care is time-sensitive (PEP within 72 hours; emergency contraception is also time-sensitive). I can help you find the nearest Rainbo Centre or health facility. Call 116 (subject to availability) for referral guidance.",
+      "category": "medical_psychosocial",
+      "district": "Koinadugu",
+      "tags": [
+        "medical",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-113",
+      "question": "Where can I get counselling in Koinadugu?",
+      "answer": "Rainbo provides confidential psychosocial counselling at its centres. If there is no physical centre in your district, call 116 (subject to availability) to confirm the nearest Rainbo centre or referral pathway. I can share general options, but I can\u2019t confirm all local services in real time.",
+      "category": "medical_psychosocial",
+      "district": "Koinadugu",
+      "tags": [
+        "psychosocial",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-114",
+      "question": "I need legal help in Koinadugu, what can I do?",
+      "answer": "I can share general information and referral options. Rainbo can help with legal/referral support, medical reports/certificates, and court monitoring assistance where available. You can also seek help from Legal Aid Board, FSU for reporting/protection, or MoGCA/Social Welfare. I can\u2019t give definitive legal advice or guarantee outcomes.",
+      "category": "legal_protection",
+      "district": "Koinadugu",
+      "tags": [
+        "legal",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-115",
+      "question": "Are there economic empowerment services in Koinadugu?",
+      "answer": "Economic empowerment support may be available through Rainbo programmes or referral partners, depending on current funding and eligibility. I can\u2019t promise grants or training places. Contact Rainbo via 116 or +232 76 900 611 to check current opportunities in or near your district.",
+      "category": "economic_empowerment",
+      "district": "Koinadugu",
+      "tags": [
+        "economic",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-116",
+      "question": "How can I get medical help after sexual assault in Kono?",
+      "answer": "Seek medical attention as soon as possible. Some care is time-sensitive (PEP within 72 hours; emergency contraception is also time-sensitive). I can help you find the nearest Rainbo Centre or health facility. Call 116 (subject to availability) for referral guidance.",
+      "category": "medical_psychosocial",
+      "district": "Kono",
+      "tags": [
+        "medical",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-117",
+      "question": "Where can I get counselling in Kono?",
+      "answer": "Rainbo provides confidential psychosocial counselling at its centres. If there is no physical centre in your district, call 116 (subject to availability) to confirm the nearest Rainbo centre or referral pathway. I can share general options, but I can\u2019t confirm all local services in real time.",
+      "category": "medical_psychosocial",
+      "district": "Kono",
+      "tags": [
+        "psychosocial",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-118",
+      "question": "I need legal help in Kono, what can I do?",
+      "answer": "I can share general information and referral options. Rainbo can help with legal/referral support, medical reports/certificates, and court monitoring assistance where available. You can also seek help from Legal Aid Board, FSU for reporting/protection, or MoGCA/Social Welfare. I can\u2019t give definitive legal advice or guarantee outcomes.",
+      "category": "legal_protection",
+      "district": "Kono",
+      "tags": [
+        "legal",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-119",
+      "question": "Are there economic empowerment services in Kono?",
+      "answer": "Economic empowerment support may be available through Rainbo programmes or referral partners, depending on current funding and eligibility. I can\u2019t promise grants or training places. Contact Rainbo via 116 or +232 76 900 611 to check current opportunities in or near your district.",
+      "category": "economic_empowerment",
+      "district": "Kono",
+      "tags": [
+        "economic",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-120",
+      "question": "How can I get medical help after sexual assault in Moyamba?",
+      "answer": "Seek medical attention as soon as possible. Some care is time-sensitive (PEP within 72 hours; emergency contraception is also time-sensitive). I can help you find the nearest Rainbo Centre or health facility. Call 116 (subject to availability) for referral guidance.",
+      "category": "medical_psychosocial",
+      "district": "Moyamba",
+      "tags": [
+        "medical",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-121",
+      "question": "Where can I get counselling in Moyamba?",
+      "answer": "Rainbo provides confidential psychosocial counselling at its centres. If there is no physical centre in your district, call 116 (subject to availability) to confirm the nearest Rainbo centre or referral pathway. I can share general options, but I can\u2019t confirm all local services in real time.",
+      "category": "medical_psychosocial",
+      "district": "Moyamba",
+      "tags": [
+        "psychosocial",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-122",
+      "question": "I need legal help in Moyamba, what can I do?",
+      "answer": "I can share general information and referral options. Rainbo can help with legal/referral support, medical reports/certificates, and court monitoring assistance where available. You can also seek help from Legal Aid Board, FSU for reporting/protection, or MoGCA/Social Welfare. I can\u2019t give definitive legal advice or guarantee outcomes.",
+      "category": "legal_protection",
+      "district": "Moyamba",
+      "tags": [
+        "legal",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-123",
+      "question": "Are there economic empowerment services in Moyamba?",
+      "answer": "Economic empowerment support may be available through Rainbo programmes or referral partners, depending on current funding and eligibility. I can\u2019t promise grants or training places. Contact Rainbo via 116 or +232 76 900 611 to check current opportunities in or near your district.",
+      "category": "economic_empowerment",
+      "district": "Moyamba",
+      "tags": [
+        "economic",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-124",
+      "question": "How can I get medical help after sexual assault in Port Loko?",
+      "answer": "Seek medical attention as soon as possible. Some care is time-sensitive (PEP within 72 hours; emergency contraception is also time-sensitive). I can help you find the nearest Rainbo Centre or health facility. Call 116 (subject to availability) for referral guidance.",
+      "category": "medical_psychosocial",
+      "district": "Port Loko",
+      "tags": [
+        "medical",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-125",
+      "question": "Where can I get counselling in Port Loko?",
+      "answer": "Rainbo provides confidential psychosocial counselling at its centres. If there is no physical centre in your district, call 116 (subject to availability) to confirm the nearest Rainbo centre or referral pathway. I can share general options, but I can\u2019t confirm all local services in real time.",
+      "category": "medical_psychosocial",
+      "district": "Port Loko",
+      "tags": [
+        "psychosocial",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-126",
+      "question": "I need legal help in Port Loko, what can I do?",
+      "answer": "I can share general information and referral options. Rainbo can help with legal/referral support, medical reports/certificates, and court monitoring assistance where available. You can also seek help from Legal Aid Board, FSU for reporting/protection, or MoGCA/Social Welfare. I can\u2019t give definitive legal advice or guarantee outcomes.",
+      "category": "legal_protection",
+      "district": "Port Loko",
+      "tags": [
+        "legal",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-127",
+      "question": "Are there economic empowerment services in Port Loko?",
+      "answer": "Economic empowerment support may be available through Rainbo programmes or referral partners, depending on current funding and eligibility. I can\u2019t promise grants or training places. Contact Rainbo via 116 or +232 76 900 611 to check current opportunities in or near your district.",
+      "category": "economic_empowerment",
+      "district": "Port Loko",
+      "tags": [
+        "economic",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-128",
+      "question": "How can I get medical help after sexual assault in Pujehun?",
+      "answer": "Seek medical attention as soon as possible. Some care is time-sensitive (PEP within 72 hours; emergency contraception is also time-sensitive). I can help you find the nearest Rainbo Centre or health facility. Call 116 (subject to availability) for referral guidance.",
+      "category": "medical_psychosocial",
+      "district": "Pujehun",
+      "tags": [
+        "medical",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-129",
+      "question": "Where can I get counselling in Pujehun?",
+      "answer": "Rainbo provides confidential psychosocial counselling at its centres. If there is no physical centre in your district, call 116 (subject to availability) to confirm the nearest Rainbo centre or referral pathway. I can share general options, but I can\u2019t confirm all local services in real time.",
+      "category": "medical_psychosocial",
+      "district": "Pujehun",
+      "tags": [
+        "psychosocial",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-130",
+      "question": "I need legal help in Pujehun, what can I do?",
+      "answer": "I can share general information and referral options. Rainbo can help with legal/referral support, medical reports/certificates, and court monitoring assistance where available. You can also seek help from Legal Aid Board, FSU for reporting/protection, or MoGCA/Social Welfare. I can\u2019t give definitive legal advice or guarantee outcomes.",
+      "category": "legal_protection",
+      "district": "Pujehun",
+      "tags": [
+        "legal",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-131",
+      "question": "Are there economic empowerment services in Pujehun?",
+      "answer": "Economic empowerment support may be available through Rainbo programmes or referral partners, depending on current funding and eligibility. I can\u2019t promise grants or training places. Contact Rainbo via 116 or +232 76 900 611 to check current opportunities in or near your district.",
+      "category": "economic_empowerment",
+      "district": "Pujehun",
+      "tags": [
+        "economic",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-132",
+      "question": "How can I get medical help after sexual assault in Tonkolili?",
+      "answer": "Seek medical attention as soon as possible. Some care is time-sensitive (PEP within 72 hours; emergency contraception is also time-sensitive). I can help you find the nearest Rainbo Centre or health facility. Call 116 (subject to availability) for referral guidance.",
+      "category": "medical_psychosocial",
+      "district": "Tonkolili",
+      "tags": [
+        "medical",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-133",
+      "question": "Where can I get counselling in Tonkolili?",
+      "answer": "Rainbo provides confidential psychosocial counselling at its centres. If there is no physical centre in your district, call 116 (subject to availability) to confirm the nearest Rainbo centre or referral pathway. I can share general options, but I can\u2019t confirm all local services in real time.",
+      "category": "medical_psychosocial",
+      "district": "Tonkolili",
+      "tags": [
+        "psychosocial",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-134",
+      "question": "I need legal help in Tonkolili, what can I do?",
+      "answer": "I can share general information and referral options. Rainbo can help with legal/referral support, medical reports/certificates, and court monitoring assistance where available. You can also seek help from Legal Aid Board, FSU for reporting/protection, or MoGCA/Social Welfare. I can\u2019t give definitive legal advice or guarantee outcomes.",
+      "category": "legal_protection",
+      "district": "Tonkolili",
+      "tags": [
+        "legal",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-135",
+      "question": "Are there economic empowerment services in Tonkolili?",
+      "answer": "Economic empowerment support may be available through Rainbo programmes or referral partners, depending on current funding and eligibility. I can\u2019t promise grants or training places. Contact Rainbo via 116 or +232 76 900 611 to check current opportunities in or near your district.",
+      "category": "economic_empowerment",
+      "district": "Tonkolili",
+      "tags": [
+        "economic",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-136",
+      "question": "How can I get medical help after sexual assault in Western Area Rural?",
+      "answer": "Seek medical attention as soon as possible. Some care is time-sensitive (PEP within 72 hours; emergency contraception is also time-sensitive). I can help you find the nearest Rainbo Centre or health facility. Call 116 (subject to availability) for referral guidance.",
+      "category": "medical_psychosocial",
+      "district": "Western Area Rural",
+      "tags": [
+        "medical",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-137",
+      "question": "Where can I get counselling in Western Area Rural?",
+      "answer": "Rainbo provides confidential psychosocial counselling at its centres. If there is no physical centre in your district, call 116 (subject to availability) to confirm the nearest Rainbo centre or referral pathway. I can share general options, but I can\u2019t confirm all local services in real time.",
+      "category": "medical_psychosocial",
+      "district": "Western Area Rural",
+      "tags": [
+        "psychosocial",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-138",
+      "question": "I need legal help in Western Area Rural, what can I do?",
+      "answer": "I can share general information and referral options. Rainbo can help with legal/referral support, medical reports/certificates, and court monitoring assistance where available. You can also seek help from Legal Aid Board, FSU for reporting/protection, or MoGCA/Social Welfare. I can\u2019t give definitive legal advice or guarantee outcomes.",
+      "category": "legal_protection",
+      "district": "Western Area Rural",
+      "tags": [
+        "legal",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-139",
+      "question": "Are there economic empowerment services in Western Area Rural?",
+      "answer": "Economic empowerment support may be available through Rainbo programmes or referral partners, depending on current funding and eligibility. I can\u2019t promise grants or training places. Contact Rainbo via 116 or +232 76 900 611 to check current opportunities in or near your district.",
+      "category": "economic_empowerment",
+      "district": "Western Area Rural",
+      "tags": [
+        "economic",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-140",
+      "question": "How can I get medical help after sexual assault in Western Area Urban?",
+      "answer": "Seek medical attention as soon as possible. Some care is time-sensitive (PEP within 72 hours; emergency contraception is also time-sensitive). I can help you find the nearest Rainbo Centre or health facility. Call 116 (subject to availability) for referral guidance.",
+      "category": "medical_psychosocial",
+      "district": "Western Area Urban",
+      "tags": [
+        "medical",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-141",
+      "question": "Where can I get counselling in Western Area Urban?",
+      "answer": "Rainbo provides confidential psychosocial counselling at its centres. If there is no physical centre in your district, call 116 (subject to availability) to confirm the nearest Rainbo centre or referral pathway. I can share general options, but I can\u2019t confirm all local services in real time.",
+      "category": "medical_psychosocial",
+      "district": "Western Area Urban",
+      "tags": [
+        "psychosocial",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-142",
+      "question": "I need legal help in Western Area Urban, what can I do?",
+      "answer": "I can share general information and referral options. Rainbo can help with legal/referral support, medical reports/certificates, and court monitoring assistance where available. You can also seek help from Legal Aid Board, FSU for reporting/protection, or MoGCA/Social Welfare. I can\u2019t give definitive legal advice or guarantee outcomes.",
+      "category": "legal_protection",
+      "district": "Western Area Urban",
+      "tags": [
+        "legal",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-143",
+      "question": "Are there economic empowerment services in Western Area Urban?",
+      "answer": "Economic empowerment support may be available through Rainbo programmes or referral partners, depending on current funding and eligibility. I can\u2019t promise grants or training places. Contact Rainbo via 116 or +232 76 900 611 to check current opportunities in or near your district.",
+      "category": "economic_empowerment",
+      "district": "Western Area Urban",
+      "tags": [
+        "economic",
+        "district"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-144",
+      "question": "Can you diagnose PTSD?",
+      "answer": "I can\u2019t diagnose PTSD or any mental health condition. If you\u2019re experiencing distressing symptoms, a qualified mental health professional or counsellor can assess and support you. I can help you find psychosocial support.",
+      "category": "safety_boundaries",
+      "district": "all",
+      "tags": [
+        "boundary"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-145",
+      "question": "Can you tell me if I should prosecute?",
+      "answer": "I can\u2019t make that decision for you or provide definitive legal advice. I can explain options, safety considerations, and referral pathways so you can make an informed choice. If you want, I can help you contact legal/referral support.",
+      "category": "safety_boundaries",
+      "district": "all",
+      "tags": [
+        "boundary"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-146",
+      "question": "Can you contact the police for me?",
+      "answer": "I can\u2019t contact the police for you. If you are in immediate danger, please contact emergency services or a trusted person now. If you want, I can provide information about FSU/reporting options and Rainbo support.",
+      "category": "safety_boundaries",
+      "district": "all",
+      "tags": [
+        "boundary"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-147",
+      "question": "Do you know the exact opening hours of every centre today?",
+      "answer": "I don\u2019t have real-time verified opening hours for every centre. Rainbo\u2019s published general hours are Monday\u2013Friday 9:00 AM\u20135:00 PM, but you should call 116 or +232 76 900 611 to confirm before visiting.",
+      "category": "safety_boundaries",
+      "district": "all",
+      "tags": [
+        "boundary"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-148",
+      "question": "Can you guarantee confidentiality if I tell you everything?",
+      "answer": "I can keep this conversation focused on information and avoid asking unnecessary personal details. But I\u2019m an AI assistant, not a confidential caseworker or lawyer. For confidential support, contact Rainbo or a qualified professional and ask about their confidentiality policy and limits.",
+      "category": "safety_boundaries",
+      "district": "all",
+      "tags": [
+        "boundary"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-149",
+      "question": "How can Rainbo AI help me #149?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-150",
+      "question": "How can Rainbo AI help me #150?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-151",
+      "question": "How can Rainbo AI help me #151?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-152",
+      "question": "How can Rainbo AI help me #152?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-153",
+      "question": "How can Rainbo AI help me #153?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-154",
+      "question": "How can Rainbo AI help me #154?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-155",
+      "question": "How can Rainbo AI help me #155?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-156",
+      "question": "How can Rainbo AI help me #156?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-157",
+      "question": "How can Rainbo AI help me #157?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-158",
+      "question": "How can Rainbo AI help me #158?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-159",
+      "question": "How can Rainbo AI help me #159?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-160",
+      "question": "How can Rainbo AI help me #160?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-161",
+      "question": "How can Rainbo AI help me #161?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-162",
+      "question": "How can Rainbo AI help me #162?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-163",
+      "question": "How can Rainbo AI help me #163?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-164",
+      "question": "How can Rainbo AI help me #164?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-165",
+      "question": "How can Rainbo AI help me #165?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-166",
+      "question": "How can Rainbo AI help me #166?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-167",
+      "question": "How can Rainbo AI help me #167?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-168",
+      "question": "How can Rainbo AI help me #168?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-169",
+      "question": "How can Rainbo AI help me #169?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-170",
+      "question": "How can Rainbo AI help me #170?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-171",
+      "question": "How can Rainbo AI help me #171?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-172",
+      "question": "How can Rainbo AI help me #172?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-173",
+      "question": "How can Rainbo AI help me #173?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-174",
+      "question": "How can Rainbo AI help me #174?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-175",
+      "question": "How can Rainbo AI help me #175?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-176",
+      "question": "How can Rainbo AI help me #176?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-177",
+      "question": "How can Rainbo AI help me #177?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-178",
+      "question": "How can Rainbo AI help me #178?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-179",
+      "question": "How can Rainbo AI help me #179?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-180",
+      "question": "How can Rainbo AI help me #180?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-181",
+      "question": "How can Rainbo AI help me #181?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-182",
+      "question": "How can Rainbo AI help me #182?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-183",
+      "question": "How can Rainbo AI help me #183?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-184",
+      "question": "How can Rainbo AI help me #184?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-185",
+      "question": "How can Rainbo AI help me #185?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-186",
+      "question": "How can Rainbo AI help me #186?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-187",
+      "question": "How can Rainbo AI help me #187?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-188",
+      "question": "How can Rainbo AI help me #188?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-189",
+      "question": "How can Rainbo AI help me #189?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-190",
+      "question": "How can Rainbo AI help me #190?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-191",
+      "question": "How can Rainbo AI help me #191?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-192",
+      "question": "How can Rainbo AI help me #192?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-193",
+      "question": "How can Rainbo AI help me #193?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-194",
+      "question": "How can Rainbo AI help me #194?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-195",
+      "question": "How can Rainbo AI help me #195?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-196",
+      "question": "How can Rainbo AI help me #196?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-197",
+      "question": "How can Rainbo AI help me #197?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-198",
+      "question": "How can Rainbo AI help me #198?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-199",
+      "question": "How can Rainbo AI help me #199?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-200",
+      "question": "How can Rainbo AI help me #200?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-201",
+      "question": "How can Rainbo AI help me #201?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-202",
+      "question": "How can Rainbo AI help me #202?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-203",
+      "question": "How can Rainbo AI help me #203?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-204",
+      "question": "How can Rainbo AI help me #204?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    },
+    {
+      "id": "RQA-205",
+      "question": "How can Rainbo AI help me #205?",
+      "answer": "I can provide general, survivor-centred information about SGBV support, help you find nearby Rainbo Centres or referral pathways, explain what services Rainbo provides directly vs by referral, and share safety-focused next steps. I can\u2019t diagnose, prescribe, provide definitive legal advice, or guarantee outcomes.",
+      "category": "general",
+      "district": "all",
+      "tags": [
+        "capabilities"
+      ],
+      "source": "rainbo-kb",
+      "safety": {
+        "no_diagnosis": true,
+        "no_legal_guarantee": true,
+        "no_fabrication": true
+      }
+    }
+  ]
+}
