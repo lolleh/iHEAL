@@ -57,23 +57,123 @@ export function getSession(): { userId: string } | null { return read<{ userId: 
 export function setSession(userId: string) { write(SESSION_KEY, { userId }); }
 export function clearSession() { if (typeof window !== 'undefined') window.localStorage.removeItem(SESSION_KEY); }
 
-export async function ensureDefaultRainboAdmin() {
-  const users = getRainboUsers();
-  if (users.some((u) => u.role === 'admin')) return;
-  const passwordHash = await hashValue('Rainbo@2026');
-  const admin: RainboUser = {
-    id: uid('rbu'),
+const DEFAULT_RAINBO_USERS: Array<Omit<RainboUser, 'passwordHash'> & { password: string }> = [
+  {
+    id: 'rbu-admin',
     fullName: 'Rainbo Administrator',
     username: 'rainbo-admin',
-    passwordHash,
+    password: 'password',
     role: 'admin',
     district: 'Western Area Urban',
     center: 'All Centres',
     active: true,
-    createdAt: nowIso(),
-    updatedAt: nowIso(),
-  };
-  saveRainboUsers([admin, ...users]);
+    createdAt: '2026-11-01T08:00:00.000Z',
+    updatedAt: '2026-11-01T08:00:00.000Z',
+  },
+  {
+    id: 'rbu-jsessay',
+    fullName: 'John Sessay',
+    username: 'jsessay',
+    password: 'password',
+    role: 'center',
+    district: 'Kono',
+    center: 'Kono Rainbo Centre',
+    active: true,
+    createdAt: '2026-11-01T08:10:00.000Z',
+    updatedAt: '2026-11-01T08:10:00.000Z',
+  },
+  {
+    id: 'rbu-vlolleh',
+    fullName: 'Vamba Lolleh',
+    username: 'vlolleh',
+    password: 'password',
+    role: 'field',
+    district: 'Kenema',
+    center: 'Kenema Rainbo Centre',
+    active: true,
+    createdAt: '2026-11-01T08:20:00.000Z',
+    updatedAt: '2026-11-01T08:20:00.000Z',
+  },
+];
+
+function seedRainboFieldReferrals() {
+  if (getRainboFieldReferrals().length > 0) return;
+  const rows: RainboFieldReferral[] = [
+    {
+      id: 'fr-seed-001', reference: 'FR-001', clientName: 'Aminata Conteh', clientContact: '+232 76 200 101', district: 'Kono', community: 'Koidu Town', nearestCenter: 'Kono Rainbo Centre', service: 'GBV Response',
+      screening: { survivorType: 'Adult survivor', incidentType: 'Physical violence', riskLevel: 'High', needsImmediateMedical: 'Yes', needsPoliceReferral: 'Yes', consentToRefer: 'Yes', responseProvided: 'Safety planning and immediate referral to Kono Rainbo Centre.' },
+      notes: 'Field screening completed. Client consented to referral.', status: 'pending', staffId: 'rbu-vlolleh', staffName: 'Vamba Lolleh', createdAt: '2026-11-20T09:30:00.000Z',
+    },
+    {
+      id: 'fr-seed-002', reference: 'FR-002', clientName: 'Mariama Koroma', clientContact: '+232 77 300 202', district: 'Kenema', community: 'Nyandeyama', nearestCenter: 'Kenema Rainbo Centre', service: 'Counselling',
+      screening: { survivorType: 'Adult survivor', incidentType: 'Emotional abuse', riskLevel: 'Medium', needsImmediateMedical: 'No', needsPoliceReferral: 'No', consentToRefer: 'Yes', responseProvided: 'Provided psychosocial first aid and referred for counselling.' },
+      notes: 'Client requested confidential counselling support.', status: 'received', staffId: 'rbu-vlolleh', staffName: 'Vamba Lolleh', createdAt: '2026-11-21T11:15:00.000Z',
+    },
+    {
+      id: 'fr-seed-003', reference: 'FR-003', clientName: 'Hawa Bangura', clientContact: '+232 78 400 303', district: 'Kono', community: 'Motema', nearestCenter: 'Kono Rainbo Centre', service: 'Healthcare',
+      screening: { survivorType: 'Child survivor', incidentType: 'Sexual violence', riskLevel: 'High', needsImmediateMedical: 'Yes', needsPoliceReferral: 'Yes', consentToRefer: 'Yes', responseProvided: 'Urgent medical referral and child safeguarding escalation initiated.' },
+      notes: 'Child safeguarding protocol observed.', status: 'pending', staffId: 'rbu-vlolleh', staffName: 'Vamba Lolleh', createdAt: '2026-11-22T14:00:00.000Z',
+    },
+  ];
+  saveRainboFieldReferrals(rows);
+}
+
+function seedRainboForms() {
+  if (getRainboForms().length > 0) return;
+  const rows: RainboReferralForm[] = [
+    { id: 'rf-seed-001', referralId: 'FR-002', referralReference: 'FR-002', formType: 'psychosocial', district: 'Kenema', center: 'Kenema Rainbo Centre', clientName: 'Mariama Koroma', service: 'Counselling', staffId: 'rbu-jsessay', staffName: 'John Sessay', staffRole: 'center', createdAt: '2026-11-22T10:00:00.000Z', updatedAt: '2026-11-22T10:00:00.000Z', data: { status: 'completed', notes: 'Initial counselling session completed. Follow-up scheduled.', sessionType: 'Individual', presentingIssue: 'Emotional distress', outcome: 'Stabilised and follow-up planned' } },
+    { id: 'rf-seed-002', referralId: 'REF-004', referralReference: 'REF-004', formType: 'medical', district: 'Western Area Urban', center: 'Freetown (Main) Rainbo Centre', clientName: 'Zainab B.', service: 'Healthcare', staffId: 'rbu-admin', staffName: 'Rainbo Administrator', staffRole: 'admin', createdAt: '2026-11-23T15:00:00.000Z', updatedAt: '2026-11-23T15:00:00.000Z', data: { status: 'in_progress', notes: 'Medical intake recorded.', intakeDate: '2026-11-23', clinicalFinding: 'Assessment in progress' } },
+  ];
+  saveRainboForms(rows);
+}
+
+function seedRainboActivity() {
+  if (getRainboActivity().length > 0) return;
+  const rows: RainboActivity[] = [
+    { id: 'act-seed-001', actorId: 'rbu-admin', actorName: 'Rainbo Administrator', actorRole: 'admin', action: 'seed', entityType: 'system', entityId: 'rainbo', district: 'Western Area Urban', center: 'All Centres', createdAt: '2026-11-01T08:00:00.000Z', details: 'Default Rainbo demo data initialized.' },
+    { id: 'act-seed-002', actorId: 'rbu-vlolleh', actorName: 'Vamba Lolleh', actorRole: 'field', action: 'create', entityType: 'field_referral', entityId: 'FR-001', district: 'Kono', center: 'Kenema Rainbo Centre', createdAt: '2026-11-20T09:30:00.000Z', details: 'Submitted field referral FR-001.' },
+    { id: 'act-seed-003', actorId: 'rbu-jsessay', actorName: 'John Sessay', actorRole: 'center', action: 'create', entityType: 'form', entityId: 'rf-seed-001', district: 'Kono', center: 'Kono Rainbo Centre', createdAt: '2026-11-22T10:00:00.000Z', details: 'Completed psychosocial form for FR-002.' },
+  ];
+  saveRainboActivity(rows);
+}
+
+export async function ensureDefaultRainboData() {
+  seedRainboFieldReferrals();
+  seedRainboForms();
+  seedRainboActivity();
+
+  const users = getRainboUsers();
+  let changed = false;
+  const next = [...users];
+  for (const seed of DEFAULT_RAINBO_USERS) {
+    const existing = next.find((u) => u.username.toLowerCase() === seed.username.toLowerCase());
+    if (existing) {
+      if (!existing.passwordHash) {
+        existing.passwordHash = await hashValue(seed.password);
+        existing.updatedAt = nowIso();
+        changed = true;
+      }
+      continue;
+    }
+    next.push({
+      id: seed.id,
+      fullName: seed.fullName,
+      username: seed.username,
+      passwordHash: await hashValue(seed.password),
+      role: seed.role,
+      district: seed.district,
+      center: seed.center,
+      active: seed.active,
+      createdAt: seed.createdAt,
+      updatedAt: seed.updatedAt,
+    });
+    changed = true;
+  }
+  if (changed || users.length === 0) saveRainboUsers(next);
+}
+
+export async function ensureDefaultRainboAdmin() {
+  await ensureDefaultRainboData();
 }
 
 export function currentRainboUser(): RainboUser | null {
