@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Bot, Phone, Send, ShieldAlert, Sparkles, X, EyeOff, LogOut, Mic, MicOff, Volume2, VolumeX, Radio } from "lucide-react";
 import { PhoneShell } from "@/components/PhoneShell";
+import { FindService } from "@/components/rainbo-ai/FindService";
 import { RAINBO_AI_SAFETY, RAINBO_AI_SYSTEM_PROMPT, RAINBO_KB_META, RAINBO_AI_RAG_INDEX, detectIntentFlags, searchRainboKnowledge } from "@/lib/rainbo-ai/knowledge";
 import type { RainboSearchResult } from "@/lib/rainbo-ai/knowledge";
 
@@ -331,13 +332,44 @@ export default function RainboAIPage() {
     };
   }
 
-  function send(text: string) {
+  async function send(text: string) {
     const value = text.trim();
     if (!value) return;
     const user: Msg = { id: makeId("u"), role: "user", text: value };
-    const reply = buildAnswer(value);
-    setMessages((m) => [...m, user, { id: makeId("b"), role: "bot", ...reply }]);
+    setMessages((m) => [...m, user]);
     setInput("");
+
+    // Keep local district selection in sync for UI state
+    const pickedDistrict = DISTRICTS.find((d) => value.toLowerCase() === d.toLowerCase() || value.toLowerCase().includes(d.toLowerCase()));
+    if (pickedDistrict) {
+      setDistrict(pickedDistrict);
+      setIntake((s) => ({ ...s, district: pickedDistrict }));
+    }
+
+    let reply: Omit<Msg, "id" | "role">;
+    try {
+      const res = await fetch("/api/rainbo-ai/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: value, district, lang }),
+      });
+      if (!res.ok) throw new Error(`chat api ${res.status}`);
+      const data = await res.json();
+      reply = {
+        text: String(data?.text || ""),
+        options: Array.isArray(data?.options) ? data.options : undefined,
+        sources: Array.isArray(data?.sources) ? data.sources : undefined,
+        verifiedFacts: Array.isArray(data?.verifiedFacts) ? data.verifiedFacts : undefined,
+        unknowns: Array.isArray(data?.unknowns) ? data.unknowns : undefined,
+        escalation: data?.escalation ?? null,
+        showConsent: !!data?.showConsent,
+      };
+    } catch {
+      // Fallback to local logic if API unavailable
+      reply = buildAnswer(value);
+    }
+
+    setMessages((m) => [...m, { id: makeId("b"), role: "bot", ...reply }]);
     if (voiceRepliesRef.current) speakGroundedAnswer(reply.text);
   }
 
@@ -587,15 +619,44 @@ export default function RainboAIPage() {
     setVoiceStatus("idle");
   }
 
-  function sendVoiceTranscript() {
+  async function sendVoiceTranscript() {
     const text = (pendingTranscript || transcriptDraft).trim();
     if (!text) return;
     const user: Msg = { id: makeId("u"), role: "user", text, fromVoice: true };
-    const reply = buildAnswer(text);
-    setMessages((m) => [...m, user, { id: makeId("b"), role: "bot", ...reply }]);
+    setMessages((m) => [...m, user]);
     setPendingTranscript(null);
     setTranscriptDraft("");
     transcriptRef.current = "";
+
+    const pickedDistrict = DISTRICTS.find((d) => text.toLowerCase() === d.toLowerCase() || text.toLowerCase().includes(d.toLowerCase()));
+    if (pickedDistrict) {
+      setDistrict(pickedDistrict);
+      setIntake((s) => ({ ...s, district: pickedDistrict }));
+    }
+
+    let reply: Omit<Msg, "id" | "role">;
+    try {
+      const res = await fetch("/api/rainbo-ai/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text, district: pickedDistrict || district, lang }),
+      });
+      if (!res.ok) throw new Error(`chat api ${res.status}`);
+      const data = await res.json();
+      reply = {
+        text: String(data?.text || ""),
+        options: Array.isArray(data?.options) ? data.options : undefined,
+        sources: Array.isArray(data?.sources) ? data.sources : undefined,
+        verifiedFacts: Array.isArray(data?.verifiedFacts) ? data.verifiedFacts : undefined,
+        unknowns: Array.isArray(data?.unknowns) ? data.unknowns : undefined,
+        escalation: data?.escalation ?? null,
+        showConsent: !!data?.showConsent,
+      };
+    } catch {
+      reply = buildAnswer(text);
+    }
+
+    setMessages((m) => [...m, { id: makeId("b"), role: "bot", ...reply }]);
     if (voiceRepliesRef.current) speakGroundedAnswer(reply.text);
   }
 
@@ -752,6 +813,8 @@ export default function RainboAIPage() {
               <p className="mt-2 text-[9px] text-ink-500">Do not guess availability/hours. Call to confirm.</p>
             </div>
           )}
+
+          <FindService />
 
           {messages.map((m) => (
             <div key={m.id} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
